@@ -1174,4 +1174,5 @@
     <string name="universe_settings_advanced">Tous les paramètres</string>
     <string name="universe_settings_prayer">Prière et adhan</string>
     <string name="universe_settings_original_themes">Thèmes originaux de StreamVault</string>
+    <string name="settings_appearance_adhan">Apparence et adhan</string>
 </resources>

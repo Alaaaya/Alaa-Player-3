@@ -1186,4 +1186,5 @@
     <string name="universe_settings_advanced">كل الإعدادات</string>
     <string name="universe_settings_prayer">الصلاة والأذان</string>
     <string name="universe_settings_original_themes">ثيمات StreamVault الأصلية</string>
+    <string name="settings_appearance_adhan">المظهر والأذان</string>
 </resources>

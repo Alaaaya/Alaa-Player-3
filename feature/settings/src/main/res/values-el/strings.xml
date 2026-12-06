@@ -1174,4 +1174,5 @@
     <string name="universe_settings_advanced">Όλες οι ρυθμίσεις</string>
     <string name="universe_settings_prayer">Προσευχή και αντάν</string>
     <string name="universe_settings_original_themes">Αρχικά θέματα StreamVault</string>
+    <string name="settings_appearance_adhan">Εμφάνιση και αδάν</string>
 </resources>

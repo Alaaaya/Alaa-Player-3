@@ -132,22 +132,11 @@ public fun SettingsPreferenceDialogs(
     )
 
     if (showThemeDialog) {
-        PremiumSelectionDialog(
-            title = stringResource(R.string.settings_select_theme),
-            onDismiss = { onShowThemeDialogChange(false) }
-        ) {
-            AppTheme.entries.forEachIndexed { index, theme ->
-                LevelOption(
-                    level = index,
-                    text = context.getString(theme.labelResId()),
-                    currentLevel = if (uiState.appTheme == theme) index else -1,
-                    onSelect = {
-                        viewModel.setAppTheme(theme)
-                        onShowThemeDialogChange(false)
-                    }
-                )
-            }
-        }
+        SettingsThemePickerDialog(
+            selectedTheme = uiState.appTheme,
+            onDismiss = { onShowThemeDialogChange(false) },
+            onSelect = { viewModel.setAppTheme(it); onShowThemeDialogChange(false) },
+        )
     }
 
     if (showTopNavigationDialog) {
@@ -412,7 +401,7 @@ private fun AppLandingDestination.labelResId(): Int = when (this) {
     AppLandingDestination.SETTINGS -> R.string.nav_settings
 }
 
-private fun AppTheme.labelResId(): Int = when (this) {
+internal fun AppTheme.labelResId(): Int = when (this) {
     AppTheme.CLASSIC_BLUE -> R.string.settings_theme_classic_blue
     AppTheme.M3_PURPLE -> R.string.settings_theme_m3_purple
     AppTheme.LIGHT -> R.string.settings_theme_light

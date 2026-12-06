@@ -1180,4 +1180,5 @@
     <string name="universe_settings_advanced">Усі налаштування</string>
     <string name="universe_settings_prayer">Намаз та азан</string>
     <string name="universe_settings_original_themes">Оригінальні теми StreamVault</string>
+    <string name="settings_appearance_adhan">Вигляд і азан</string>
 </resources>

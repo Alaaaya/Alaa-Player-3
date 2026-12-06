@@ -1174,4 +1174,5 @@
     <string name="universe_settings_advanced">Kaikki asetukset</string>
     <string name="universe_settings_prayer">Rukous ja adhan</string>
     <string name="universe_settings_original_themes">Alkuperäiset StreamVault-teemat</string>
+    <string name="settings_appearance_adhan">Ulkoasu ja adhan</string>
 </resources>

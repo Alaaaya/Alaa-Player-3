@@ -1174,4 +1174,5 @@
     <string name="universe_settings_advanced">Alle instellingen</string>
     <string name="universe_settings_prayer">Gebed en adhan</string>
     <string name="universe_settings_original_themes">Originele StreamVault-thema’s</string>
+    <string name="settings_appearance_adhan">Weergave en adhan</string>
 </resources>

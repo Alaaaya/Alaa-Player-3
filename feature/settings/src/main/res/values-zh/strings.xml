@@ -1170,4 +1170,5 @@
     <string name="universe_settings_advanced">所有设置</string>
     <string name="universe_settings_prayer">礼拜和宣礼</string>
     <string name="universe_settings_original_themes">StreamVault 原始主题</string>
+    <string name="settings_appearance_adhan">外观与宣礼</string>
 </resources>

@@ -1172,4 +1172,5 @@
     <string name="universe_settings_advanced">すべての設定</string>
     <string name="universe_settings_prayer">礼拝とアザーン</string>
     <string name="universe_settings_original_themes">StreamVaultの標準テーマ</string>
+    <string name="settings_appearance_adhan">外観とアザーン</string>
 </resources>

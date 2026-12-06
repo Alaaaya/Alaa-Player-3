@@ -72,7 +72,7 @@ public fun SettingsContentPane(
     onCloseApp: () -> Unit = {}
 ) {
     val category = SettingsCategory.fromId(dialogState.selectedCategory)
-    var page by rememberSaveable(category.legacyId) { mutableStateOf<SettingsPage?>(null) }
+    var page by rememberSaveable(category.legacyId) { mutableStateOf<SettingsPage?>(category.directPage) }
     var lastPage by rememberSaveable(category.legacyId) { mutableStateOf<SettingsPage?>(null) }
     val pageHeaderFocus = remember { FocusRequester() }
     val returnFocus = remember { FocusRequester() }
@@ -91,7 +91,7 @@ public fun SettingsContentPane(
     LaunchedEffect(page) { onPageChanged(page) }
     LaunchedEffect(restorePageRequestId) {
         if (restorePageRequestId > 0L) {
-            page = restoredPage
+            page = restoredPage ?: category.directPage
             lastPage = restoredPage
         }
     }
@@ -126,7 +126,7 @@ public fun SettingsContentPane(
     }
     LaunchedEffect(categorySelectionId) {
         if (categorySelectionId > 0L) {
-            page = null
+            page = category.directPage
             lastPage = null
             overviewScrollState.scrollToItem(0)
         }
@@ -134,15 +134,15 @@ public fun SettingsContentPane(
     LaunchedEffect(requestedDestination?.requestId) {
         requestedDestination?.let { target ->
             if (target.category == category) {
-                page = target.page
+                page = target.page ?: category.directPage
                 lastPage = target.page
             }
         }
     }
-    BackHandler(enabled = activeSearchTarget != null || page != null || onCategoryBack != null) {
+    BackHandler(enabled = activeSearchTarget != null || page != category.directPage || onCategoryBack != null) {
         when {
             activeSearchTarget != null -> onSearchResultBack?.invoke()
-            page != null -> page = null
+            page != category.directPage -> page = category.directPage
             else -> onCategoryBack?.invoke()
         }
     }
@@ -161,6 +161,9 @@ public fun SettingsContentPane(
                 if (focusCoordinator.canApply(intent, activeSearchTarget.itemId)) {
                     searchTargetFocus.requestFocus()
                 }
+            }
+            category.directPage != null && page == category.directPage && overviewEntryPlaced -> {
+                overviewEntryFocus.requestFocus()
             }
             page != null && pageHeaderPlaced -> {
                 val targetId = "page.${requireNotNull(page).name.lowercase()}.first"
@@ -209,7 +212,7 @@ public fun SettingsContentPane(
             ) {
                 val headerBack = when {
                     activeSearchTarget != null -> onSearchResultBack
-                    page != null -> ({ page = null })
+                    page != category.directPage -> ({ page = category.directPage })
                     else -> onCategoryBack
                 }
                 SettingsLocalHeader(
@@ -220,7 +223,7 @@ public fun SettingsContentPane(
                     } else null,
                     parentTitle = when {
                         activeSearchTarget != null -> stringResource(R.string.settings_search_title)
-                        page != null -> stringResource(category.title)
+                        page != category.directPage -> stringResource(category.title)
                         onCategoryBack != null -> stringResource(R.string.settings_title)
                         else -> null
                     },
@@ -358,12 +361,7 @@ public fun SettingsContentPane(
                             targetFocusModifier = searchTargetModifier,
                         )
                     }
-                    if (dialogState.selectedCategory == 9 &&
-                        (page == null || page == SettingsPage.APPEARANCE)
-                    ) {
-                        item(key = "adhan.settings") { SettingsAdhanSection() }
-                    }
-                    if (dialogState.selectedCategory in listOf(2, 8, 9)) {
+                    if (dialogState.selectedCategory in listOf(2, 8, 9, 12)) {
                         settingsBrowsingSection(
                             uiState = uiState,
                             page = page,
@@ -396,8 +394,8 @@ public fun SettingsContentPane(
                             onRemoteShortcutDialogTargetChange = {
                                 dialogState.selectedRemoteShortcutTargetKey = it?.storageKey()
                             },
-                            targetItemId = activeSearchTarget?.itemId,
-                            targetFocusModifier = searchTargetModifier,
+                            targetItemId = activeSearchTarget?.itemId ?: if (category.directPage != null) "appearance.theme" else null,
+                            targetFocusModifier = if (activeSearchTarget != null) searchTargetModifier else directEntryModifier,
                         )
                     } else if (dialogState.selectedCategory == 3) {
                         settingsPrivacySection(

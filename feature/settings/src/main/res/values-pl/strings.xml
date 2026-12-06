@@ -1180,4 +1180,5 @@
     <string name="universe_settings_advanced">Wszystkie ustawienia</string>
     <string name="universe_settings_prayer">Modlitwa i azan</string>
     <string name="universe_settings_original_themes">Oryginalne motywy StreamVault</string>
+    <string name="settings_appearance_adhan">Wygląd i azan</string>
 </resources>

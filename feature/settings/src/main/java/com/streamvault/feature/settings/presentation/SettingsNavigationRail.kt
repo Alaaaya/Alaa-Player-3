@@ -43,6 +43,7 @@ internal val SettingsCategory.icon: ImageVector get() = when (this) {
     SettingsCategory.PLAYBACK -> Icons.Rounded.PlayCircle
     SettingsCategory.LIVE_TV -> Icons.Rounded.LiveTv
     SettingsCategory.MOVIES -> Icons.Rounded.Movie
+    SettingsCategory.APPEARANCE -> Icons.Rounded.Palette
     SettingsCategory.APP -> Icons.Rounded.Tune
     SettingsCategory.PRIVACY -> Icons.Rounded.Lock
     SettingsCategory.RECORDING -> Icons.Rounded.FiberManualRecord

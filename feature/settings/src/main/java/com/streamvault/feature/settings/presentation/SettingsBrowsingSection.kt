@@ -214,6 +214,11 @@ public fun LazyListScope.settingsBrowsingSection(
                     modifier = if (targetItemId == "live.sort") targetFocusModifier else Modifier,)
             }
             if (page == null || page == SettingsPage.APPEARANCE) {
+                SettingsAppearanceControls(
+                    themeLabel = stringResource(uiState.appTheme.browsingLabelResId()),
+                    onOpenThemes = { onShowThemeDialogChange(true) },
+                    themeModifier = if (targetItemId == "appearance.theme") targetFocusModifier else Modifier,
+                )
                 AppTextSizeSetting(
                     viewModel,
                     modifier = if (targetItemId == "appearance.text_size") targetFocusModifier else Modifier,
@@ -224,12 +229,6 @@ public fun LazyListScope.settingsBrowsingSection(
                     onClick = { onShowTimeFormatDialogChange(true) }
                 ,
                     modifier = if (targetItemId == "appearance.time_format") targetFocusModifier else Modifier,)
-                ClickableSettingsRow(
-                    label = stringResource(R.string.settings_theme),
-                    value = stringResource(uiState.appTheme.labelResId()),
-                    onClick = { onShowThemeDialogChange(true) }
-                ,
-                    modifier = if (targetItemId == "appearance.theme") targetFocusModifier else Modifier,)
                 ClickableSettingsRow(
                     label = stringResource(R.string.settings_app_language),
                     value = appLanguageLabel,
@@ -629,7 +628,7 @@ private fun RemoteColorButton.accentColor(): Color = when (this) {
     RemoteColorButton.BLUE -> AccentCyan
 }
 
-private fun AppTheme.labelResId(): Int = when (this) {
+private fun AppTheme.browsingLabelResId(): Int = when (this) {
     AppTheme.CLASSIC_BLUE -> R.string.settings_theme_classic_blue
     AppTheme.M3_PURPLE -> R.string.settings_theme_m3_purple
     AppTheme.LIGHT -> R.string.settings_theme_light

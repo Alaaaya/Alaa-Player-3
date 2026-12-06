@@ -1171,4 +1171,5 @@
     <string name="universe_settings_advanced">Tất cả cài đặt</string>
     <string name="universe_settings_prayer">Cầu nguyện và adhan</string>
     <string name="universe_settings_original_themes">Giao diện StreamVault gốc</string>
+    <string name="settings_appearance_adhan">Giao diện và adhan</string>
 </resources>

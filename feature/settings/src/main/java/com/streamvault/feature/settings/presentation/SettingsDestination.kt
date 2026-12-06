@@ -8,6 +8,7 @@ enum class SettingsCategory(val legacyId: Int, val title: Int, val description: 
     PLAYBACK(1, R.string.settings_playback, R.string.settings_playback_description),
     LIVE_TV(2, R.string.settings_domain_live, R.string.settings_live_description),
     MOVIES(8, R.string.settings_domain_movies, R.string.settings_movies_description),
+    APPEARANCE(12, R.string.settings_appearance_adhan, R.string.settings_page_appearance_description),
     APP(9, R.string.settings_domain_app, R.string.settings_app_description),
     PRIVACY(3, R.string.settings_privacy, R.string.settings_privacy_description),
     RECORDING(4, R.string.settings_recording_title, R.string.settings_recording_description),
@@ -16,6 +17,8 @@ enum class SettingsCategory(val legacyId: Int, val title: Int, val description: 
     TRAKT(10, R.string.settings_trakt, R.string.settings_trakt_description),
     SPORTS(11, R.string.nav_sports, R.string.settings_sports_settings_description),
     ABOUT(7, R.string.settings_about, R.string.settings_about_description);
+
+    val directPage: SettingsPage? get() = if (this == APPEARANCE) SettingsPage.APPEARANCE else null
 
     val pages: List<SettingsPage> get() = SettingsPage.entries.filter { it.categoryId == legacyId }
     companion object {
@@ -52,7 +55,7 @@ enum class SettingsPage(val categoryId: Int, val title: Int, val description: In
     VOD_LIBRARY(8, R.string.settings_page_vod_library, R.string.settings_page_vod_library_description),
     VOD_ORGANIZATION(8, R.string.settings_page_vod_organization, R.string.settings_page_vod_organization_description),
     VOD_PLAYBACK(8, R.string.settings_page_vod_playback, R.string.settings_page_vod_playback_description),
-    APPEARANCE(9, R.string.settings_page_appearance, R.string.settings_page_appearance_description),
+    APPEARANCE(12, R.string.settings_page_appearance, R.string.settings_page_appearance_description),
     HOME(9, R.string.settings_page_home, R.string.settings_page_home_description),
     REMOTE(9, R.string.settings_remote_shortcuts_title, R.string.settings_page_remote_description);
 }
