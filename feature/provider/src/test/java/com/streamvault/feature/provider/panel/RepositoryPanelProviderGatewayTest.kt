@@ -82,6 +82,42 @@ class RepositoryPanelProviderGatewayTest {
         assertFalse(playlist.toString().contains("secret"))
     }
 
+    @Test fun panelAndManualXtreamUseIdenticalNativeRepositoryRequest() = runTest {
+        val validator: com.streamvault.domain.manager.ProviderSetupInputValidator = mock()
+        whenever(validator.validateXtream(any(), any(), any(), any(), any(), any(), any()))
+            .thenAnswer { call -> Result.success(
+                com.streamvault.domain.manager.ValidatedXtreamProviderInput(
+                    call.getArgument(0), call.getArgument(1), call.getArgument(2),
+                    call.getArgument(4), call.getArgument(5), call.getArgument(6)
+                )) }
+        val native = ValidateAndAddProvider(validator, repository)
+        val nativeGateway = RepositoryPanelProviderGateway(repository, native)
+        val playlist = m3u.copy(type = PanelPlaylistType.XTREAM, url = null,
+            server = "https://example.invalid", username = "fixture-user", password = "fixture-password")
+        val provider = saved.copy(type = ProviderType.XTREAM_CODES)
+        whenever(repository.setupProvider(any(), anyOrNull(), anyOrNull()))
+            .thenReturn(Result.success(provider))
+
+        // The normal Add provider command, followed by the panel-supplied command.
+        assertTrue(native.loginXtream(XtreamProviderSetupCommand(
+            serverUrl = playlist.server!!, username = playlist.username!!,
+            password = playlist.password!!, name = playlist.name
+        )) is ValidateAndAddProviderResult.Success)
+        assertEquals(42L, nativeGateway.upsert("DEVICE", playlist, null))
+
+        val requests = argumentCaptor<com.streamvault.domain.repository.ProviderSetupRequest>()
+        verify(repository, org.mockito.kotlin.times(2))
+            .setupProvider(requests.capture(), anyOrNull(), anyOrNull())
+        val manual = requests.allValues[0] as com.streamvault.domain.repository.ProviderSetupRequest.Configured
+        val panel = requests.allValues[1] as com.streamvault.domain.repository.ProviderSetupRequest.Configured
+        // Only durable ownership reserves an ID first. There is no panel-specific
+        // config, worker, HTTP action, parser or sync-mode switch downstream.
+        assertEquals(manual, panel.copy(existingProviderId = manual.existingProviderId))
+        assertTrue(panel.configuration is com.streamvault.domain.model.XtreamConfig)
+        assertEquals(42L, panel.existingProviderId)
+        assertFalse(playlist.toString().contains("fixture-password"))
+    }
+
     @Test fun rejectedStagedEditWarningIsNotCachedAndIdenticalPollRetriesOwnedId() = runTest {
         val identity = PanelIdentity.fromAndroidId("1234567890abcdef")!!
         val old = m3u.copy(name = "Old committed name")

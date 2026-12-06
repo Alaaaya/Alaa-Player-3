@@ -1361,4 +1361,47 @@ class ProviderRepositoryImplTest {
         verify(providerDao).setActive(9L)
         verify(syncManager, never()).scheduleProviderSyncResume(9L)
     }
+
+    @Test
+    fun `Xtream setup propagates cancellation during native authentication`() = runTest {
+        whenever(xtreamApiService.authenticate(any(), any()))
+            .thenThrow(kotlinx.coroutines.CancellationException("user stopped authentication"))
+
+        val failure = runCatching {
+            repository.loginXtream(
+                serverUrl = "https://example.com", username = "user", password = "pass",
+                name = "Fixture", xtreamFastSyncEnabled = false
+            )
+        }.exceptionOrNull()
+
+        assertThat(failure).isInstanceOf(kotlinx.coroutines.CancellationException::class.java)
+        assertThat(failure).hasMessageThat().isEqualTo("user stopped authentication")
+        verify(providerDao, never()).insert(any())
+    }
+
+    @Test
+    fun `Xtream setup propagates cancellation after native sync starts`() = runTest {
+        whenever(credentialCrypto.encryptIfNeeded("pass")).thenReturn("pass")
+        whenever(providerDao.insert(any())).thenReturn(9L)
+        whenever(xtreamApiService.authenticate(any(), any())).thenReturn(
+            XtreamAuthResponse(
+                userInfo = XtreamUserInfo(username = "user", password = "pass", auth = 1, status = "Active"),
+                serverInfo = XtreamServerInfo(url = "example.com", port = "80", serverProtocol = "http")
+            )
+        )
+        whenever(syncManager.sync(eq(9L), eq(false), anyOrNull(), anyOrNull(), anyOrNull(), eq(true), eq(true)))
+            .thenThrow(kotlinx.coroutines.CancellationException("user stopped loading"))
+
+        val failure = runCatching {
+            repository.loginXtream(
+                serverUrl = "https://example.com", username = "user", password = "pass",
+                name = "Fixture", xtreamFastSyncEnabled = false
+            )
+        }.exceptionOrNull()
+
+        assertThat(failure).isInstanceOf(kotlinx.coroutines.CancellationException::class.java)
+        assertThat(failure).hasMessageThat().isEqualTo("user stopped loading")
+        verify(providerDao, never()).setActive(any())
+    }
+
 }

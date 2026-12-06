@@ -11,10 +11,10 @@ object NetworkTimeoutConfig {
     // finite byte, channel, and programme limits still bound ingestion.
     const val EPG_MAX_RAW_SIZE_BYTES = 2_048L * 1_048_576 // 2 GiB before decompression
     const val EPG_MAX_SIZE_BYTES = 4_096L * 1_048_576 // 4 GiB decompressed XML
-    const val XTREAM_SEGMENTED_READ_TIMEOUT_SECONDS = 45L
+    const val XTREAM_SEGMENTED_READ_TIMEOUT_SECONDS = 25L
     const val XTREAM_SEGMENTED_WRITE_TIMEOUT_SECONDS = 45L
-    const val XTREAM_SEGMENTED_CALL_TIMEOUT_SECONDS = 50L
-    const val XTREAM_HEAVY_READ_TIMEOUT_SECONDS = 300L
+    const val XTREAM_SEGMENTED_CALL_TIMEOUT_SECONDS = 90L
+    const val XTREAM_HEAVY_READ_TIMEOUT_SECONDS = 25L
     const val XTREAM_HEAVY_WRITE_TIMEOUT_SECONDS = 60L
-    const val XTREAM_HEAVY_CALL_TIMEOUT_SECONDS = 330L
+    const val XTREAM_HEAVY_CALL_TIMEOUT_SECONDS = 600L
 }

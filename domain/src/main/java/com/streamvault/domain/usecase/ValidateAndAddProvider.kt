@@ -283,18 +283,16 @@ class ValidateAndAddProvider @Inject constructor(
                         providerRepository.setupProvider(
                             ProviderSetupRequest.Configured(
                                 name = validatedInput.name,
-                                configuration = XtreamConfig(
-                                    serverUrl = parsedXtream.serverUrl,
-                                    username = parsedXtream.username,
-                                    password = parsedXtream.password,
+                                // Exported links remain playlists until the server explicitly refuses them.
+                                // Protocol resolution happens before the repository commits a source.
+                                configuration = M3uConfig(
+                                    playlistUrl = validatedInput.url,
                                     httpUserAgent = validatedInput.httpUserAgent,
                                     httpHeaders = validatedInput.httpHeaders,
-                                    fastSyncEnabled = false,
                                     epgSyncMode = command.epgSyncMode,
-                                    liveSyncMode = ProviderXtreamLiveSyncMode.AUTO,
+                                    vodClassificationEnabled = command.m3uVodClassificationEnabled,
                                     guideSourcePolicy = command.guideSourcePolicy,
-                                    channelLogoSourcePolicy = command.channelLogoSourcePolicy,
-                                    preferredLiveStreamFormat = parsedXtream.preferredLiveStreamFormat
+                                    channelLogoSourcePolicy = command.channelLogoSourcePolicy
                                 ),
                                 existingProviderId = command.existingProviderId
                             ),

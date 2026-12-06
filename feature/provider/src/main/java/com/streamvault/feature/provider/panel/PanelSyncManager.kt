@@ -371,6 +371,7 @@ internal class RepositoryPanelProviderGateway(
             PanelPlaylistType.M3U -> validate.addM3u(
                 M3uProviderSetupCommand(url = playlist.url.orEmpty(), name = playlist.name, existingProviderId = localId)
             )
+            // Canonical Add provider pipeline. Panel ownership only supplies the stable ID.
             PanelPlaylistType.XTREAM -> validate.loginXtream(
                 XtreamProviderSetupCommand(
                     serverUrl = playlist.server.orEmpty(),

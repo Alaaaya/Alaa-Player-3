@@ -358,7 +358,7 @@ class ValidateAndAddProviderTest {
     }
 
     @Test
-    fun auto_converts_xtream_playlist_url_to_xtream_login() = runTest {
+    fun exported_playlist_defers_protocol_selection_until_server_response() = runTest {
         val repository = FakeProviderRepository()
         val useCase = ValidateAndAddProvider(
             providerSetupInputValidator = FakeProviderSetupInputValidator(
@@ -384,23 +384,18 @@ class ValidateAndAddProviderTest {
         )
 
         assertThat(result).isInstanceOf(ValidateAndAddProviderResult.Success::class.java)
-        assertThat(repository.lastM3uCall).isNull()
-        assertThat(repository.lastXtreamCall).isEqualTo(
-            XtreamCall(
-                serverUrl = "http://extapk2302.shop:8080",
-                username = "Hakan1605",
-                password = "wg9daUwzfV",
+        assertThat(repository.lastXtreamCall).isNull()
+        assertThat(repository.lastM3uCall).isEqualTo(
+            M3uCall(
+                url = "http://extapk2302.shop:8080/get.php?username=Hakan1605&password=wg9daUwzfV&type=m3u_plus&output=ts",
                 name = "Imported Playlist",
                 httpUserAgent = "PlaylistAgent/2.0",
                 httpHeaders = "Referer: https://example.com",
-                xtreamFastSyncEnabled = false,
                 epgSyncMode = ProviderEpgSyncMode.BACKGROUND,
-                xtreamLiveSyncMode = ProviderXtreamLiveSyncMode.AUTO,
+                m3uVodClassificationEnabled = false,
                 id = 19L
             )
         )
-        assertThat(repository.lastXtreamConfig?.preferredLiveStreamFormat)
-            .isEqualTo(LiveStreamFormatMode.MPEG_TS)
     }
 
     @Test

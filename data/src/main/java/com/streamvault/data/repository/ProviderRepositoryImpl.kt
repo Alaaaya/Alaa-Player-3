@@ -135,7 +135,8 @@ class ProviderRepositoryImpl @Inject constructor(
     private val liveChannelOrderRepository: LiveChannelOrderRepository,
     private val combinedProfileDao: CombinedM3uProfileDao? = null,
     private val combinedMemberDao: CombinedM3uProfileMemberDao? = null,
-    @param:ApplicationContext private val appContext: Context
+    @param:ApplicationContext private val appContext: Context,
+    private val playlistProtocolResolver: PlaylistProtocolResolver = PlaylistProtocolResolver(okhttp3.OkHttpClient())
 ) : ProviderRepository {
     private companion object {
         const val XTREAM_GUIDE_BATCH_CONCURRENCY = 4
@@ -695,6 +696,8 @@ class ProviderRepositoryImpl @Inject constructor(
             is Result.Error -> Result.error(authResult.message, authResult.exception)
             is Result.Loading -> Result.error("Unexpected loading state")
         }
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
         Result.error("Failed to add Xtream provider: ${e.message}", e)
     }
@@ -738,6 +741,25 @@ class ProviderRepositoryImpl @Inject constructor(
         } else {
             findProviderByConfigurationIdentity(M3uConfig(normalizedUrl))
                 ?.let { loadLegacyProvider(it.id) }
+        }
+
+        // Resolve only the explicit get.php refusal before creating a source generation.
+        // The normal Xtream onboarding path owns authentication, persistence and indexing.
+        playlistProtocolResolver.resolve(normalizedUrl, httpUserAgent, httpHeaders)?.let { fallback ->
+            return loginXtream(
+                serverUrl = fallback.serverUrl,
+                username = fallback.username,
+                password = fallback.password,
+                name = normalizedName.ifBlank { existingProvider?.name ?: providerName },
+                httpUserAgent = httpUserAgent,
+                httpHeaders = httpHeaders,
+                xtreamFastSyncEnabled = false,
+                epgSyncMode = epgSyncMode,
+                guideSourcePolicy = guideSourcePolicy,
+                channelLogoSourcePolicy = channelLogoSourcePolicy,
+                onProgress = onProgress,
+                id = existingProvider?.id ?: id
+            )
         }
 
         val onboardingTarget = if (existingProvider != null) {
