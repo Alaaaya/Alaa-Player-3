@@ -10,7 +10,8 @@ data class Category(
     val count: Int = 0,
     val providerOrder: Int = 0,
     val isAdult: Boolean = false,
-    val isUserProtected: Boolean = false
+    val isUserProtected: Boolean = false,
+    val panelOrder: Int? = null
 ) {
     init {
         require(count >= 0) { "count must be non-negative" }

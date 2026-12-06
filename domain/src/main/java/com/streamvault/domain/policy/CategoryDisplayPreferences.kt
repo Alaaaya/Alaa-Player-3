@@ -12,6 +12,11 @@ fun applyProviderCategoryDisplayPreferences(
     manualCategoryIds: List<Long> = emptyList()
 ): List<Category> {
     val visible = categories.filterNot { it.id in hiddenCategoryIds }
+    if (visible.any { it.panelOrder != null }) {
+        val (personal, provider) = visible.partition { it.isVirtual || it.id == ChannelRepository.ALL_CHANNELS_ID }
+        return personal.sortedBy { if (it.id == ChannelRepository.ALL_CHANNELS_ID) 0 else 1 } +
+            provider.sortedBy { it.panelOrder ?: Int.MAX_VALUE }
+    }
     return when (sortMode) {
         CategorySortMode.DEFAULT -> visible
         CategorySortMode.MANUAL -> orderCategoriesByIds(visible, manualCategoryIds)

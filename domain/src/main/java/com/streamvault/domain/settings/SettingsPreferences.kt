@@ -34,6 +34,10 @@ import kotlinx.coroutines.flow.Flow
 
 /** Preference streams and commands consumed by settings; persistence remains in the data layer. */
 interface SettingsPreferences {
+    fun observePanelCategoryPolicy(providerId: Long): Flow<com.streamvault.domain.model.PanelCategoryPolicy?> =
+        kotlinx.coroutines.flow.flowOf(null)
+    suspend fun setPanelCategoryPolicy(providerId: Long, policy: com.streamvault.domain.model.PanelCategoryPolicy?) {}
+
     val hideStremioAddons: Flow<Boolean>
 
     suspend fun setHideStremioAddons(hidden: Boolean)
