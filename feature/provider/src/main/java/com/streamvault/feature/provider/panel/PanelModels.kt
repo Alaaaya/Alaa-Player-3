@@ -25,7 +25,8 @@ data class PanelPlaylist(
     val epgUrl: String?,
     val server: String?,
     val username: String?,
-    val password: String?
+    val password: String?,
+    val categoryPolicy: com.streamvault.domain.model.PanelCategoryPolicy? = null
 ) {
     val isUsable: Boolean
         get() = (epgUrl.isNullOrBlank() || validHttpUrl(epgUrl)) && when (type) {
@@ -122,7 +123,7 @@ object PanelConfigParser {
             "xtream" -> PanelPlaylistType.XTREAM
             else -> return null
         }
-        return PanelPlaylist(id, str("name") ?: "Playlist", type, str("url"), str("epg_url"), str("server"), str("username"), str("password"))
+        return PanelPlaylist(id, str("name") ?: "Playlist", type, str("url"), str("epg_url"), str("server"), str("username"), str("password"), PanelCategoryPolicyParser.parse(this))
     }
 
     private fun JsonObject.str(name: String): String? {

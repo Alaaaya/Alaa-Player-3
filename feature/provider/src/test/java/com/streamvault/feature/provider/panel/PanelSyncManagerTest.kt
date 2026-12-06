@@ -38,10 +38,15 @@ class PanelSyncManagerTest {
         val upserts = mutableListOf<Pair<PanelPlaylist, Long?>>()
         val deletions = mutableListOf<Long>()
         val epgs = mutableListOf<Pair<Long, String>>()
+        val policies = mutableListOf<Pair<Long, com.streamvault.domain.model.PanelCategoryPolicy?>>()
+        override suspend fun updateCategoryPolicy(id: Long, policy: com.streamvault.domain.model.PanelCategoryPolicy?) {
+            policies += id to policy
+        }
         var sequence = 10L
         var failImportKey: String? = null
         var importCancel = false
         var failDelete = false
+        var failEpg = false
         var afterImport: (() -> Unit)? = null
         override suspend fun existingIds() = ids.toSet()
         override suspend fun ownedProviders(deviceCode: String) =
@@ -64,7 +69,7 @@ class PanelSyncManagerTest {
         }
         override suspend fun updateEpg(id: Long, epgUrl: String): Boolean {
             epgs += id to epgUrl
-            return true
+            return !failEpg
         }
     }
     private fun manager(store: PanelStore = RecordingStore(), gateway: Gateway = Gateway(),
@@ -397,4 +402,45 @@ class PanelSyncManagerTest {
         runCurrent()
         assertEquals(2, calls)
     }
+    @Test fun categoryOnlyRefreshNeverImportsAndFailedSourceUpdateCannotApplyNewSettings() = runTest {
+        val gateway = Gateway()
+        val manager = manager(gateway = gateway)
+        val old = playlist()
+        manager.apply(listOf(old))
+        val policy = com.streamvault.domain.model.PanelCategoryPolicy(
+            "11111111-1111-1111-1111-111111111111", "hc1_" + "a".repeat(64),
+            mapOf("live" to setOf("7")), emptyMap())
+        val reordered = old.copy(categoryPolicy = policy)
+        manager.apply(listOf(reordered))
+        assertEquals(1, gateway.upserts.size)
+        assertEquals(policy, gateway.policies.last().second)
+        val writes = gateway.policies.size
+        gateway.failImportKey = old.id
+        manager.apply(listOf(reordered.copy(url = "https://example.invalid/new",
+            categoryPolicy = policy.copy(providerGeneration = "22222222-2222-2222-2222-222222222222"))))
+        assertEquals(writes, gateway.policies.size)
+        gateway.failImportKey = null
+        manager.apply(listOf(old))
+        assertNull(gateway.policies.last().second)
+    }
+
+    @Test fun committedSourceReplacesSettingsGenerationEvenIfEpgFails() = runTest {
+        val gateway = Gateway()
+        val manager = manager(gateway = gateway)
+        val oldPolicy = com.streamvault.domain.model.PanelCategoryPolicy(
+            "11111111-1111-1111-1111-111111111111", "hc1_" + "a".repeat(64),
+            mapOf("live" to setOf("7")), emptyMap())
+        val old = playlist().copy(categoryPolicy = oldPolicy)
+        manager.apply(listOf(old))
+        gateway.failEpg = true
+        val next = old.copy(url = "https://example.invalid/replacement",
+            categoryPolicy = oldPolicy.copy(providerGeneration = "22222222-2222-2222-2222-222222222222",
+                hiddenIds = mapOf("live" to emptySet())))
+        manager.apply(listOf(next))
+        assertEquals(next.categoryPolicy, gateway.policies.last().second)
+        assertEquals(10L, gateway.policies.last().first)
+        manager.apply(listOf(next.copy(url = "https://example.invalid/third", categoryPolicy = null)))
+        assertNull(gateway.policies.last().second)
+    }
+
 }

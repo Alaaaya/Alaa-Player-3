@@ -69,12 +69,13 @@ class PanelSyncManager internal constructor(
     constructor(
         @ApplicationContext context: Context,
         providerRepository: ProviderRepository,
-        validateAndAddProvider: ValidateAndAddProvider
+        validateAndAddProvider: ValidateAndAddProvider,
+        preferences: com.streamvault.domain.settings.SettingsPreferences
     ) : this(
         KeystorePanelStore(context),
         PanelClient(HttpsPanelTransport(PanelDefaults.BASE_URL, PanelDefaults.ANON_KEY), "Alaa Player 3 / " + Build.MODEL.orEmpty()),
         { Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) },
-        RepositoryPanelProviderGateway(providerRepository, validateAndAddProvider)
+        RepositoryPanelProviderGateway(providerRepository, validateAndAddProvider, preferences)
     )
 
     private val _state = MutableStateFlow(PanelUiState())
@@ -292,6 +293,9 @@ class PanelSyncManager internal constructor(
             }
             // The importer may only return the durable owned ID, never a deduplicated manual ID.
             if (providers.ownedProviders(code)[playlist.id] != changed) continue
+            // The catalogue has committed to this source. Replace its entire settings
+            // generation now, even if the separate EPG update subsequently fails.
+            providers.updateCategoryPolicy(changed, playlist.categoryPolicy)
             byId[playlist.id] = PanelMapping(playlist.id, changed, "")
             // A cache write failure does NOT delete the durable provider; restart resumes it.
             persist()
@@ -304,6 +308,16 @@ class PanelSyncManager internal constructor(
             }
         }
         if (saved.mappings != byId.values.map { StoredMapping(it.panelId, it.localProviderId, it.fingerprint) }) persist()
+        // Settings refresh independently of source fingerprints. Never re-import a source just
+        // because an admin reorders or hides categories, and never apply a new generation
+        // when the corresponding staged provider update did not finish successfully.
+        val owned = providers.ownedProviders(code)
+        for (playlist in playlists.filter { it.isUsable }) {
+            val mapping = byId[playlist.id] ?: continue
+            if (owned[playlist.id] == mapping.localProviderId && mapping.fingerprint == playlist.fingerprint()) {
+                providers.updateCategoryPolicy(mapping.localProviderId, playlist.categoryPolicy)
+            }
+        }
         val currentIds = providers.existingIds()
         providers.ownedProviders(code).values.count { it in currentIds }
     }
@@ -320,11 +334,13 @@ internal interface PanelProviderGateway {
     suspend fun upsert(deviceCode: String, playlist: PanelPlaylist, existingId: Long?): Long?
     suspend fun delete(id: Long): Boolean
     suspend fun updateEpg(id: Long, epgUrl: String): Boolean = true
+    suspend fun updateCategoryPolicy(id: Long, policy: com.streamvault.domain.model.PanelCategoryPolicy?) {}
 }
 
 internal class RepositoryPanelProviderGateway(
     private val repository: ProviderRepository,
-    private val validate: ValidateAndAddProvider
+    private val validate: ValidateAndAddProvider,
+    private val preferences: com.streamvault.domain.settings.SettingsPreferences? = null
 ) : PanelProviderGateway {
     override suspend fun existingIds(): Set<Long> = repository.getProviders().first().map { it.id }.toSet()
 
@@ -419,5 +435,13 @@ internal class RepositoryPanelProviderGateway(
         return repository.updateProvider(provider.copy(epgUrl = epgUrl)) is Result.Success
     }
 
-    override suspend fun delete(id: Long): Boolean = repository.deleteProvider(id) is Result.Success
+    override suspend fun updateCategoryPolicy(id: Long, policy: com.streamvault.domain.model.PanelCategoryPolicy?) {
+        preferences?.setPanelCategoryPolicy(id, policy)
+    }
+
+    override suspend fun delete(id: Long): Boolean {
+        if (repository.deleteProvider(id) !is Result.Success) return false
+        preferences?.setPanelCategoryPolicy(id, null)
+        return true
+    }
 }
