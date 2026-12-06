@@ -92,3 +92,8 @@ final_narrow_*.log
 gradle_*_test*.log
 gradle_*_rerun.log
 /live-channel-*.log
+
+# Persistent AP3 signing credentials and local delivery state
+.signing/
+*.pass
+alaa-player3-delivery.properties

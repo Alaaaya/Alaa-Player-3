@@ -27,10 +27,19 @@ plugins {
     alias(libs.plugins.kover)
 }
 
-val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties()
-if (keystorePropertiesFile.exists()) {
-    FileInputStream(keystorePropertiesFile).use(keystoreProperties::load)
+// Every installable variant uses the same external, backed-up release identity.
+val ap3SigningDirectory = File(System.getProperty("user.home"), ".signing")
+val ap3KeyStoreFile = File(ap3SigningDirectory, "alaa-player3.jks")
+val ap3PasswordFile = File(ap3SigningDirectory, "alaa-player3.pass")
+require(ap3KeyStoreFile.isFile && ap3PasswordFile.isFile) {
+    "Restore the persistent AP3 release keystore and password before building. Never generate a replacement."
+}
+val ap3SigningPassword = ap3PasswordFile.readText().trimEnd()
+val keystoreProperties = Properties().apply {
+    setProperty("storeFile", ap3KeyStoreFile.absolutePath)
+    setProperty("storePassword", ap3SigningPassword)
+    setProperty("keyAlias", "alaa-player3")
+    setProperty("keyPassword", ap3SigningPassword)
 }
 
 val localPropertiesFile = rootProject.file("local.properties")
@@ -41,6 +50,7 @@ if (localPropertiesFile.exists()) {
 
 // Opt-in performance APK has isolated app storage and never seeds real accounts.
 val xtreamSyncBenchmark = providers.gradleProperty("xtreamSyncBenchmark").orNull == "true"
+require(!xtreamSyncBenchmark) { "Identity-isolated benchmark builds are not permitted for AP3." }
 fun localProp(key: String): String =
     if (xtreamSyncBenchmark) "" else localProperties.getProperty(key, "")
 
@@ -52,7 +62,7 @@ val traktCallback = runCatching { URI(traktRedirectUri) }.getOrNull()
 fun buildStringLiteral(value: String): String = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 fun computeOfficialSigningCertSha256(): String {
-    if (!keystorePropertiesFile.exists()) return ""
+    if (!ap3KeyStoreFile.exists()) return ""
 
     val storePath = keystoreProperties.getProperty("storeFile") ?: return ""
     val storePassword = keystoreProperties.getProperty("storePassword") ?: return ""
@@ -72,6 +82,30 @@ fun computeOfficialSigningCertSha256(): String {
 }
 
 val officialSigningCertSha256 = computeOfficialSigningCertSha256()
+require(officialSigningCertSha256.replace(":", "").lowercase() ==
+    "4b895166923cf9a6fbe7612f6306be99bcea11e30c376f7dd8df3237b5894991") {
+    "AP3 release signing certificate mismatch. Restore the original key; never replace it."
+}
+
+abstract class VerifyAp3UpdateIdentityTask : DefaultTask() {
+    @get:org.gradle.api.tasks.Input
+    var candidateVersionCode: Int = 0
+
+    @get:org.gradle.api.tasks.Input
+    var deliveryStatePath: String = ""
+
+    @TaskAction
+    fun verify() {
+        val state = Properties()
+        val file = File(deliveryStatePath)
+        require(file.isFile) { "Restore AP3 delivery version state before building." }
+        file.inputStream().use(state::load)
+        val previous = state.getProperty("versionCode").toInt()
+        require(candidateVersionCode > previous) {
+            "AP3 versionCode must increase beyond the last delivered build ($previous)."
+        }
+    }
+}
 
 android {
     namespace = "com.streamvault.app"
@@ -88,7 +122,7 @@ android {
         applicationId = "com.alaa.player3"
         minSdk = 25
         targetSdk = 36
-        versionCode = 30
+        versionCode = 31
         versionName = "1.2.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "TRAKT_CLIENT_ID", buildStringLiteral(traktClientId))
@@ -122,7 +156,7 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (ap3KeyStoreFile.exists()) {
             create("release") {
                 storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
                 storePassword = keystoreProperties.getProperty("storePassword")
@@ -158,7 +192,7 @@ android {
             // Keep beta close to release behavior but faster for CI/test distribution.
             isMinifyEnabled = false
             isShrinkResources = false
-            if (keystorePropertiesFile.exists()) {
+            if (ap3KeyStoreFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
             matchingFallbacks += listOf("release")
@@ -168,7 +202,7 @@ android {
             isDebuggable = false
             isMinifyEnabled = false
             isShrinkResources = false
-            if (keystorePropertiesFile.exists()) {
+            if (ap3KeyStoreFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
             matchingFallbacks += listOf("release")
@@ -186,7 +220,7 @@ android {
             buildConfigField("String", "XTREAM_DEV_NAME", "\"${localProp("xtream.dev.name")}\"")
             buildConfigField("String", "M3U_DEV_URL", "\"${localProp("m3u.dev.url")}\"")
             buildConfigField("String", "M3U_DEV_NAME", "\"${localProp("m3u.dev.name")}\"")
-            if (keystorePropertiesFile.exists()) {
+            if (ap3KeyStoreFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
             matchingFallbacks += listOf("release")
@@ -198,10 +232,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (keystorePropertiesFile.exists()) {
+            if (ap3KeyStoreFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+    }
+
+    buildTypes.configureEach {
+        applicationIdSuffix = ""
+        signingConfig = signingConfigs.getByName("release")
     }
 
     baselineProfile {
@@ -612,3 +651,10 @@ tasks.configureEach {
         outputs.upToDateWhen(ReleaseR8DexOutputSpec(releaseDexOutputDirectory, requireDexOutput = true))
     }
 }
+
+// Fail closed before producing any APK, including debug and beta test builds.
+val verifyAp3UpdateIdentity = tasks.register<VerifyAp3UpdateIdentityTask>("verifyAp3UpdateIdentity") {
+    candidateVersionCode = android.defaultConfig.versionCode ?: error("AP3 versionCode is required")
+    deliveryStatePath = File(ap3SigningDirectory, "alaa-player3-delivery.properties").absolutePath
+}
+tasks.named("preBuild").configure { dependsOn(verifyAp3UpdateIdentity) }
