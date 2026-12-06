@@ -11,6 +11,7 @@ import com.streamvault.data.manager.recording.RecordingHttpClientFactory
 import com.streamvault.data.manager.recording.RecordingNetworkProfile
 import com.streamvault.data.remote.http.DefaultUserAgentInterceptor
 import com.streamvault.data.remote.http.buildAppRequestProfile
+import com.streamvault.data.remote.http.buildCatalogRequestProfile
 import com.streamvault.data.remote.http.buildAppUserAgent
 import com.streamvault.data.remote.http.buildOpenSubtitlesUserAgent
 import com.streamvault.data.remote.stalker.OkHttpStalkerApiService
@@ -127,7 +128,7 @@ object NetworkModule {
         OkHttpXtreamApiService(
             client = okHttpClient,
             json = xtreamJson,
-            defaultRequestProfile = buildAppRequestProfile(BuildConfig.VERSION_NAME, ownerTag = "app/xtream")
+            defaultRequestProfile = buildCatalogRequestProfile(ownerTag = "app/xtream")
         )
 
     @Provides
