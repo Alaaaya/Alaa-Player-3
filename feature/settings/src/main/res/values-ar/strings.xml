@@ -1175,4 +1175,15 @@
     <string name="settings_pause_downloads_during_playback">إيقاف التنزيلات مؤقتًا أثناء التشغيل</string>
     <string name="settings_pause_downloads_during_playback_subtitle">تتوقف التنزيلات الجارية مؤقتًا أثناء تشغيل فيديو وتُستأنف عند مغادرة المشغّل.</string>
     <string name="settings_epg_playlist_source_name">دليل قائمة التشغيل %1$d</string>
+    <string name="settings_based_on">مبني على</string>
+    <string name="settings_theme_universe_royal">أزرق ملكي</string>
+    <string name="settings_theme_universe_prayer">صلاة الغروب</string>
+    <string name="settings_theme_universe_harak">هارك · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">أطلس</string>
+    <string name="settings_theme_universe_graphite">غرافيت</string>
+    <string name="settings_theme_universe_aurora">شفق</string>
+    <string name="universe_settings_provider">إضافة مصدر</string>
+    <string name="universe_settings_advanced">كل الإعدادات</string>
+    <string name="universe_settings_prayer">الصلاة والأذان</string>
+    <string name="universe_settings_original_themes">ثيمات StreamVault الأصلية</string>
 </resources>

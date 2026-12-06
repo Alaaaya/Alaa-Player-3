@@ -20,6 +20,10 @@ import javax.inject.Singleton
 private const val GITHUB_RELEASES_LATEST_URL = "https://api.github.com/repos/Davidona/StreamVault-IPTV/releases/latest"
 private const val GITHUB_RELEASES_LIST_URL = "https://api.github.com/repos/Davidona/StreamVault-IPTV/releases?per_page=20"
 
+/** Only builds with the upstream package id (ignoring .debug/.beta) may follow upstream releases. */
+internal fun isUpstreamUpdateEligible(applicationId: String, officialApplicationId: String): Boolean =
+    applicationId.removeSuffix(".debug").removeSuffix(".beta") == officialApplicationId.trim()
+
 data class GitHubReleaseInfo(
     val versionName: String,
     val versionCode: Int?,
@@ -40,7 +44,15 @@ class GitHubReleaseChecker @Inject constructor(
         private val STRUCTURED_TAG_REGEX = Regex("""^v?(.+?)\+(\d+)$""", RegexOption.IGNORE_CASE)
     }
 
+    /** Test seam: lets tests simulate the official package id. Null uses the real build. */
+    internal var applicationIdOverride: String? = null
+    private val applicationIdForUpdates: String get() = applicationIdOverride ?: BuildConfig.APPLICATION_ID
+
     suspend fun fetchLatestRelease(): Result<GitHubReleaseInfo> = withContext(Dispatchers.IO) {
+        // Alaa Player 3 is a fork: never offer the upstream StreamVault build as an update.
+        if (!isUpstreamUpdateEligible(applicationIdForUpdates, BuildConfig.OFFICIAL_APPLICATION_ID)) {
+            return@withContext Result.error(context.getString(R.string.update_check_invalid_response))
+        }
         try {
             val updateChannel = AppUpdateChannel.fromCurrentBuild()
             val request = Request.Builder()

@@ -8,6 +8,7 @@ import com.streamvault.data.sync.ProviderSyncStateSource
 import com.streamvault.feature.catalog.R
 import com.streamvault.feature.catalog.api.CatalogAppUpdatePort
 import com.streamvault.feature.catalog.api.CatalogUpdateAction
+import com.streamvault.domain.model.Result
 import com.streamvault.domain.model.ActiveLiveSource
 import com.streamvault.domain.model.AppHomeDashboardShelf
 import com.streamvault.domain.model.Category
@@ -935,6 +936,19 @@ class DashboardViewModel @Inject constructor(
                 }
                 else -> Unit
             }
+        }
+    }
+
+    private var universeRefreshJob:kotlinx.coroutines.Job?=null
+    fun refreshUniverseProvider() {
+        if(universeRefreshJob?.isActive==true)return
+        val providerId=_uiState.value.provider?.id?:return
+        universeRefreshJob=viewModelScope.launch {
+            try {
+                val result=providerRepository.refreshProviderData(providerId,force=true)
+                if(result is Result.Error)_uiState.value=_uiState.value.copy(userMessage=result.message)
+            } catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+              catch(_:Exception){_uiState.value=_uiState.value.copy(userMessage=appContext.getString(R.string.home_error_load_failed))}
         }
     }
 

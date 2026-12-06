@@ -1163,4 +1163,15 @@
     <string name="settings_pause_downloads_during_playback">Παύση λήψεων κατά την αναπαραγωγή</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Οι λήψεις σε εξέλιξη τίθενται σε παύση όσο παίζει ένα βίντεο και συνεχίζονται όταν βγείτε από το πρόγραμμα αναπαραγωγής.</string>
     <string name="settings_epg_playlist_source_name">Οδηγός λίστας %1$d</string>
+    <string name="settings_based_on">Βασίζεται στο</string>
+    <string name="settings_theme_universe_royal">Βασιλικό μπλε</string>
+    <string name="settings_theme_universe_prayer">Προσευχή ηλιοβασιλέματος</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Προσθήκη παρόχου</string>
+    <string name="universe_settings_advanced">Όλες οι ρυθμίσεις</string>
+    <string name="universe_settings_prayer">Προσευχή και αντάν</string>
+    <string name="universe_settings_original_themes">Αρχικά θέματα StreamVault</string>
 </resources>

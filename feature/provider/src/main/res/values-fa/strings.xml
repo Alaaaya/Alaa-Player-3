@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">نمایه سفارشی</string>
     <string name="setup_drive_date_unavailable">تاریخ در دسترس نیست</string>
     <string name="setup_drive_size_unavailable">اندازه در دسترس نیست</string>
+    <string name="panel_title">پنل Alaa</string>
+    <string name="panel_body">این کد را برای ارائه‌دهنده‌تان بفرستید. پس از فعال‌سازی دستگاه، لیست‌های پخش خودکار اضافه می‌شوند.</string>
+    <string name="panel_qr_description">کد QR برای کد فعال‌سازی دستگاه</string>
+    <string name="panel_status_starting">در حال شروع…</string>
+    <string name="panel_status_waiting">در انتظار فعال‌سازی</string>
+    <string name="panel_status_active">فعال شد. لیست‌های پخش خودکار همگام می‌شوند.</string>
+    <string name="panel_status_stopped">فعال‌سازی این دستگاه متوقف شد</string>
+    <string name="panel_status_offline">اتصالی نیست. آخرین لیست‌ها در دسترس می‌مانند.</string>
+    <string name="panel_status_error">دسترسی به پنل ممکن نبود. تلاش دوباره.</string>
+    <string name="panel_continue">ادامه</string>
+    <string name="setup_tab_alaa_panel">پنل Alaa</string>
+    <string name="setup_alaa_panel_card_body">فعال‌سازی با کد یا QR</string>
 </resources>

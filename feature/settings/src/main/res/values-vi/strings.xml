@@ -1160,4 +1160,15 @@
     <string name="settings_pause_downloads_during_playback">Tạm dừng tải xuống khi đang phát</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Các lượt tải xuống đang chạy sẽ tạm dừng khi video đang phát và tiếp tục khi bạn rời trình phát.</string>
     <string name="settings_epg_playlist_source_name">Hướng dẫn danh sách phát %1$d</string>
+    <string name="settings_based_on">Dựa trên</string>
+    <string name="settings_theme_universe_royal">Xanh hoàng gia</string>
+    <string name="settings_theme_universe_prayer">Cầu nguyện hoàng hôn</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Thêm nhà cung cấp</string>
+    <string name="universe_settings_advanced">Tất cả cài đặt</string>
+    <string name="universe_settings_prayer">Cầu nguyện và adhan</string>
+    <string name="universe_settings_original_themes">Giao diện StreamVault gốc</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Profil personalizat</string>
     <string name="setup_drive_date_unavailable">Data nu este disponibilă</string>
     <string name="setup_drive_size_unavailable">Dimensiunea nu este disponibilă</string>
+    <string name="panel_title">Panou Alaa</string>
+    <string name="panel_body">Trimite acest cod furnizorului tău. Listele sunt adăugate automat după activarea dispozitivului.</string>
+    <string name="panel_qr_description">Cod QR pentru codul de activare al dispozitivului</string>
+    <string name="panel_status_starting">Se pornește…</string>
+    <string name="panel_status_waiting">Se așteaptă activarea</string>
+    <string name="panel_status_active">Activat. Listele se sincronizează automat.</string>
+    <string name="panel_status_stopped">Activarea a fost oprită pentru acest dispozitiv</string>
+    <string name="panel_status_offline">Fără conexiune. Ultimele liste rămân disponibile.</string>
+    <string name="panel_status_error">Panoul nu poate fi accesat. Se reîncearcă.</string>
+    <string name="panel_continue">Continuă</string>
+    <string name="setup_tab_alaa_panel">Panou Alaa</string>
+    <string name="setup_alaa_panel_card_body">Activează cu cod sau QR</string>
 </resources>

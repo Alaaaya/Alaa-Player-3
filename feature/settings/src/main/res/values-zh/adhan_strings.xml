@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">宣礼</string>
+    <string name="adhan_voice">宣礼员声音</string>
+    <string name="adhan_voice_number">声音 %1$d</string>
+    <string name="adhan_credits">音频来源与许可</string>
+    <string name="adhan_permission">请允许通知和精确闹钟。若拒绝，自动音频将保持关闭。</string>
+    <string name="adhan_source">Ar-Rahma Mülheim 清真寺礼拜时间（Mawaqit），Europe/Berlin。启用前保持关闭。</string>
+    <string name="adhan_playing">正在播放宣礼</string>
+    <string name="adhan_stop">停止</string>
+    <string name="adhan_modified">音频已转换</string>
+    <string name="adhan_recited_uploaded">诵读：%1$s；上传：%2$s</string>
+</resources>

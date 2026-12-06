@@ -358,6 +358,11 @@ public fun SettingsContentPane(
                             targetFocusModifier = searchTargetModifier,
                         )
                     }
+                    if (dialogState.selectedCategory == 9 &&
+                        (page == null || page == SettingsPage.APPEARANCE)
+                    ) {
+                        item(key = "adhan.settings") { SettingsAdhanSection() }
+                    }
                     if (dialogState.selectedCategory in listOf(2, 8, 9)) {
                         settingsBrowsingSection(
                             uiState = uiState,

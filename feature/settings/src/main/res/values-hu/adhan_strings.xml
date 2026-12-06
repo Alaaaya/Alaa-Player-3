@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Imahívás</string>
+    <string name="adhan_voice">Müezzin hangja</string>
+    <string name="adhan_voice_number">%1$d. hang</string>
+    <string name="adhan_credits">Hangforrások és licencek</string>
+    <string name="adhan_permission">Engedélyezze az értesítéseket és a pontos ébresztéseket. Elutasítás esetén az automatikus hang kikapcsolva marad.</string>
+    <string name="adhan_source">Az Ar-Rahma Mülheim mecset időpontjai (Mawaqit), Europe/Berlin. Bekapcsolásig kikapcsolva.</string>
+    <string name="adhan_playing">Imahívás lejátszása</string>
+    <string name="adhan_stop">Leállítás</string>
+    <string name="adhan_modified">Átalakított hang</string>
+    <string name="adhan_recited_uploaded">Előadja %1$s; feltöltötte %2$s</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.streamvault.feature.catalog.presentation.dashboard
 
+import com.streamvault.core.ui.design.universe.*
 import com.streamvault.core.ui.layout.isPortraitLayout
 
 import com.streamvault.core.ui.design.BrowseShapes
@@ -116,13 +117,43 @@ fun DashboardScreen(
     val nowMs by CatalogChannelProgressTicker.nowMs.collectAsStateWithLifecycle()
     val provider = uiState.provider
     val snackbarHostState = remember { SnackbarHostState() }
+    val universeAppearance=LocalUniverseAppearance.current
+    val universeContext=androidx.compose.ui.platform.LocalContext.current
     var showHomeCustomizationDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.userMessage) {
         uiState.userMessage?.let { message ->
-            snackbarHostState.showSnackbar(message)
+            if(universeAppearance!=null)android.widget.Toast.makeText(universeContext,message,android.widget.Toast.LENGTH_LONG).show()
+            else snackbarHostState.showSnackbar(message)
             viewModel.userMessageShown()
         }
+    }
+
+    LocalUniverseAppearance.current?.let { universe ->
+        val entries = uiState.recentMovies.map { movie ->
+            UniverseEntry("movie-${movie.id}",movie.name,"movie",movie.posterUrl,movie.plot.orEmpty()) { onMovieClick(movie) }
+        } + uiState.recentSeries.map { series ->
+            UniverseEntry("series-${series.id}",series.name,"series",series.posterUrl,series.plot.orEmpty()) { onSeriesClick(series) }
+        } + uiState.recentChannels.map { channel ->
+            UniverseEntry("live-${channel.id}",channel.name,"live",channel.logoUrl) { onRecentChannelClick(channel,uiState.currentCombinedProfileId) }
+        }
+        UniverseScene(universe,UniverseModel(providerName=provider?.name,entries=entries,
+            liveCount=uiState.stats.liveChannelCount,movieCount=uiState.stats.movieLibraryCount,
+            seriesCount=uiState.stats.seriesLibraryCount,loading=uiState.isLoading),home=true,onNavigate={ action ->
+            when(action) {
+                UniverseAction.HOME,UniverseAction.BACK -> Unit
+                UniverseAction.LIVE -> onDestinationRequested(AppDestination.LiveTv())
+                UniverseAction.MOVIES -> onDestinationRequested(AppDestination.Movies)
+                UniverseAction.SERIES -> onDestinationRequested(AppDestination.Series)
+                UniverseAction.PROVIDERS -> onAddProvider()
+                UniverseAction.FAVORITES -> onDestinationRequested(AppDestination.LiveTv(com.streamvault.domain.model.VirtualCategoryIds.FAVORITES))
+                UniverseAction.RECENT -> onDestinationRequested(AppDestination.LiveTv(com.streamvault.domain.model.VirtualCategoryIds.RECENT))
+                UniverseAction.SEARCH -> onDestinationRequested(AppDestination.Search())
+                UniverseAction.REFRESH -> viewModel.refreshUniverseProvider()
+                UniverseAction.SETTINGS -> onDestinationRequested(AppDestination.Settings())
+            }
+        })
+        return
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

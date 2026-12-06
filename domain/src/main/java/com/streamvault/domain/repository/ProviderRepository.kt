@@ -50,6 +50,13 @@ data class ProviderDeleteOutcome(
 }
 
 interface ProviderRepository {
+    /** Proof of panel ownership, never inferred from names, URLs, or credentials. */
+    suspend fun getPanelOwnedProviders(deviceCode: String): Map<String, Long> = emptyMap()
+
+    /** Atomically inserts provider, encrypted snapshot and ownership; returns existing owned ID on retry. */
+    suspend fun ensurePanelOwnedProvider(deviceCode: String, playlistId: String, provider: Provider): Result<Long> =
+        Result.error("Panel ownership is not supported")
+
     /** Reconcile saved Live ordering after a complete catalog refresh. */
     suspend fun reconcileLiveOrderingAfterRefresh(providerId: Long) = Unit
     fun getProviders(): Flow<List<Provider>>

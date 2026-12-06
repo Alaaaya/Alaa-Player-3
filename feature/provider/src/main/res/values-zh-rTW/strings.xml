@@ -251,4 +251,16 @@
     <string name="setup_stalker_profile_custom">自訂設定檔</string>
     <string name="setup_drive_date_unavailable">日期無法使用</string>
     <string name="setup_drive_size_unavailable">大小無法使用</string>
+    <string name="panel_title">Alaa 面板</string>
+    <string name="panel_body">將此代碼傳送給你的供應商。裝置啟用後，播放清單會自動新增。</string>
+    <string name="panel_qr_description">裝置啟用碼的 QR 碼</string>
+    <string name="panel_status_starting">正在啟動…</string>
+    <string name="panel_status_waiting">等待啟用</string>
+    <string name="panel_status_active">已啟用。播放清單會自動同步。</string>
+    <string name="panel_status_stopped">此裝置的啟用已停止</string>
+    <string name="panel_status_offline">沒有連線。最近的播放清單仍可使用。</string>
+    <string name="panel_status_error">無法連線到面板，正在重試。</string>
+    <string name="panel_continue">繼續</string>
+    <string name="setup_tab_alaa_panel">Alaa 面板</string>
+    <string name="setup_alaa_panel_card_body">以代碼或 QR 碼啟用</string>
 </resources>

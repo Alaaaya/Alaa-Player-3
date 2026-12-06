@@ -43,6 +43,12 @@ data class AppPalette(
         const val ROSE_ID = "rose"
         const val AMOLED_BLACK_ID = "amoled_black"
         const val VINTAGE_ID = "vintage"
+        const val UNIVERSE_ROYAL_ID = "universe_royal"
+        const val UNIVERSE_PRAYER_ID = "universe_prayer"
+        const val UNIVERSE_HARAK_ID = "universe_harak"
+        const val UNIVERSE_ATLAS_ID = "universe_atlas"
+        const val UNIVERSE_GRAPHITE_ID = "universe_graphite"
+        const val UNIVERSE_AURORA_ID = "universe_aurora"
 
         fun forTheme(themeId: String?): AppPalette = when (themeId?.trim()?.lowercase()) {
             M3_PURPLE_ID -> m3Purple()
@@ -53,6 +59,12 @@ data class AppPalette(
             ROSE_ID -> rose()
             AMOLED_BLACK_ID -> amoledBlack()
             VINTAGE_ID -> vintage()
+            UNIVERSE_ROYAL_ID -> universeRoyal()
+            UNIVERSE_PRAYER_ID -> universePrayer()
+            UNIVERSE_HARAK_ID -> universeHarak()
+            UNIVERSE_ATLAS_ID -> universeAtlas()
+            UNIVERSE_GRAPHITE_ID -> universeGraphite()
+            UNIVERSE_AURORA_ID -> universeAurora()
             else -> classicBlue()
         }
 
@@ -325,5 +337,132 @@ data class AppPalette(
             heroBottom = Color(0xF2F3EBDD),
             isLight = true
         )
-    }
+
+        fun universeRoyal(): AppPalette = AppPalette(
+            canvas = Color(0xFF061D55),
+            canvasElevated = Color(0xFF073D85),
+            surface = Color(0xFF0A2A6B),
+            surfaceElevated = Color(0xFF123C86),
+            surfaceEmphasis = Color(0xFF123C86),
+            surfaceAccent = Color(0xFF123C86),
+            controlContainer = Color(0xFF123C86),
+            selectedContainer = Color(0xFF518DF4),
+            onSelectedContainer = Color(0xFF061D55),
+            brand = Color(0xFF518DF4),
+            brandMuted = Color(0x33518DF4),
+            brandStrong = Color(0xFF8FB5FF),
+            onPrimary = Color(0xFF061D55),
+            focus = Color(0xFFFFFFFF),
+            textPrimary = Color(0xFFE2EAF6),
+            textSecondary = Color(0xFFB8C8E8),
+            textTertiary = Color(0xFF9FB3D6),
+            textDisabled = Color(0xFF9FB3D6),
+            live = Color(0xFFFF6C70),
+            success = Color(0xFF83D2AA),
+            warning = Color(0xFFFFC878),
+            info = Color(0xFF8DCDE0),
+            divider = Color(0x1AE2EAF6),
+            outline = Color(0x33518DF4),
+            heroTop = Color(0xCC061D55),
+            heroBottom = Color(0xF2061D55),
+            isLight = false
+        )
+
+        fun universePrayer(): AppPalette = AppPalette(
+            canvas = Color(0xFF0B1429),
+            canvasElevated = Color(0xFF0D1F3C),
+            surface = Color(0xFF12284A),
+            surfaceElevated = Color(0xFF1B3A5E),
+            surfaceEmphasis = Color(0xFF1B3A5E),
+            surfaceAccent = Color(0xFF1B3A5E),
+            controlContainer = Color(0xFF1B3A5E),
+            selectedContainer = Color(0xFF59BFFF),
+            onSelectedContainer = Color(0xFF0B1429),
+            brand = Color(0xFF59BFFF),
+            brandMuted = Color(0x3359BFFF),
+            brandStrong = Color(0xFF8FD5FF),
+            onPrimary = Color(0xFF0B1429),
+            focus = Color(0xFF67ECFF),
+            textPrimary = Color(0xFFF2FAFF),
+            textSecondary = Color(0xFFC3DCEE),
+            textTertiary = Color(0xFF9AB6CE),
+            textDisabled = Color(0xFF9AB6CE),
+            live = Color(0xFFFF6C70),
+            success = Color(0xFF83D2AA),
+            warning = Color(0xFFFFC878),
+            info = Color(0xFF8DCDE0),
+            divider = Color(0x1AF2FAFF),
+            outline = Color(0x3358C6EE),
+            heroTop = Color(0xCC0B1429),
+            heroBottom = Color(0xF20B1429),
+            isLight = false
+        )
+
+        fun universeHarak(): AppPalette = AppPalette(
+            canvas = Color(0xFF060608),
+            canvasElevated = Color(0xFF0D0C10),
+            surface = Color(0xFF121116),
+            surfaceElevated = Color(0xFF201D26),
+            surfaceEmphasis = Color(0xFF201D26),
+            surfaceAccent = Color(0xFF201D26),
+            controlContainer = Color(0xFF201D26),
+            selectedContainer = Color(0xFFD6B254),
+            onSelectedContainer = Color(0xFF060608),
+            brand = Color(0xFFD6B254),
+            brandMuted = Color(0x33D6B254),
+            brandStrong = Color(0xFFF2D685),
+            onPrimary = Color(0xFF060608),
+            focus = Color(0xFFFDEEB5),
+            textPrimary = Color(0xFFF5EEDC),
+            textSecondary = Color(0xFFA59C86),
+            textTertiary = Color(0xFF8D846E),
+            textDisabled = Color(0xFF8D846E),
+            live = Color(0xFFFF6C70),
+            success = Color(0xFF83D2AA),
+            warning = Color(0xFFFFC878),
+            info = Color(0xFF8DCDE0),
+            divider = Color(0x1AF5EEDC),
+            outline = Color(0x665F4E2F),
+            heroTop = Color(0xCC060608),
+            heroBottom = Color(0xF2060608),
+            isLight = false
+        )
+
+        fun universeAtlas(): AppPalette = AppPalette(
+            canvas = Color(0xFF0A0D1A),
+            canvasElevated = Color(0xFF171B30),
+            surface = Color(0xFF171B30),
+            surfaceElevated = Color(0xFF21253E),
+            surfaceEmphasis = Color(0xFF21253E),
+            surfaceAccent = Color(0xFF21253E),
+            controlContainer = Color(0xFF21253E),
+            selectedContainer = Color(0xFFD8B9FF),
+            onSelectedContainer = Color(0xFF2A1747),
+            brand = Color(0xFFD8B9FF),
+            brandMuted = Color(0x33D8B9FF),
+            brandStrong = Color(0xFFEBD8FF),
+            onPrimary = Color(0xFF2A1747),
+            focus = Color(0xFFFFFFFF),
+            textPrimary = Color(0xFFF8F3FF),
+            textSecondary = Color(0xFFB9BDD5),
+            textTertiary = Color(0xFF9296B3),
+            textDisabled = Color(0xFF9296B3),
+            live = Color(0xFFFF6C70),
+            success = Color(0xFF83D2AA),
+            warning = Color(0xFFFFC878),
+            info = Color(0xFF8DCDE0),
+            divider = Color(0x1AF8F3FF),
+            outline = Color(0xFF303554),
+            heroTop = Color(0xCC0A0D1A),
+            heroBottom = Color(0xF20A0D1A),
+            isLight = false
+        )
+        fun universeGraphite(): AppPalette = universeRoyal().copy(
+            canvas=Color(0xFF0D1620), surface=Color(0xFF152134), surfaceElevated=Color(0xFF233546),
+            brand=Color(0xFF7FE7FF), onPrimary=Color(0xFF0D1620), focus=Color(0xFF7FE7FF))
+        fun universeAurora(): AppPalette = universeRoyal().copy(
+            canvas=Color(0xFF121024), surface=Color(0xFF211B35), surfaceElevated=Color(0xFF432B63),
+            brand=Color(0xFFD3B5FF), onPrimary=Color(0xFF121024), focus=Color(0xFFD3B5FF))
+
+}
 }

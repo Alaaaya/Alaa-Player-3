@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">أذان الصلاة</string>
+    <string name="adhan_voice">صوت المؤذّن</string>
+    <string name="adhan_voice_number">الصوت %1$d</string>
+    <string name="adhan_credits">مصادر الصوت والتراخيص</string>
+    <string name="adhan_permission">اسمح بالإشعارات والمنبّهات الدقيقة لتفعيل الأذان. عند الرفض يبقى الصوت التلقائي متوقفاً.</string>
+    <string name="adhan_source">مواقيت مسجد الرحمة في مولهايم من Mawaqit، بتوقيت برلين. متوقف حتى تفعّله.</string>
+    <string name="adhan_playing">جارٍ تشغيل الأذان</string>
+    <string name="adhan_stop">إيقاف</string>
+    <string name="adhan_modified">تم تحويل الصوت</string>
+    <string name="adhan_recited_uploaded">التلاوة بصوت %1$s؛ رفعه %2$s</string>
+</resources>

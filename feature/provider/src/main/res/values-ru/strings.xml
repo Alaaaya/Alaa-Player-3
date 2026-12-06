@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Пользовательский профиль</string>
     <string name="setup_drive_date_unavailable">Дата недоступна</string>
     <string name="setup_drive_size_unavailable">Размер недоступен</string>
+    <string name="panel_title">Панель Alaa</string>
+    <string name="panel_body">Отправьте этот код своему поставщику. Плейлисты добавятся автоматически после активации устройства.</string>
+    <string name="panel_qr_description">QR-код кода активации устройства</string>
+    <string name="panel_status_starting">Запуск…</string>
+    <string name="panel_status_waiting">Ожидание активации</string>
+    <string name="panel_status_active">Активировано. Плейлисты синхронизируются автоматически.</string>
+    <string name="panel_status_stopped">Активация этого устройства остановлена</string>
+    <string name="panel_status_offline">Нет подключения. Последние плейлисты остаются доступны.</string>
+    <string name="panel_status_error">Не удалось связаться с панелью. Повторяем попытку.</string>
+    <string name="panel_continue">Продолжить</string>
+    <string name="setup_tab_alaa_panel">Панель Alaa</string>
+    <string name="setup_alaa_panel_card_body">Активация по коду или QR</string>
 </resources>

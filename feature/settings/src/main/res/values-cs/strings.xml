@@ -1169,4 +1169,15 @@
     <string name="settings_pause_downloads_during_playback">Pozastavit stahování během přehrávání</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Probíhající stahování se během přehrávání videa pozastaví a po opuštění přehrávače pokračuje.</string>
     <string name="settings_epg_playlist_source_name">Průvodce playlistu %1$d</string>
+    <string name="settings_based_on">Založeno na</string>
+    <string name="settings_theme_universe_royal">Královská modrá</string>
+    <string name="settings_theme_universe_prayer">Západní modlitba</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Přidat poskytovatele</string>
+    <string name="universe_settings_advanced">Všechna nastavení</string>
+    <string name="universe_settings_prayer">Modlitba a adhán</string>
+    <string name="universe_settings_original_themes">Původní motivy StreamVault</string>
 </resources>

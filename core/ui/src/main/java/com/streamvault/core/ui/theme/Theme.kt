@@ -71,6 +71,7 @@ fun StreamVaultTheme(
         AppColors.current = palette
     }
     CompositionLocalProvider(
+        com.streamvault.core.ui.design.universe.LocalUniverseAppearance provides com.streamvault.core.ui.design.universe.UniverseAppearance.fromTheme(themeId),
         LocalAppSpacing provides if (isPortraitLayout()) AppSpacing(
             lg = 16.dp, xl = 24.dp, screenGutter = 12.dp, sectionGap = 20.dp,
             safeTop = 12.dp, safeBottom = 12.dp, safeHoriz = 12.dp

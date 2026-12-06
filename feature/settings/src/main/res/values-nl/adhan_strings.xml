@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Oproep tot gebed</string>
+    <string name="adhan_voice">Stem van de muezzin</string>
+    <string name="adhan_voice_number">Stem %1$d</string>
+    <string name="adhan_credits">Audiobronnen en licenties</string>
+    <string name="adhan_permission">Sta meldingen en exacte alarmen toe. Bij weigering blijft automatische audio uit.</string>
+    <string name="adhan_source">Gebedstijden van moskee Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Uit tot inschakeling.</string>
+    <string name="adhan_playing">Oproep tot gebed wordt afgespeeld</string>
+    <string name="adhan_stop">Stoppen</string>
+    <string name="adhan_modified">Audio geconverteerd</string>
+    <string name="adhan_recited_uploaded">Voorgedragen door %1$s; geüpload door %2$s</string>
+</resources>

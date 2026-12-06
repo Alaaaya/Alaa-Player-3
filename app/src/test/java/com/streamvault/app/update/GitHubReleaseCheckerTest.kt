@@ -41,7 +41,7 @@ class GitHubReleaseCheckerTest {
         whenever(response.isSuccessful).thenReturn(false)
         whenever(response.code).thenReturn(429)
 
-        val result = GitHubReleaseChecker(client, RuntimeEnvironment.getApplication()).fetchLatestRelease()
+        val result = officialChecker(client).fetchLatestRelease()
 
         assertThat(result).isInstanceOf(com.streamvault.domain.model.Result.Error::class.java)
         assertThat((result as com.streamvault.domain.model.Result.Error).message).contains("429")
@@ -61,10 +61,37 @@ class GitHubReleaseCheckerTest {
         whenever(body.contentType()).thenReturn(null)
         whenever(body.byteStream()).thenReturn(ByteArrayInputStream("{not-json".toByteArray()))
 
-        val result = GitHubReleaseChecker(client, RuntimeEnvironment.getApplication()).fetchLatestRelease()
+        val result = officialChecker(client).fetchLatestRelease()
 
         assertThat(result).isInstanceOf(com.streamvault.domain.model.Result.Error::class.java)
         assertThat((result as com.streamvault.domain.model.Result.Error).message)
             .contains("Update check failed")
+    }
+
+    private fun officialChecker(client: OkHttpClient) =
+        GitHubReleaseChecker(client, RuntimeEnvironment.getApplication()).also {
+            it.applicationIdOverride = "com.streamvault.app"
+        }
+
+    @Test
+    fun `upstream eligibility accepts official ids and variants only`() {
+        val official = "com.streamvault.app"
+        assertThat(isUpstreamUpdateEligible("com.streamvault.app", official)).isTrue()
+        assertThat(isUpstreamUpdateEligible("com.streamvault.app.debug", official)).isTrue()
+        assertThat(isUpstreamUpdateEligible("com.streamvault.app.beta", official)).isTrue()
+        assertThat(isUpstreamUpdateEligible("com.alaa.player3", official)).isFalse()
+        assertThat(isUpstreamUpdateEligible("com.alaa.player3.debug", official)).isFalse()
+    }
+
+    @Test
+    fun `fork build makes no http calls and returns an error`() = kotlinx.coroutines.test.runTest {
+        val client = mock<OkHttpClient>()
+        val checker = GitHubReleaseChecker(client, RuntimeEnvironment.getApplication())
+        checker.applicationIdOverride = "com.alaa.player3"
+
+        val result = checker.fetchLatestRelease()
+
+        assertThat(result).isInstanceOf(com.streamvault.domain.model.Result.Error::class.java)
+        org.mockito.kotlin.verifyNoInteractions(client)
     }
 }

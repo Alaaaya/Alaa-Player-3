@@ -9,7 +9,13 @@ enum class AppTheme(val storageValue: String) {
     OCEAN("ocean"),
     ROSE("rose"),
     AMOLED_BLACK("amoled_black"),
-    VINTAGE("vintage");
+    VINTAGE("vintage"),
+    UNIVERSE_ROYAL("universe_royal"),
+    UNIVERSE_PRAYER("universe_prayer"),
+    UNIVERSE_HARAK("universe_harak"),
+    UNIVERSE_ATLAS("universe_atlas"),
+    UNIVERSE_GRAPHITE("universe_graphite"),
+    UNIVERSE_AURORA("universe_aurora");
 
     companion object {
         val DEFAULT: AppTheme = CLASSIC_BLUE

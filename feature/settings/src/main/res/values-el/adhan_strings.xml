@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Κάλεσμα για προσευχή</string>
+    <string name="adhan_voice">Φωνή μουεζίνη</string>
+    <string name="adhan_voice_number">Φωνή %1$d</string>
+    <string name="adhan_credits">Πηγές ήχου και άδειες</string>
+    <string name="adhan_permission">Επιτρέψτε ειδοποιήσεις και ακριβείς συναγερμούς. Αν αρνηθείτε, ο αυτόματος ήχος παραμένει ανενεργός.</string>
+    <string name="adhan_source">Ώρες του τζαμιού Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Ανενεργό μέχρι την ενεργοποίηση.</string>
+    <string name="adhan_playing">Αναπαραγωγή καλέσματος για προσευχή</string>
+    <string name="adhan_stop">Διακοπή</string>
+    <string name="adhan_modified">Μετατροπή ήχου</string>
+    <string name="adhan_recited_uploaded">Απαγγελία από %1$s· μεταφόρτωση από %2$s</string>
+</resources>

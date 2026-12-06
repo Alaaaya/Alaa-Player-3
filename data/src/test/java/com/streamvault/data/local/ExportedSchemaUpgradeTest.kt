@@ -15,7 +15,7 @@ import org.robolectric.RuntimeEnvironment
  * built exactly as N.json describes it (tables, columns, defaults, keys, indices, foreign keys,
  * FTS triggers, setup queries), seeded with one provider and its user data, is opened through the
  * production builder shape (StreamVaultDatabaseMigrationRegistry.all, no destructive fallback).
- * Room runs the chain and validates against the compiled v95 schema; the test then checks that
+ * Room runs the chain and validates against the compiled current schema; the test then checks that
  * the user data survived, the v95 stable keys were backfilled, foreign keys are clean, no stale
  * table or trigger is left behind, and the catalog FTS triggers still work on real writes.
  *

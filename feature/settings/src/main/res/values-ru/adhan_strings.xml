@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Призыв к молитве</string>
+    <string name="adhan_voice">Голос муэдзина</string>
+    <string name="adhan_voice_number">Голос %1$d</string>
+    <string name="adhan_credits">Источники аудио и лицензии</string>
+    <string name="adhan_permission">Разрешите уведомления и точные будильники. При отказе автоматический звук останется выключенным.</string>
+    <string name="adhan_source">Время мечети Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Выключено до включения.</string>
+    <string name="adhan_playing">Воспроизводится призыв к молитве</string>
+    <string name="adhan_stop">Остановить</string>
+    <string name="adhan_modified">Аудио преобразовано</string>
+    <string name="adhan_recited_uploaded">Читает %1$s; загрузил %2$s</string>
+</resources>

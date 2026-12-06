@@ -1159,4 +1159,15 @@
     <string name="settings_pause_downloads_during_playback">播放时暂停下载</string>
     <string name="settings_pause_downloads_during_playback_subtitle">播放视频时暂停正在进行的下载，退出播放器后继续。</string>
     <string name="settings_epg_playlist_source_name">播放列表节目指南 %1$d</string>
+    <string name="settings_based_on">基于</string>
+    <string name="settings_theme_universe_royal">皇家蓝</string>
+    <string name="settings_theme_universe_prayer">日落祷告</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">添加提供商</string>
+    <string name="universe_settings_advanced">所有设置</string>
+    <string name="universe_settings_prayer">礼拜和宣礼</string>
+    <string name="universe_settings_original_themes">StreamVault 原始主题</string>
 </resources>

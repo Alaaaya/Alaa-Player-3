@@ -16,6 +16,12 @@ class AppThemeTest {
         assertThat(AppTheme.ROSE.storageValue).isEqualTo("rose")
         assertThat(AppTheme.AMOLED_BLACK.storageValue).isEqualTo("amoled_black")
         assertThat(AppTheme.VINTAGE.storageValue).isEqualTo("vintage")
+        assertThat(AppTheme.UNIVERSE_ROYAL.storageValue).isEqualTo("universe_royal")
+        assertThat(AppTheme.UNIVERSE_PRAYER.storageValue).isEqualTo("universe_prayer")
+        assertThat(AppTheme.UNIVERSE_HARAK.storageValue).isEqualTo("universe_harak")
+        assertThat(AppTheme.UNIVERSE_ATLAS.storageValue).isEqualTo("universe_atlas")
+        assertThat(AppTheme.UNIVERSE_GRAPHITE.storageValue).isEqualTo("universe_graphite")
+        assertThat(AppTheme.UNIVERSE_AURORA.storageValue).isEqualTo("universe_aurora")
         assertThat(AppTheme.entries.map(AppTheme::storageValue)).containsExactly(
             "classic_blue",
             "m3_purple",
@@ -25,8 +31,22 @@ class AppThemeTest {
             "ocean",
             "rose",
             "amoled_black",
-            "vintage"
+            "vintage",
+            "universe_royal",
+            "universe_prayer",
+            "universe_harak",
+            "universe_atlas",
+            "universe_graphite",
+            "universe_aurora"
         ).inOrder()
+    }
+
+    @Test
+    fun `all theme storage identities round trip`() {
+        AppTheme.entries.forEach { theme ->
+            assertThat(AppTheme.fromStorage(theme.storageValue)).isEqualTo(theme)
+            assertThat(AppTheme.fromStorage("  ${theme.storageValue.uppercase()}  ")).isEqualTo(theme)
+        }
     }
 
     @Test

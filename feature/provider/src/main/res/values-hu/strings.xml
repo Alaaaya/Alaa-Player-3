@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Egyéni profil</string>
     <string name="setup_drive_date_unavailable">A dátum nem elérhető</string>
     <string name="setup_drive_size_unavailable">A méret nem elérhető</string>
+    <string name="panel_title">Alaa panel</string>
+    <string name="panel_body">Küldd el ezt a kódot a szolgáltatódnak. A lejátszási listák az eszköz aktiválása után automatikusan hozzáadódnak.</string>
+    <string name="panel_qr_description">Az eszköz aktiválási kódjának QR-kódja</string>
+    <string name="panel_status_starting">Indítás…</string>
+    <string name="panel_status_waiting">Aktiválásra vár</string>
+    <string name="panel_status_active">Aktiválva. A lejátszási listák automatikusan szinkronizálódnak.</string>
+    <string name="panel_status_stopped">Az aktiválás leállt ezen az eszközön</string>
+    <string name="panel_status_offline">Nincs kapcsolat. Az utolsó listák elérhetők maradnak.</string>
+    <string name="panel_status_error">A panel nem érhető el. Újrapróbálkozás.</string>
+    <string name="panel_continue">Tovább</string>
+    <string name="setup_tab_alaa_panel">Alaa panel</string>
+    <string name="setup_alaa_panel_card_body">Aktiválás kóddal vagy QR-ral</string>
 </resources>

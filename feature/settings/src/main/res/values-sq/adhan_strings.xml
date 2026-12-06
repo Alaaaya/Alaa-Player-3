@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Thirrja për namaz</string>
+    <string name="adhan_voice">Zëri i myezinit</string>
+    <string name="adhan_voice_number">Zëri %1$d</string>
+    <string name="adhan_credits">Burimet audio dhe licencat</string>
+    <string name="adhan_permission">Lejoni njoftimet dhe alarmet e sakta. Nëse refuzoni, audioja automatike mbetet e fikur.</string>
+    <string name="adhan_source">Oraret e xhamisë Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. E fikur deri në aktivizim.</string>
+    <string name="adhan_playing">Po luhet thirrja për namaz</string>
+    <string name="adhan_stop">Ndalo</string>
+    <string name="adhan_modified">Audio e konvertuar</string>
+    <string name="adhan_recited_uploaded">Recituar nga %1$s; ngarkuar nga %2$s</string>
+</resources>

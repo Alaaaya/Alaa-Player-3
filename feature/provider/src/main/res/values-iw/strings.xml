@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">פרופיל מותאם אישית</string>
     <string name="setup_drive_date_unavailable">התאריך אינו זמין</string>
     <string name="setup_drive_size_unavailable">הגודל אינו זמין</string>
+    <string name="panel_title">לוח Alaa</string>
+    <string name="panel_body">שלחו את הקוד הזה לספק שלכם. רשימות ההפעלה יתווספו אוטומטית לאחר הפעלת המכשיר.</string>
+    <string name="panel_qr_description">קוד QR של קוד ההפעלה של המכשיר</string>
+    <string name="panel_status_starting">מתחיל…</string>
+    <string name="panel_status_waiting">ממתין להפעלה</string>
+    <string name="panel_status_active">הופעל. רשימות ההפעלה מסונכרנות אוטומטית.</string>
+    <string name="panel_status_stopped">ההפעלה הופסקה עבור מכשיר זה</string>
+    <string name="panel_status_offline">אין חיבור. הרשימות האחרונות נשארות זמינות.</string>
+    <string name="panel_status_error">לא ניתן להגיע ללוח. מנסה שוב.</string>
+    <string name="panel_continue">המשך</string>
+    <string name="setup_tab_alaa_panel">לוח Alaa</string>
+    <string name="setup_alaa_panel_card_body">הפעלה באמצעות קוד או QR</string>
 </resources>

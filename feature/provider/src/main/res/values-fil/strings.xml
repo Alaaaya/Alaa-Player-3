@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Custom na profile</string>
     <string name="setup_drive_date_unavailable">Hindi available ang petsa</string>
     <string name="setup_drive_size_unavailable">Hindi available ang laki</string>
+    <string name="panel_title">Alaa panel</string>
+    <string name="panel_body">Ipadala ang code na ito sa iyong provider. Awtomatikong idadagdag ang mga playlist kapag na-activate na ang device.</string>
+    <string name="panel_qr_description">QR code para sa activation code ng device</string>
+    <string name="panel_status_starting">Nagsisimula…</string>
+    <string name="panel_status_waiting">Naghihintay ng activation</string>
+    <string name="panel_status_active">Naka-activate na. Awtomatikong sini-sync ang mga playlist.</string>
+    <string name="panel_status_stopped">Huminto ang activation para sa device na ito</string>
+    <string name="panel_status_offline">Walang koneksyon. Magagamit pa rin ang huling mga playlist.</string>
+    <string name="panel_status_error">Hindi maabot ang panel. Sinusubukan muli.</string>
+    <string name="panel_continue">Magpatuloy</string>
+    <string name="setup_tab_alaa_panel">Alaa panel</string>
+    <string name="setup_alaa_panel_card_body">I-activate gamit ang code o QR</string>
 </resources>

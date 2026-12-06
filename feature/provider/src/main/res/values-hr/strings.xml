@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Prilagođeni profil</string>
     <string name="setup_drive_date_unavailable">Datum nije dostupan</string>
     <string name="setup_drive_size_unavailable">Veličina nije dostupna</string>
+    <string name="panel_title">Alaa ploča</string>
+    <string name="panel_body">Pošaljite ovaj kod svom pružatelju. Popisi se dodaju automatski nakon aktivacije uređaja.</string>
+    <string name="panel_qr_description">QR kod aktivacijskog koda uređaja</string>
+    <string name="panel_status_starting">Pokretanje…</string>
+    <string name="panel_status_waiting">Čeka se aktivacija</string>
+    <string name="panel_status_active">Aktivirano. Popisi se sinkroniziraju automatski.</string>
+    <string name="panel_status_stopped">Aktivacija je zaustavljena za ovaj uređaj</string>
+    <string name="panel_status_offline">Nema veze. Posljednji popisi ostaju dostupni.</string>
+    <string name="panel_status_error">Ploča nije dostupna. Pokušavam ponovno.</string>
+    <string name="panel_continue">Nastavi</string>
+    <string name="setup_tab_alaa_panel">Alaa ploča</string>
+    <string name="setup_alaa_panel_card_body">Aktivirajte kodom ili QR-om</string>
 </resources>

@@ -45,6 +45,7 @@ fun NavGraphBuilder.registerCatalogGraph(
     consumeSeriesPresentationHint: (NavBackStackEntry) -> Unit,
     stremioContent: @androidx.compose.runtime.Composable () -> Boolean = { false },
     decodeDestination: (String) -> AppDestination? = ::decodeCatalogReturnDestination,
+    onPlayUniverseMovie: ((Movie,AppDestination,com.streamvault.core.navigation.PlaybackStartMode)->Unit)? = null,
 ) {
     composable(CatalogRoutePatterns.HOME) {
         DashboardScreen(
@@ -85,6 +86,7 @@ fun NavGraphBuilder.registerCatalogGraph(
 
     composable(CatalogRoutePatterns.MOVIES) {
         MoviesScreen(
+            onUniverseNavigate = onTopLevelDestinationRequested,
             onMovieClick = { movie -> onOpenMovieDetail(movie, AppDestination.Movies) },
             onContinueWatchingPlay = { history -> onPlayHistory(history, AppDestination.Movies) },
             scaffold = scaffold,
@@ -93,6 +95,7 @@ fun NavGraphBuilder.registerCatalogGraph(
 
     composable(CatalogRoutePatterns.SERIES) {
         SeriesScreen(
+            onUniverseNavigate = onTopLevelDestinationRequested,
             onFeaturedPlay = { history -> onPlayHistory(history, AppDestination.Series) },
             onSeriesClick = { series -> onOpenSeriesDetail(series, AppDestination.Series) },
             onSeriesIdClick = { seriesId ->
@@ -155,6 +158,13 @@ fun NavGraphBuilder.registerCatalogGraph(
             ?.let(decodeDestination)
         val movieId = backStackEntry.arguments?.getLong("movieId") ?: -1L
         MovieDetailScreen(
+            onUniverseNavigate = onTopLevelDestinationRequested,
+            onUniversePlay = { movie,startOver ->
+                val destination=AppDestination.MovieDetail(movieId=movie.id.takeIf{it>0L}?:movieId,returnDestination=returnDestination)
+                val callback=onPlayUniverseMovie
+                if(callback!=null)callback(movie,destination,if(startOver)com.streamvault.core.navigation.PlaybackStartMode.START_OVER else com.streamvault.core.navigation.PlaybackStartMode.RESUME)
+                else onPlayMovie(movie,destination)
+            },
             onPlay = { movie ->
                 onPlayMovie(
                     movie,
@@ -192,6 +202,7 @@ fun NavGraphBuilder.registerCatalogGraph(
             ?.let(decodeDestination)
         val seriesId = backStackEntry.arguments?.getLong("seriesId") ?: -1L
         SeriesDetailScreen(
+            onUniverseNavigate = onTopLevelDestinationRequested,
             onEpisodeClick = { episode, series ->
                 onPlayEpisode(
                     episode,

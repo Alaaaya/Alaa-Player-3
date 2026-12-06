@@ -85,7 +85,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.streamvault.app"
+        applicationId = "com.alaa.player3"
         minSdk = 25
         targetSdk = 36
         versionCode = 30

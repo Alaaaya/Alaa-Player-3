@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">ملف مخصص</string>
     <string name="setup_drive_date_unavailable">التاريخ غير متاح</string>
     <string name="setup_drive_size_unavailable">الحجم غير متاح</string>
+    <string name="panel_title">لوحة Alaa</string>
+    <string name="panel_body">أرسل هذا الكود إلى مزوّدك. تُضاف القوائم تلقائيًا بعد تفعيل الجهاز.</string>
+    <string name="panel_qr_description">رمز QR لكود تفعيل الجهاز</string>
+    <string name="panel_status_starting">جارٍ البدء…</string>
+    <string name="panel_status_waiting">بانتظار التفعيل</string>
+    <string name="panel_status_active">تم التفعيل. تتم مزامنة القوائم تلقائيًا.</string>
+    <string name="panel_status_stopped">توقف التفعيل لهذا الجهاز</string>
+    <string name="panel_status_offline">لا يوجد اتصال. تبقى آخر القوائم متاحة.</string>
+    <string name="panel_status_error">تعذر الوصول إلى اللوحة. نعيد المحاولة.</string>
+    <string name="panel_continue">متابعة</string>
+    <string name="setup_tab_alaa_panel">لوحة Alaa</string>
+    <string name="setup_alaa_panel_card_body">فعّل بكود أو QR</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Chamado à oração</string>
+    <string name="adhan_voice">Voz do muezim</string>
+    <string name="adhan_voice_number">Voz %1$d</string>
+    <string name="adhan_credits">Fontes de áudio e licenças</string>
+    <string name="adhan_permission">Permita notificações e alarmes exatos. Se recusar, o áudio automático permanece desativado.</string>
+    <string name="adhan_source">Horários da mesquita Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Desativado até à ativação.</string>
+    <string name="adhan_playing">A reproduzir o chamado à oração</string>
+    <string name="adhan_stop">Parar</string>
+    <string name="adhan_modified">Áudio convertido</string>
+    <string name="adhan_recited_uploaded">Recitado por %1$s; enviado por %2$s</string>
+</resources>

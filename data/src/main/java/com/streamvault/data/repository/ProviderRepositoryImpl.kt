@@ -182,6 +182,31 @@ class ProviderRepositoryImpl @Inject constructor(
         return observationStreams.providers.first().firstOrNull { it.id == id }
     }
 
+    override suspend fun getPanelOwnedProviders(deviceCode: String): Map<String, Long> =
+        providerDao.panelOwnership(deviceCode).associate { it.playlistId to it.providerId }
+
+    override suspend fun ensurePanelOwnedProvider(
+        deviceCode: String, playlistId: String, provider: Provider
+    ): Result<Long> = try {
+        require(deviceCode.isNotBlank() && playlistId.isNotBlank())
+        val id = transactionRunner.inTransaction {
+            val owned = providerDao.panelOwnership(deviceCode).firstOrNull { it.playlistId == playlistId }
+            if (owned != null) owned.providerId else {
+                // Auto-generated normal positive IDs. ABORT cannot overwrite any existing provider.
+                val draft = provider.copy(id = 0, isActive = false, status = ProviderStatus.PARTIAL)
+                val insertedId = providerDao.insertPanelProvider(draft.toSecureEntity())
+                check(insertedId > 0)
+                persistTypedSnapshot(insertedId, draft, currentGeneration = null)
+                providerDao.insertPanelOwnership(com.streamvault.data.local.entity.PanelProviderOwnershipEntity(
+                    deviceCode, playlistId, insertedId
+                ))
+                insertedId
+            }
+        }
+        Result.success(id)
+    } catch (e: CancellationException) { throw e
+    } catch (e: Exception) { Result.error("Panel provider creation failed", e) }
+
     override suspend fun addProvider(provider: Provider): Result<Long> = try {
         val id = transactionRunner.inTransaction {
             val insertedId = providerDao.insert(provider.toSecureEntity())
@@ -557,7 +582,7 @@ class ProviderRepositoryImpl @Inject constructor(
             if (collision != null && collision.id != id) {
                 return Result.error("A provider with this server URL and username already exists.")
             }
-            loadLegacyProvider(id)
+            loadLegacyProvider(id) ?: return Result.error("Provider not found")
         } else {
             findProviderByConfigurationIdentity(XtreamConfig(resolvedServerUrl, normalizedUsername, ""))
                 ?.let { loadLegacyProvider(it.id) }
@@ -709,7 +734,7 @@ class ProviderRepositoryImpl @Inject constructor(
             if (collision != null && collision.id != id) {
                 return Result.error("A playlist provider with this URL already exists.")
             }
-            loadLegacyProvider(id)
+            loadLegacyProvider(id) ?: return Result.error("Provider not found")
         } else {
             findProviderByConfigurationIdentity(M3uConfig(normalizedUrl))
                 ?.let { loadLegacyProvider(it.id) }
@@ -717,6 +742,9 @@ class ProviderRepositoryImpl @Inject constructor(
 
         val onboardingTarget = if (existingProvider != null) {
             val updated = existingProvider.copy(
+                type = ProviderType.M3U,
+                username = "",
+                password = "",
                 name = if (normalizedName.isNotBlank()) normalizedName else existingProvider.name,
                 serverUrl = normalizedUrl,
                 m3uUrl = normalizedUrl,
@@ -792,7 +820,7 @@ class ProviderRepositoryImpl @Inject constructor(
                     JellyfinConfig(normalizedServerUrl, normalizedUsername, "")
                 )
                 if (collision != null && collision.id != id) return Result.error("A Jellyfin provider with this server URL and username already exists.")
-                loadLegacyProvider(id)
+                loadLegacyProvider(id) ?: return Result.error("Provider not found")
             } else {
                 findProviderByConfigurationIdentity(
                     JellyfinConfig(normalizedServerUrl, normalizedUsername, "")
@@ -860,7 +888,9 @@ class ProviderRepositoryImpl @Inject constructor(
             val providerName = normalizedName.ifBlank {
                 normalizedServerUrl.substringAfter("//").substringBefore("/").ifBlank { "Jellyfin" }
             }
-            val existingProvider = id?.let { loadLegacyProvider(it) }
+            val existingProvider = if (id != null) {
+                loadLegacyProvider(id) ?: return Result.error("Provider not found")
+            } else null
             onProgress?.invoke("Requesting Quick Connect code...")
             val quickConnect = when (val quickConnectResult = jellyfinProvider.authenticateQuickConnect(
                 serverUrl = normalizedServerUrl, onCode = onCode, onProgress = onProgress
@@ -1003,7 +1033,7 @@ class ProviderRepositoryImpl @Inject constructor(
             if (collision != null && collision.id != id) {
                 return Result.error("A Stalker provider with this portal URL and identity already exists.")
             }
-            loadLegacyProvider(id)
+            loadLegacyProvider(id) ?: return Result.error("Provider not found")
         } else {
             findProviderByConfigurationIdentity(
                 StalkerConfig(
@@ -1379,6 +1409,8 @@ class ProviderRepositoryImpl @Inject constructor(
         val secureCandidate = candidate.toSecureEntity()
         val now = System.currentTimeMillis()
         val revision = transactionRunner.inTransaction {
+            // An explicit edit must never recreate a provider deleted during authentication.
+            checkNotNull(providerDao.getById(candidate.id)) { "Provider not found" }
             val nextRevision = providerConfigRevisionDao.latestRevision(candidate.id) + 1L
             val configurationGeneration =
                 (providerSnapshotDao.getConfig(candidate.id)?.configurationGeneration ?: 0L) + 1L
@@ -1508,6 +1540,8 @@ class ProviderRepositoryImpl @Inject constructor(
 
     private suspend fun insertConfiguredProvider(provider: Provider): Long =
         transactionRunner.inTransaction {
+            // This helper is creation-only; edits go through staging and UPDATE, never REPLACE.
+            require(provider.id == 0L) { "New providers must not specify an existing provider ID." }
             val providerId = providerDao.insert(provider.toEntity())
             persistTypedSnapshot(providerId, provider, currentGeneration = null)
             providerId
@@ -1553,7 +1587,10 @@ class ProviderRepositoryImpl @Inject constructor(
      * Called while the catalog transaction is open. A stale revision is
      * rejected before it can replace the provider row, making a late sync completion harmless.
      */
-    private suspend fun promoteProviderEdit(pendingEdit: PendingProviderEdit) {
+    private suspend fun promoteProviderEdit(pendingEdit: PendingProviderEdit) = transactionRunner.inTransaction {
+        // Keep the existence check and snapshot/update atomic with deletion, even when
+        // invoked by a caller that is not already inside the catalog transaction.
+        checkNotNull(providerDao.getById(pendingEdit.candidate.id)) { "Provider not found" }
         val now = System.currentTimeMillis()
         check(
             providerConfigRevisionDao.markCommitted(

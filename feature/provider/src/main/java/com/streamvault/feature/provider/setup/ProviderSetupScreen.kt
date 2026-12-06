@@ -107,6 +107,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import android.widget.Toast
+import com.streamvault.feature.provider.panel.PanelActivationContent
 import kotlin.coroutines.resume
 
 // ??? Source type ?????????????????????????????????????????????????????????????
@@ -137,6 +138,7 @@ fun ProviderSetupScreen(
 
     // ?? Local form state ??????????????????????????????????????????????????????
     var selectedTab by rememberSaveable { mutableStateOf(0) }
+    var panelSelected by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
     var m3uUrl by rememberSaveable { mutableStateOf("") }
     var serverUrl by rememberSaveable { mutableStateOf("") }
@@ -382,6 +384,7 @@ fun ProviderSetupScreen(
 
     fun onSourceTypeSelected(type: SourceType) {
         if (uiState.isEditing) return
+        panelSelected = false
         when (type) {
             SourceType.XTREAM  -> {
                 selectedTab = 0
@@ -474,6 +477,8 @@ fun ProviderSetupScreen(
                 ) {
                     SourceTypeSelectorPanel(
                         sourceType = sourceType,
+                        panelSelected = panelSelected,
+                        onPanelSelect = { panelSelected = true },
                         isEditing = uiState.isEditing,
                         isEditLabel = if (uiState.isEditing) androidx.compose.ui.res.stringResource(R.string.setup_edit_provider)
                                       else androidx.compose.ui.res.stringResource(R.string.setup_provider_title),
@@ -481,6 +486,9 @@ fun ProviderSetupScreen(
                         onImportClick = { showImportOptionsDialog = true },
                         modifier = Modifier.width(200.dp).fillMaxHeight()
                     )
+                    if (panelSelected) {
+                        PanelActivationContent(modifier = Modifier.fillMaxSize(), onDone = onProviderAdded)
+                    } else {
                     ProviderFormContent(
                         sourceType = sourceType,
                         uiState = uiState,
@@ -536,6 +544,7 @@ fun ProviderSetupScreen(
                         initialFocusRequester = initialFocus,
                         modifier = Modifier.weight(1f).fillMaxHeight()
                     )
+                    }
                 }
             } else {
                 Column(
@@ -544,10 +553,15 @@ fun ProviderSetupScreen(
                 ) {
                     SourceTypeTabRow(
                         sourceType = sourceType,
+                        panelSelected = panelSelected,
+                        onPanelSelect = { panelSelected = true },
                         isEditing = uiState.isEditing,
                         onSelect = ::onSourceTypeSelected,
                         modifier = Modifier.fillMaxWidth()
                     )
+                    if (panelSelected) {
+                        PanelActivationContent(modifier = Modifier.fillMaxSize(), onDone = onProviderAdded)
+                    } else {
                     ProviderFormContent(
                         sourceType = sourceType,
                         uiState = uiState,
@@ -603,6 +617,7 @@ fun ProviderSetupScreen(
                         initialFocusRequester = initialFocus,
                         modifier = Modifier.weight(1f).fillMaxWidth()
                     )
+                    }
                 }
             }
 

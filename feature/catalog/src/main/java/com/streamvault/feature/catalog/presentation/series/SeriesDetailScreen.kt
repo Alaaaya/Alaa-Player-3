@@ -1,5 +1,7 @@
 package com.streamvault.feature.catalog.presentation.series
 
+import com.streamvault.core.ui.design.universe.*
+import com.streamvault.feature.catalog.presentation.catalogDestination
 import com.streamvault.core.ui.design.BrowseShapes
 import com.streamvault.core.ui.design.ComfortZoneScrollOnFocus
 import com.streamvault.core.ui.design.rememberInitialFocusModifier
@@ -108,6 +110,7 @@ fun SeriesDetailScreen(
     onBack: () -> Unit,
     onOpenSettings: () -> Unit,
     platformHost: CatalogPlatformHost? = null,
+    onUniverseNavigate: (com.streamvault.core.navigation.AppDestination) -> Unit = {},
     viewModel: SeriesDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -151,6 +154,15 @@ fun SeriesDetailScreen(
             variants = uiState.availableVariants,
             onSelectVariant = viewModel::selectSeriesVariant
         )
+        return
+    }
+
+    LocalUniverseAppearance.current?.let { universe ->
+        UniverseScene(universe,UniverseModel(title=series.name,detail=UniverseEntry(series.id.toString(),series.name,"series",series.posterUrl,series.plot.orEmpty()),
+            categories=series.seasons.map { season -> UniverseCategory(season.seasonNumber.toString(),season.name?:"الموسم ${season.seasonNumber}",season.seasonNumber==uiState.selectedSeason?.seasonNumber) {viewModel.selectSeason(season)} },
+            entries=uiState.selectedSeason?.episodes.orEmpty().map { episode -> UniverseEntry(episode.id.toString(),episode.title,"episode",episode.coverUrl,episode.plot.orEmpty()){onEpisodeClick(episode,series.sourceFor(episode))} },
+            actions=listOf(UniverseCategory("favorite",if(series.isFavorite)"إزالة من المفضلة" else "إضافة إلى المفضلة"){viewModel.toggleFavorite()})),
+            onNavigate={if(it==UniverseAction.BACK)onBack()else onUniverseNavigate(it.catalogDestination())})
         return
     }
 

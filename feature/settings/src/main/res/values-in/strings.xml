@@ -1163,4 +1163,15 @@
     <string name="settings_pause_downloads_during_playback">Jeda unduhan saat memutar</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Unduhan yang sedang berjalan dijeda selama video diputar dan dilanjutkan saat Anda keluar dari pemutar.</string>
     <string name="settings_epg_playlist_source_name">Panduan playlist %1$d</string>
+    <string name="settings_based_on">Berbasis</string>
+    <string name="settings_theme_universe_royal">Biru Kerajaan</string>
+    <string name="settings_theme_universe_prayer">Doa Matahari Terbenam</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Tambah penyedia</string>
+    <string name="universe_settings_advanced">Semua pengaturan</string>
+    <string name="universe_settings_prayer">Salat dan azan</string>
+    <string name="universe_settings_original_themes">Tema asli StreamVault</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">कस्टम प्रोफ़ाइल</string>
     <string name="setup_drive_date_unavailable">तारीख उपलब्ध नहीं</string>
     <string name="setup_drive_size_unavailable">आकार उपलब्ध नहीं</string>
+    <string name="panel_title">Alaa पैनल</string>
+    <string name="panel_body">यह कोड अपने प्रदाता को भेजें। डिवाइस सक्रिय होते ही प्लेलिस्ट अपने आप जुड़ जाती हैं।</string>
+    <string name="panel_qr_description">डिवाइस सक्रियण कोड का QR कोड</string>
+    <string name="panel_status_starting">शुरू हो रहा है…</string>
+    <string name="panel_status_waiting">सक्रियण की प्रतीक्षा</string>
+    <string name="panel_status_active">सक्रिय हो गया। प्लेलिस्ट अपने आप सिंक होती हैं।</string>
+    <string name="panel_status_stopped">इस डिवाइस के लिए सक्रियण रुक गया है</string>
+    <string name="panel_status_offline">कनेक्शन नहीं है। पिछली प्लेलिस्ट उपलब्ध रहती हैं।</string>
+    <string name="panel_status_error">पैनल तक नहीं पहुँच सके। फिर कोशिश कर रहे हैं।</string>
+    <string name="panel_continue">जारी रखें</string>
+    <string name="setup_tab_alaa_panel">Alaa पैनल</string>
+    <string name="setup_alaa_panel_card_body">कोड या QR से सक्रिय करें</string>
 </resources>

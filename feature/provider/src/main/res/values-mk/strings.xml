@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Прилагоден профил</string>
     <string name="setup_drive_date_unavailable">Датумот не е достапен</string>
     <string name="setup_drive_size_unavailable">Големината не е достапна</string>
+    <string name="panel_title">Alaa панел</string>
+    <string name="panel_body">Испратете го овој код на вашиот давател. Листите се додаваат автоматски откако уредот ќе се активира.</string>
+    <string name="panel_qr_description">QR код за кодот за активација на уредот</string>
+    <string name="panel_status_starting">Стартување…</string>
+    <string name="panel_status_waiting">Се чека активација</string>
+    <string name="panel_status_active">Активирано. Листите се синхронизираат автоматски.</string>
+    <string name="panel_status_stopped">Активацијата е запрена за овој уред</string>
+    <string name="panel_status_offline">Нема врска. Последните листи остануваат достапни.</string>
+    <string name="panel_status_error">Панелот не е достапен. Се обидувам повторно.</string>
+    <string name="panel_continue">Продолжи</string>
+    <string name="setup_tab_alaa_panel">Alaa панел</string>
+    <string name="setup_alaa_panel_card_body">Активирај со код или QR</string>
 </resources>

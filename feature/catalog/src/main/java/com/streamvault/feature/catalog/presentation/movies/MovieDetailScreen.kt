@@ -1,5 +1,7 @@
 package com.streamvault.feature.catalog.presentation.movies
 
+import com.streamvault.core.ui.design.universe.*
+import com.streamvault.feature.catalog.presentation.catalogDestination
 import com.streamvault.core.ui.design.BrowseShapes
 import android.content.Intent
 import android.content.ClipData
@@ -91,6 +93,8 @@ fun MovieDetailScreen(
     onBack: () -> Unit,
     onOpenSettings: () -> Unit,
     platformHost: CatalogPlatformHost? = null,
+    onUniverseNavigate: (com.streamvault.core.navigation.AppDestination) -> Unit = {},
+    onUniversePlay: ((Movie,Boolean)->Unit)? = null,
     viewModel: MovieDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -108,6 +112,19 @@ fun MovieDetailScreen(
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+    }
+
+    LocalUniverseAppearance.current?.let { universe ->
+        if(movie!=null && !uiState.isLoading) {
+            UniverseScene(universe,UniverseModel(title=movie.name,detail=UniverseEntry(movie.id.toString(),movie.name,"movie",movie.posterUrl,movie.plot.orEmpty(),metadata=listOfNotNull(movie.year?.takeIf{it.isNotBlank()},movie.duration?.takeIf{it.isNotBlank()} ?: movie.durationSeconds.takeIf{it>0}?.let{android.text.format.DateUtils.formatElapsedTime(it.toLong())},movie.rating.takeIf{it>0}?.let{"★ "+String.format(java.util.Locale.ROOT,"%.1f",it)}).joinToString("   ·   ")),
+                actions=buildList {
+                    add(UniverseCategory("play",if(uiState.hasResume)"متابعة من "+android.text.format.DateUtils.formatElapsedTime(uiState.resumePositionMs/1000L) else "شاهد الآن"){onUniversePlay?.invoke(movie,false) ?: onPlay(movie)})
+                    if(universe==UniverseAppearance.ATLAS && uiState.hasResume)add(UniverseCategory("start-over","من البداية"){onUniversePlay?.invoke(movie,true) ?: onPlay(movie)})
+                    add(UniverseCategory("favorite",if(movie.isFavorite)"إزالة من المفضلة" else "إضافة إلى المفضلة"){viewModel.toggleFavorite()})
+                }),
+                onNavigate={if(it==UniverseAction.BACK)onBack()else onUniverseNavigate(it.catalogDestination())})
+            return
         }
     }
 

@@ -12,11 +12,12 @@ import org.json.JSONObject
 import java.net.URI
 import java.security.MessageDigest
 
-internal const val STREAM_VAULT_DATABASE_VERSION = 97
+internal const val STREAM_VAULT_DATABASE_VERSION = 98
 
 @Database(
     entities = [
         ProviderEntity::class,
+        PanelProviderOwnershipEntity::class,
         ProviderConfigEntity::class,
         ProviderAccountRuntimeEntity::class,
         ChannelEntity::class,

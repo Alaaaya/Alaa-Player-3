@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">اذان</string>
+    <string name="adhan_voice">صدای مؤذن</string>
+    <string name="adhan_voice_number">صدای %1$d</string>
+    <string name="adhan_credits">منابع صوتی و مجوزها</string>
+    <string name="adhan_permission">اعلان‌ها و زنگ‌های دقیق را مجاز کنید. در صورت رد، پخش خودکار خاموش می‌ماند.</string>
+    <string name="adhan_source">اوقات مسجد الرحمه مولهایم (Mawaqit)، Europe/Berlin. تا فعال‌سازی خاموش است.</string>
+    <string name="adhan_playing">در حال پخش اذان</string>
+    <string name="adhan_stop">توقف</string>
+    <string name="adhan_modified">صوت تبدیل شده</string>
+    <string name="adhan_recited_uploaded">با صدای %1$s؛ بارگذاری توسط %2$s</string>
+</resources>

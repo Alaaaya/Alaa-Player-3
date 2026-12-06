@@ -763,6 +763,12 @@ class XtreamStreamUrlResolverTest {
     private class FakeProviderDao(
         override val fixtureProvider: Provider?
     ) : ProviderDao(), ProviderFixtureSource {
+        override suspend fun insertPanelProvider(provider: ProviderEntity): Long =
+            error("Panel creation is not part of this fixture")
+        override suspend fun insertPanelOwnership(ownership: com.streamvault.data.local.entity.PanelProviderOwnershipEntity): Unit =
+            error("Panel creation is not part of this fixture")
+        override suspend fun panelOwnership(deviceCode: String): List<com.streamvault.data.local.entity.PanelProviderOwnershipEntity> =
+            emptyList()
         private val provider = fixtureProvider?.toEntity()
         override fun getAll() = flowOf(listOfNotNull(provider))
         override suspend fun getAllSync(): List<ProviderEntity> = listOfNotNull(provider)

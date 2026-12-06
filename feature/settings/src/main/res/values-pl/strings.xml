@@ -1169,4 +1169,15 @@
     <string name="settings_pause_downloads_during_playback">Wstrzymuj pobieranie podczas odtwarzania</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Trwające pobieranie jest wstrzymywane podczas odtwarzania wideo i wznawiane po wyjściu z odtwarzacza.</string>
     <string name="settings_epg_playlist_source_name">Przewodnik playlisty %1$d</string>
+    <string name="settings_based_on">Oparte na</string>
+    <string name="settings_theme_universe_royal">Królewski błękit</string>
+    <string name="settings_theme_universe_prayer">Modlitwa o zachodzie słońca</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Dodaj dostawcę</string>
+    <string name="universe_settings_advanced">Wszystkie ustawienia</string>
+    <string name="universe_settings_prayer">Modlitwa i azan</string>
+    <string name="universe_settings_original_themes">Oryginalne motywy StreamVault</string>
 </resources>

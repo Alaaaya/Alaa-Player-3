@@ -21,6 +21,15 @@ data class TmdbIdMapping(
 
 @Dao
 abstract class ProviderDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    abstract suspend fun insertPanelProvider(provider: ProviderEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    abstract suspend fun insertPanelOwnership(ownership: PanelProviderOwnershipEntity)
+
+    @Query("SELECT * FROM panel_provider_ownership WHERE device_code = :deviceCode")
+    abstract suspend fun panelOwnership(deviceCode: String): List<PanelProviderOwnershipEntity>
+
     @Query("SELECT * FROM providers ORDER BY created_at DESC")
     abstract fun getAll(): Flow<List<ProviderEntity>>
 

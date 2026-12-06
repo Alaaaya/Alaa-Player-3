@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Azan</string>
+    <string name="adhan_voice">Suara muazin</string>
+    <string name="adhan_voice_number">Suara %1$d</string>
+    <string name="adhan_credits">Sumber audio dan lesen</string>
+    <string name="adhan_permission">Benarkan pemberitahuan dan penggera tepat. Jika ditolak, audio automatik kekal dimatikan.</string>
+    <string name="adhan_source">Waktu Masjid Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Dimatikan sehingga didayakan.</string>
+    <string name="adhan_playing">Memainkan azan</string>
+    <string name="adhan_stop">Hentikan</string>
+    <string name="adhan_modified">Audio ditukar</string>
+    <string name="adhan_recited_uploaded">Dilafazkan oleh %1$s; dimuat naik oleh %2$s</string>
+</resources>

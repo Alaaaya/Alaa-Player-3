@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Wezwanie do modlitwy</string>
+    <string name="adhan_voice">Głos muezzina</string>
+    <string name="adhan_voice_number">Głos %1$d</string>
+    <string name="adhan_credits">Źródła dźwięku i licencje</string>
+    <string name="adhan_permission">Zezwól na powiadomienia i dokładne alarmy. W razie odmowy automatyczny dźwięk pozostanie wyłączony.</string>
+    <string name="adhan_source">Godziny meczetu Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Wyłączone do włączenia.</string>
+    <string name="adhan_playing">Odtwarzanie wezwania do modlitwy</string>
+    <string name="adhan_stop">Zatrzymaj</string>
+    <string name="adhan_modified">Przekonwertowany dźwięk</string>
+    <string name="adhan_recited_uploaded">Recytuje %1$s; przesłane przez %2$s</string>
+</resources>

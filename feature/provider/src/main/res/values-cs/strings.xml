@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Vlastní profil</string>
     <string name="setup_drive_date_unavailable">Datum není k dispozici</string>
     <string name="setup_drive_size_unavailable">Velikost není k dispozici</string>
+    <string name="panel_title">Panel Alaa</string>
+    <string name="panel_body">Pošlete tento kód svému poskytovateli. Playlisty se po aktivaci zařízení přidají automaticky.</string>
+    <string name="panel_qr_description">QR kód aktivačního kódu zařízení</string>
+    <string name="panel_status_starting">Spouštění…</string>
+    <string name="panel_status_waiting">Čeká se na aktivaci</string>
+    <string name="panel_status_active">Aktivováno. Playlisty se synchronizují automaticky.</string>
+    <string name="panel_status_stopped">Aktivace tohoto zařízení byla zastavena</string>
+    <string name="panel_status_offline">Bez připojení. Poslední playlisty zůstávají k dispozici.</string>
+    <string name="panel_status_error">Panel není dostupný. Zkouším znovu.</string>
+    <string name="panel_continue">Pokračovat</string>
+    <string name="setup_tab_alaa_panel">Panel Alaa</string>
+    <string name="setup_alaa_panel_card_body">Aktivace kódem nebo QR</string>
 </resources>

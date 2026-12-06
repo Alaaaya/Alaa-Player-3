@@ -1,0 +1,5 @@
+Universe Android theme renderers adapted for Alaa Player3.
+Source https://github.com/Alaaaya/Universe-Alaa
+Reference commit 2616a30363095e36629a9676754154481f59d6f3, universe/fix-all-screens.
+Stage, Harak, Atlas, prayer artwork and Royal/Graphite/Aurora home scene geometry derive from that source. Universe networking, account enrollment, alarms and playback implementation are not included in the renderer port.
+Original icon attribution is retained in LICENSE-UNIVERSE-MATERIAL-ICONS.txt and NOTICE-UNIVERSE.txt. Harak font licenses and original provenance remain in assets/harak.

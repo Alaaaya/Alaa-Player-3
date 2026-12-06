@@ -1,0 +1,32 @@
+These five recordings retain their original audio licences. Technical transcoding does not relicense the audio. Original source attribution is also preserved in ADHAN-SOURCE-LICENSES.md. The Commons file pages and exact licence versions below were freshly verified for this port.
+
+adhan.mp3 is "Beautiful adhan" by Adam-synagda. CC0 1.0 Universal.
+https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
+https://creativecommons.org/publicdomain/zero/1.0/
+Converted to mono MP3, 22.05 kHz, 48 kbps. The bundled original from Universe is unchanged in this port.
+
+adhan_2.mp3 is "Azan" by Andrewler. CC BY-SA 4.0 International.
+https://commons.wikimedia.org/wiki/File:Azan.ogg
+https://creativecommons.org/licenses/by-sa/4.0/
+Transcoded to mono MP3, 44.1 kHz, 64 kbps. The original audio licence is retained.
+
+adhan_3.mp3 is "The Adhan - Muslim Call to Prayer - Aaqib Azeez", recited by Aaqib Azeez and uploaded to Wikimedia Commons by Atcovi. The FILE page explicitly grants CC BY-SA 4.0 International, regardless of broader category labels.
+https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3
+https://creativecommons.org/licenses/by-sa/4.0/
+Transcoded to mono MP3, 44.1 kHz, 64 kbps. The original audio licence is retained.
+
+adhan_4.mp3 is "Muslim calling to prayer" by Aishatu98. CC0 1.0 Universal.
+https://commons.wikimedia.org/wiki/File:Muslim_calling_to_prayer.ogg
+https://creativecommons.org/publicdomain/zero/1.0/
+Transcoded to mono MP3, 44.1 kHz, 64 kbps, with +8 dB gain.
+
+adhan_5.mp3 is "33937 ejaz215 call-to-prayer-from-the-prophet-s-mo" by ejaz215. CC BY 3.0 Unported.
+https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg
+https://creativecommons.org/licenses/by/3.0/
+Transcoded to mono MP3, 44.1 kHz, 64 kbps.
+
+All five asset files are byte-identical to Universe-Alaa commit 2616a30363095e36629a9676754154481f59d6f3. This port performs no new audio transformation. All modification notices above describe the existing bundled conversions.
+
+Prayer-time data comes from MAWAQIT and Masjid Ar-Rahma Mülheim.
+https://mawaqit.net/de/m/arrahma-mulheim
+No MAWAQIT audio, images, logos, or other CDN assets are bundled. This is a private personal noncommercial test. MAWAQIT terms prohibit lucrative use; review them before any change of distribution or use.

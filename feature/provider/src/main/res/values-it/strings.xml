@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Profilo personalizzato</string>
     <string name="setup_drive_date_unavailable">Data non disponibile</string>
     <string name="setup_drive_size_unavailable">Dimensione non disponibile</string>
+    <string name="panel_title">Pannello Alaa</string>
+    <string name="panel_body">Invia questo codice al tuo fornitore. Le playlist vengono aggiunte automaticamente dopo l’attivazione del dispositivo.</string>
+    <string name="panel_qr_description">Codice QR del codice di attivazione del dispositivo</string>
+    <string name="panel_status_starting">Avvio…</string>
+    <string name="panel_status_waiting">In attesa di attivazione</string>
+    <string name="panel_status_active">Attivato. Le playlist si sincronizzano automaticamente.</string>
+    <string name="panel_status_stopped">Attivazione interrotta per questo dispositivo</string>
+    <string name="panel_status_offline">Nessuna connessione. Le ultime playlist restano disponibili.</string>
+    <string name="panel_status_error">Pannello non raggiungibile. Riprovo.</string>
+    <string name="panel_continue">Continua</string>
+    <string name="setup_tab_alaa_panel">Pannello Alaa</string>
+    <string name="setup_alaa_panel_card_body">Attiva con codice o QR</string>
 </resources>

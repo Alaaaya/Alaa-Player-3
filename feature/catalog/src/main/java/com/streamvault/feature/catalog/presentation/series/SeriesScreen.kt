@@ -1,5 +1,7 @@
 ﻿package com.streamvault.feature.catalog.presentation.series
 
+import com.streamvault.core.ui.design.universe.*
+import com.streamvault.feature.catalog.presentation.catalogDestination
 import com.streamvault.core.ui.design.BrowseColors
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -110,6 +112,7 @@ fun SeriesScreen(
     onSeriesIdClick: (Long) -> Unit,
     onFeaturedPlay: (PlaybackHistory) -> Unit = {},
     scaffold: CatalogScaffoldContent,
+    onUniverseNavigate: (com.streamvault.core.navigation.AppDestination) -> Unit = {},
     viewModel: SeriesViewModel = hiltViewModel()
 ) {
     LaunchedEffect(viewModel) {
@@ -161,6 +164,45 @@ fun SeriesScreen(
         verifyPin = viewModel::verifyPin,
         explainRejectedPin = viewModel::explainRejectedPin
     )
+
+    LocalUniverseAppearance.current?.let { universe ->
+        val categoryKeys = (uiState.categoryKeys + uiState.providerCategories.map { com.streamvault.feature.catalog.presentation.vod.VodCategoryKey.provider(it.id) } + uiState.categories.map { com.streamvault.feature.catalog.presentation.vod.VodCategoryKey.custom(it) }).distinct()
+        fun categoryFor(key:com.streamvault.feature.catalog.presentation.vod.VodCategoryKey) = com.streamvault.feature.catalog.presentation.vod.vodCategoryForKey(key,uiState.providerCategories,uiState.categories)
+        val categories = categoryKeys.mapNotNull { key ->
+            val category = categoryFor(key)
+            val protected = category != null && (category.isAdult || category.isUserProtected) && kotlin.math.abs(category.id) !in uiState.unlockedCategoryIds
+            if(protected && uiState.parentalControlLevel >= 3) null else UniverseCategory(key.toString(),
+                uiState.categoryLabels[key] ?: category?.name ?: key.toString(),uiState.selectedCategory==key,
+                onHide=if(category!=null && !category.isVirtual && !protected)({viewModel.hideCategory(category)})else null) {
+                if(protected && uiState.parentalControlLevel in 1..2) {
+                    pendingCategory=category;pendingSeries=null;pinError=null;showPinDialog=true
+                } else viewModel.selectCategory(key)
+            }
+        }
+        val items = if(uiState.selectedCategory!=null) uiState.selectedCategoryItems else uiState.filteredSeries
+        val visibleItems = items.filterNot { item ->
+            (item.isAdult || item.isUserProtected) && uiState.parentalControlLevel>=3 &&
+                (item.categoryId==null || kotlin.math.abs(item.categoryId!!) !in uiState.unlockedCategoryIds)
+        }
+        UniverseScene(universe,UniverseModel(title="المسلسلات",categories=categories,
+            orderScope=viewModel.universeOrderScope,
+            search=UniverseSearch(uiState.searchQuery,viewModel::setSearchQuery),
+            sorts=listOf(
+                UniverseSort("default","ترتيب افتراضي"){viewModel.setSelectedLibrarySortBy(com.streamvault.domain.model.LibrarySortBy.LIBRARY)},
+                UniverseSort("year","سنة الإصدار · الأحدث أولاً",visibleItems.any{!it.releaseDate.isNullOrBlank()}){viewModel.setSelectedLibrarySortBy(com.streamvault.domain.model.LibrarySortBy.RELEASE)},
+                UniverseSort("newest","الإضافات الأحدث أولاً",visibleItems.any{it.lastModified>0L}){viewModel.setSelectedLibrarySortBy(com.streamvault.domain.model.LibrarySortBy.UPDATED)},
+                UniverseSort("popular","الأكثر مشاهدة",false){}
+            ),sortLabel=when(uiState.selectedLibrarySortBy){com.streamvault.domain.model.LibrarySortBy.RELEASE->"السنة: الأحدث";com.streamvault.domain.model.LibrarySortBy.UPDATED->"الإضافات الأحدث";else->"ترتيب افتراضي"},loading=uiState.isLoading,error=uiState.errorMessage,
+            entries=visibleItems.map { item -> UniverseEntry("series-${item.id}",item.name,"series",item.posterUrl,item.plot.orEmpty(),favorite=item.isFavorite,
+                onFavorite=if((item.isAdult || item.isUserProtected) && uiState.parentalControlLevel in 1..2 && (item.categoryId==null || kotlin.math.abs(item.categoryId!!) !in uiState.unlockedCategoryIds))null else ({if(item.isFavorite)viewModel.removeFavorite(item)else viewModel.addFavorite(item)})) {
+                val locked=(item.isAdult || item.isUserProtected) && uiState.parentalControlLevel in 1..2 &&
+                    (item.categoryId==null || kotlin.math.abs(item.categoryId!!) !in uiState.unlockedCategoryIds)
+                if(locked){pendingSeries=item;pendingCategory=null;pinError=null;showPinDialog=true}else onSeriesClick(item)
+            } },hasMore=if(uiState.selectedCategory!=null)uiState.canLoadMoreSelectedCategory else uiState.hasMorePreviewRows,
+            onLoadMore={if(uiState.selectedCategory!=null)viewModel.loadMoreSelectedCategory()else viewModel.loadMorePreviewRows()}),
+            onNavigate={ if(it==UniverseAction.BACK && uiState.selectedCategory!=null)viewModel.selectCategory(null) else onUniverseNavigate(it.catalogDestination()) })
+        return
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         FocusRestoreHost(

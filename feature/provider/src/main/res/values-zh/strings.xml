@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">自定义配置</string>
     <string name="setup_drive_date_unavailable">日期不可用</string>
     <string name="setup_drive_size_unavailable">大小不可用</string>
+    <string name="panel_title">Alaa 面板</string>
+    <string name="panel_body">把此代码发送给你的服务商。设备激活后，播放列表会自动添加。</string>
+    <string name="panel_qr_description">设备激活码的二维码</string>
+    <string name="panel_status_starting">正在启动…</string>
+    <string name="panel_status_waiting">等待激活</string>
+    <string name="panel_status_active">已激活。播放列表会自动同步。</string>
+    <string name="panel_status_stopped">此设备的激活已停止</string>
+    <string name="panel_status_offline">无网络连接。最近的播放列表仍可使用。</string>
+    <string name="panel_status_error">无法连接面板，正在重试。</string>
+    <string name="panel_continue">继续</string>
+    <string name="setup_tab_alaa_panel">Alaa 面板</string>
+    <string name="setup_alaa_panel_card_body">用代码或二维码激活</string>
 </resources>

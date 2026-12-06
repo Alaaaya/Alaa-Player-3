@@ -1166,4 +1166,15 @@
     <string name="settings_pause_downloads_during_playback">Întrerupe descărcările în timpul redării</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Descărcările în curs sunt întrerupte cât timp rulează un videoclip și se reiau când părăsiți playerul.</string>
     <string name="settings_epg_playlist_source_name">Ghid din listă %1$d</string>
+    <string name="settings_based_on">Bazat pe</string>
+    <string name="settings_theme_universe_royal">Albastru regal</string>
+    <string name="settings_theme_universe_prayer">Rugăciunea de apus</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Adaugă furnizor</string>
+    <string name="universe_settings_advanced">Toate setările</string>
+    <string name="universe_settings_prayer">Rugăciune și adhan</string>
+    <string name="universe_settings_original_themes">Teme originale StreamVault</string>
 </resources>

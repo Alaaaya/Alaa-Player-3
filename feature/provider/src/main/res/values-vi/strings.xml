@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Hồ sơ tùy chỉnh</string>
     <string name="setup_drive_date_unavailable">Không có ngày</string>
     <string name="setup_drive_size_unavailable">Không có kích thước</string>
+    <string name="panel_title">Bảng Alaa</string>
+    <string name="panel_body">Gửi mã này cho nhà cung cấp của bạn. Danh sách phát sẽ tự động được thêm sau khi thiết bị được kích hoạt.</string>
+    <string name="panel_qr_description">Mã QR của mã kích hoạt thiết bị</string>
+    <string name="panel_status_starting">Đang khởi động…</string>
+    <string name="panel_status_waiting">Đang chờ kích hoạt</string>
+    <string name="panel_status_active">Đã kích hoạt. Danh sách phát được đồng bộ tự động.</string>
+    <string name="panel_status_stopped">Việc kích hoạt đã dừng cho thiết bị này</string>
+    <string name="panel_status_offline">Không có kết nối. Các danh sách phát gần nhất vẫn dùng được.</string>
+    <string name="panel_status_error">Không truy cập được bảng. Đang thử lại.</string>
+    <string name="panel_continue">Tiếp tục</string>
+    <string name="setup_tab_alaa_panel">Bảng Alaa</string>
+    <string name="setup_alaa_panel_card_body">Kích hoạt bằng mã hoặc QR</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Mukautettu profiili</string>
     <string name="setup_drive_date_unavailable">Päivämäärä ei saatavilla</string>
     <string name="setup_drive_size_unavailable">Koko ei saatavilla</string>
+    <string name="panel_title">Alaa-paneeli</string>
+    <string name="panel_body">Lähetä tämä koodi palveluntarjoajallesi. Soittolistat lisätään automaattisesti, kun laite on aktivoitu.</string>
+    <string name="panel_qr_description">Laitteen aktivointikoodin QR-koodi</string>
+    <string name="panel_status_starting">Käynnistetään…</string>
+    <string name="panel_status_waiting">Odotetaan aktivointia</string>
+    <string name="panel_status_active">Aktivoitu. Soittolistat synkronoidaan automaattisesti.</string>
+    <string name="panel_status_stopped">Tämän laitteen aktivointi on pysäytetty</string>
+    <string name="panel_status_offline">Ei yhteyttä. Viimeisimmät soittolistat pysyvät käytettävissä.</string>
+    <string name="panel_status_error">Paneeliin ei saatu yhteyttä. Yritetään uudelleen.</string>
+    <string name="panel_continue">Jatka</string>
+    <string name="setup_tab_alaa_panel">Alaa-paneeli</string>
+    <string name="setup_alaa_panel_card_body">Aktivoi koodilla tai QR:llä</string>
 </resources>

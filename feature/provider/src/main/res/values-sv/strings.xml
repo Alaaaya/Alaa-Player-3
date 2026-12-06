@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Anpassad profil</string>
     <string name="setup_drive_date_unavailable">Datum saknas</string>
     <string name="setup_drive_size_unavailable">Storlek saknas</string>
+    <string name="panel_title">Alaa-panel</string>
+    <string name="panel_body">Skicka den här koden till din leverantör. Spellistor läggs till automatiskt när enheten har aktiverats.</string>
+    <string name="panel_qr_description">QR-kod för enhetens aktiveringskod</string>
+    <string name="panel_status_starting">Startar…</string>
+    <string name="panel_status_waiting">Väntar på aktivering</string>
+    <string name="panel_status_active">Aktiverad. Spellistor synkroniseras automatiskt.</string>
+    <string name="panel_status_stopped">Aktiveringen har stoppats för den här enheten</string>
+    <string name="panel_status_offline">Ingen anslutning. De senaste spellistorna är fortfarande tillgängliga.</string>
+    <string name="panel_status_error">Kunde inte nå panelen. Försöker igen.</string>
+    <string name="panel_continue">Fortsätt</string>
+    <string name="setup_tab_alaa_panel">Alaa-panel</string>
+    <string name="setup_alaa_panel_card_body">Aktivera med kod eller QR</string>
 </resources>

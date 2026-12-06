@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">아잔</string>
+    <string name="adhan_voice">무아진 음성</string>
+    <string name="adhan_voice_number">음성 %1$d</string>
+    <string name="adhan_credits">음원 출처 및 라이선스</string>
+    <string name="adhan_permission">알림과 정확한 알람을 허용하세요. 거부하면 자동 오디오는 꺼진 상태로 유지됩니다.</string>
+    <string name="adhan_source">Ar-Rahma Mülheim 모스크 기도 시간(Mawaqit), Europe/Berlin. 활성화 전까지 꺼짐.</string>
+    <string name="adhan_playing">아잔 재생 중</string>
+    <string name="adhan_stop">중지</string>
+    <string name="adhan_modified">변환된 오디오</string>
+    <string name="adhan_recited_uploaded">낭송: %1$s; 업로드: %2$s</string>
+</resources>

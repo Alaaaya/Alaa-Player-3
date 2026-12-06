@@ -118,6 +118,9 @@ internal fun AppNavHost(
             onPlayMovie = { movie, returnDestination ->
                 actions.openPlayer(movie.toPlayerNavigationRequest(returnDestination))
             },
+            onPlayUniverseMovie = { movie,returnDestination,startMode ->
+                actions.openPlayer(movie.toPlayerNavigationRequest(returnDestination).copy(startMode=startMode))
+            },
             onPlayEpisode = { episode, series, returnDestination ->
                 actions.openPlayer(
                     episode.toPlayerNavigationRequest(

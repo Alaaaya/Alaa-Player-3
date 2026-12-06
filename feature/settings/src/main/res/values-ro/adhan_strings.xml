@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Chemare la rugăciune</string>
+    <string name="adhan_voice">Vocea muezinului</string>
+    <string name="adhan_voice_number">Vocea %1$d</string>
+    <string name="adhan_credits">Surse audio și licențe</string>
+    <string name="adhan_permission">Permite notificări și alarme exacte. Dacă refuzi, sunetul automat rămâne dezactivat.</string>
+    <string name="adhan_source">Orele moscheii Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Oprit până la activare.</string>
+    <string name="adhan_playing">Se redă chemarea la rugăciune</string>
+    <string name="adhan_stop">Oprește</string>
+    <string name="adhan_modified">Sunet convertit</string>
+    <string name="adhan_recited_uploaded">Recitat de %1$s; încărcat de %2$s</string>
+</resources>

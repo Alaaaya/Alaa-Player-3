@@ -223,6 +223,209 @@ class ProviderRepositoryImplTest {
     }
 
     @Test
+    fun `panel provider uses positive auto id and commits snapshot plus ownership in one transaction`() = runTest {
+        var inside = false
+        val runner = object : DatabaseTransactionRunner {
+            override suspend fun <T> inTransaction(block: suspend () -> T): T {
+                check(!inside)
+                inside = true
+                return try { block() } finally { inside = false }
+            }
+        }
+        whenever(providerDao.panelOwnership("DEVICE")).thenAnswer {
+            check(inside)
+            emptyList<PanelProviderOwnershipEntity>()
+        }
+        whenever(providerDao.insertPanelProvider(any())).thenAnswer {
+            check(inside)
+            23L
+        }
+        doAnswer { check(inside); Unit }.whenever(providerDao).insertPanelOwnership(any())
+        whenever(providerSnapshotDao.commitConfiguration(any())).thenAnswer {
+            check(inside)
+            true
+        }
+        doAnswer { check(inside); Unit }.whenever(providerSnapshotDao).upsertRuntime(any())
+        val result = createRepository(transactionRunner = runner).ensurePanelOwnedProvider(
+            "DEVICE", "playlist", Provider(id = 999, name = "Panel",
+                type = ProviderType.M3U, serverUrl = "https://example.com/list",
+                m3uUrl = "https://example.com/list")
+        )
+        assertThat((result as Result.Success<Long>).data).isEqualTo(23L)
+        val draft = argumentCaptor<ProviderEntity>()
+        verify(providerDao).insertPanelProvider(draft.capture())
+        assertThat(draft.firstValue.id).isEqualTo(0L)
+        assertThat(draft.firstValue.isActive).isFalse()
+        assertThat(draft.firstValue.status).isEqualTo(ProviderStatus.PARTIAL)
+        verify(providerDao).insertPanelOwnership(PanelProviderOwnershipEntity("DEVICE", "playlist", 23L))
+        verify(providerDao, never()).insert(any())
+        val order = inOrder(providerDao, providerSnapshotDao)
+        order.verify(providerDao).insertPanelProvider(any())
+        order.verify(providerSnapshotDao).commitConfiguration(any())
+        order.verify(providerDao).insertPanelOwnership(any())
+    }
+
+    @Test
+    fun `panel retry finds only exact device and playlist ownership without reinserting`() = runTest {
+        whenever(providerDao.panelOwnership("DEVICE")).thenReturn(listOf(
+            PanelProviderOwnershipEntity("DEVICE", "playlist", 23L)))
+        val result = repository.ensurePanelOwnedProvider("DEVICE", "playlist",
+            Provider(name = "Different", type = ProviderType.M3U, serverUrl = "https://different.test"))
+        assertThat((result as Result.Success<Long>).data).isEqualTo(23L)
+        verify(providerDao, never()).insertPanelProvider(any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        verify(providerDao, never()).insertPanelOwnership(any())
+        assertThat(repository.getPanelOwnedProviders("DEVICE")).containsExactly("playlist", 23L)
+    }
+
+    @Test
+    fun `panel snapshot failure never writes ownership and aborts transaction`() = runTest {
+        whenever(providerDao.panelOwnership("DEVICE")).thenReturn(emptyList())
+        whenever(providerDao.insertPanelProvider(any())).thenReturn(23L)
+        whenever(providerSnapshotDao.commitConfiguration(any())).thenReturn(false)
+        var aborted = false
+        val runner = object : DatabaseTransactionRunner {
+            override suspend fun <T> inTransaction(block: suspend () -> T): T =
+                try { block() } catch (e: Exception) { aborted = true; throw e }
+        }
+        val result = createRepository(transactionRunner = runner).ensurePanelOwnedProvider(
+            "DEVICE", "playlist", Provider(name = "Panel", type = ProviderType.M3U,
+                serverUrl = "https://example.com/list", m3uUrl = "https://example.com/list"))
+        assertThat(result.isError).isTrue()
+        assertThat(aborted).isTrue()
+        verify(providerDao, never()).insertPanelOwnership(any())
+    }
+
+    @Test
+    fun `panel Xtream to M3U edit stages M3U configuration and clears Xtream credentials`() = runTest {
+        val target = Provider(id = 5L, name = "Panel", type = ProviderType.XTREAM_CODES,
+            serverUrl = "https://old.example.com", username = "old-user", password = "old-secret")
+        whenever(providerSnapshotDao.findProviderIdByIdentityKey(any())).thenReturn(null)
+        whenever(providerCapabilityResolver.snapshot(5L)).thenReturn(target.toProviderSnapshot())
+        whenever(providerDao.getById(5L)).thenReturn(target.toEntity())
+        whenever(syncManager.currentSyncState(5L)).thenReturn(SyncState.Success(123L))
+        val result = repository.validateM3u(url = "https://example.com/list.m3u", name = "New", id = 5L)
+        assertThat(result.isSuccess).isTrue()
+        val candidate = argumentCaptor<Provider>()
+        verify(syncManager).syncWithProviderOverride(
+            eq(5L), any(), anyOrNull(), anyOrNull(), anyOrNull(), any(), candidate.capture(), anyOrNull())
+        assertThat(candidate.firstValue.type).isEqualTo(ProviderType.M3U)
+        assertThat(candidate.firstValue.username).isEmpty()
+        assertThat(candidate.firstValue.password).isEmpty()
+        assertThat(candidate.firstValue.m3uUrl).isEqualTo("https://example.com/list.m3u")
+        verify(providerDao, never()).insert(any())
+    }
+
+    @Test
+    fun `missing explicit edit id fails for every provider route without creating or adopting`() = runTest {
+        val requests = listOf(
+            ProviderSetupRequest.Configured(name = "Panel", existingProviderId = 42L,
+                configuration = com.streamvault.domain.model.M3uConfig("https://example.com/list.m3u")),
+            ProviderSetupRequest.Configured(name = "Panel", existingProviderId = 42L,
+                configuration = XtreamConfig("https://example.com", "user", "secret")),
+            ProviderSetupRequest.Configured(name = "Panel", existingProviderId = 42L,
+                configuration = com.streamvault.domain.model.StalkerConfig("https://example.com/c/",
+                    com.streamvault.domain.model.StalkerDeviceIdentity("00:1A:79:12:34:56"))),
+            ProviderSetupRequest.Configured(name = "Panel", existingProviderId = 42L,
+                configuration = com.streamvault.domain.model.JellyfinConfig("https://example.com", "user", "secret")),
+            ProviderSetupRequest.JellyfinQuickConnect(name = "Panel", existingProviderId = 42L,
+                serverUrl = "https://example.com")
+        )
+        for (request in requests) {
+            val result = repository.setupProvider(request)
+            assertThat(result.isError).isTrue()
+            assertThat((result as Result.Error).message).contains("Provider not found")
+        }
+        verify(providerDao, never()).insert(any())
+        verify(providerConfigRevisionDao, never()).upsert(any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        org.mockito.kotlin.verifyNoInteractions(xtreamApiService, stalkerApiService, jellyfinProvider)
+    }
+
+    @Test
+    fun `deletion after atomic panel ownership creation cannot create an unowned replacement`() = runTest {
+        whenever(providerDao.panelOwnership("DEVICE")).thenReturn(emptyList())
+        whenever(providerDao.insertPanelProvider(any())).thenReturn(42L)
+        val created = repository.ensurePanelOwnedProvider("DEVICE", "playlist",
+            Provider(name = "Panel", type = ProviderType.M3U, serverUrl = "https://example.com/list.m3u"))
+        assertThat((created as Result.Success<Long>).data).isEqualTo(42L)
+        // Settings deletion wins before the importer looks up the explicit owned ID.
+        whenever(providerCapabilityResolver.snapshot(42L)).thenReturn(null)
+        clearInvocations(providerSnapshotDao)
+        val result = repository.validateM3u("https://example.com/list.m3u", "Panel", id = 42L)
+        assertThat(result.isError).isTrue()
+        verify(providerDao, never()).insert(any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        verify(providerConfigRevisionDao, never()).upsert(any())
+    }
+
+    @Test
+    fun `deletion after importer lookup is rejected inside edit staging transaction`() = runTest {
+        val old = Provider(id = 42L, name = "Panel", type = ProviderType.M3U,
+            serverUrl = "https://example.com/old.m3u")
+        whenever(providerCapabilityResolver.snapshot(42L)).thenReturn(old.toProviderSnapshot())
+        var inside = false
+        val runner = object : DatabaseTransactionRunner {
+            override suspend fun <T> inTransaction(block: suspend () -> T): T {
+                inside = true
+                return try { block() } finally { inside = false }
+            }
+        }
+        whenever(providerDao.getById(42L)).thenAnswer { check(inside); null }
+        val result = createRepository(transactionRunner = runner)
+            .validateM3u("https://example.com/new.m3u", "Panel", id = 42L)
+        assertThat(result.isError).isTrue()
+        verify(providerConfigRevisionDao, never()).upsert(any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        verify(providerDao, never()).insert(any())
+    }
+
+    @Test
+    fun `deletion after staging rejects promotion before snapshot or provider mutation`() = runTest {
+        val old = Provider(id = 42L, name = "Panel", type = ProviderType.M3U,
+            serverUrl = "https://example.com/old.m3u")
+        whenever(providerCapabilityResolver.snapshot(42L)).thenReturn(old.toProviderSnapshot())
+        whenever(providerConfigRevisionDao.getState(any(), any())).thenReturn(ProviderConfigRevisionState.SYNCING)
+        var deleted = false
+        var inside = false
+        var rejected = false
+        val runner = object : DatabaseTransactionRunner {
+            override suspend fun <T> inTransaction(block: suspend () -> T): T {
+                check(!inside)
+                inside = true
+                return try { block() } finally { inside = false }
+            }
+        }
+        whenever(providerDao.getById(42L)).thenAnswer {
+            check(inside)
+            if (deleted) null else old.toEntity()
+        }
+        whenever(syncManager.syncWithProviderOverride(
+            any(), any(), anyOrNull(), anyOrNull(), anyOrNull(), any(), anyOrNull(), anyOrNull()
+        )).thenAnswer { invocation ->
+            deleted = true // Settings deletion wins after staging but before catalog commit.
+            val promote = invocation.getArgument<suspend () -> Unit>(7)
+            runBlocking {
+                try {
+                    promote()
+                    Result.success(Unit)
+                } catch (e: IllegalStateException) {
+                    rejected = true
+                    Result.error("Provider not found", e)
+                }
+            }
+        }
+        val result = createRepository(transactionRunner = runner)
+            .validateM3u("https://example.com/new.m3u", "Panel", id = 42L)
+        assertThat(result.isError).isTrue()
+        assertThat(rejected).isTrue()
+        verify(providerConfigRevisionDao, never()).markCommitted(any(), any(), any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        verify(providerDao, never()).update(any())
+        verify(providerDao, never()).insert(any())
+    }
+
+    @Test
     fun `M3U archive request receives persisted channel metadata and saved query format`() = runTest {
         val channel = ChannelEntity(
             id = 42L,
@@ -857,18 +1060,23 @@ class ProviderRepositoryImplTest {
             )
         )
 
-        val result = repository.validateM3u(
-            url = "https://example.com/a.m3u",
-            name = "Playlist A renamed",
-            epgSyncMode = ProviderEpgSyncMode.BACKGROUND,
-            m3uVodClassificationEnabled = false,
-            onProgress = null,
-            id = editTarget.id
-        )
+        repeat(2) {
+            val result = repository.validateM3u(
+                url = "https://example.com/a.m3u",
+                name = "Playlist A renamed",
+                epgSyncMode = ProviderEpgSyncMode.BACKGROUND,
+                m3uVodClassificationEnabled = false,
+                onProgress = null,
+                id = editTarget.id
+            )
 
-        assertThat(result.isError).isTrue()
-        verify(providerConfigRevisionDao).markRejected(eq(editTarget.id), eq(1L), any(), any())
+            assertThat(result.isError).isTrue()
+        }
+        verify(providerConfigRevisionDao, org.mockito.kotlin.times(2)).markRejected(eq(editTarget.id), eq(1L), any(), any())
         verify(providerConfigRevisionDao, never()).markFailed(any(), any(), any(), any())
+        verify(providerSnapshotDao, never()).commitConfiguration(any())
+        verify(providerDao, never()).update(any())
+        verify(providerDao, never()).insert(any())
     }
 
     @Test

@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Özel profil</string>
     <string name="setup_drive_date_unavailable">Tarih yok</string>
     <string name="setup_drive_size_unavailable">Boyut yok</string>
+    <string name="panel_title">Alaa paneli</string>
+    <string name="panel_body">Bu kodu sağlayıcınıza gönderin. Cihaz etkinleştirilince oynatma listeleri otomatik eklenir.</string>
+    <string name="panel_qr_description">Cihaz etkinleştirme kodunun QR kodu</string>
+    <string name="panel_status_starting">Başlatılıyor…</string>
+    <string name="panel_status_waiting">Etkinleştirme bekleniyor</string>
+    <string name="panel_status_active">Etkinleştirildi. Oynatma listeleri otomatik eşitlenir.</string>
+    <string name="panel_status_stopped">Bu cihaz için etkinleştirme durduruldu</string>
+    <string name="panel_status_offline">Bağlantı yok. Son oynatma listeleri kullanılabilir kalır.</string>
+    <string name="panel_status_error">Panele ulaşılamadı. Yeniden deneniyor.</string>
+    <string name="panel_continue">Devam</string>
+    <string name="setup_tab_alaa_panel">Alaa paneli</string>
+    <string name="setup_alaa_panel_card_body">Kod veya QR ile etkinleştir</string>
 </resources>

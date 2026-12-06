@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">宣禮</string>
+    <string name="adhan_voice">宣禮員聲音</string>
+    <string name="adhan_voice_number">聲音 %1$d</string>
+    <string name="adhan_credits">音訊來源與授權</string>
+    <string name="adhan_permission">請允許通知和精確鬧鐘。若拒絕，自動音訊將保持關閉。</string>
+    <string name="adhan_source">Ar-Rahma Mülheim 清真寺禮拜時間（Mawaqit），Europe/Berlin。啟用前保持關閉。</string>
+    <string name="adhan_playing">正在播放宣禮</string>
+    <string name="adhan_stop">停止</string>
+    <string name="adhan_modified">音訊已轉換</string>
+    <string name="adhan_recited_uploaded">誦讀：%1$s；上傳：%2$s</string>
+</resources>

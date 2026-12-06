@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Brugerdefineret profil</string>
     <string name="setup_drive_date_unavailable">Dato ikke tilgængelig</string>
     <string name="setup_drive_size_unavailable">Størrelse ikke tilgængelig</string>
+    <string name="panel_title">Alaa-panel</string>
+    <string name="panel_body">Send denne kode til din udbyder. Playlister tilføjes automatisk, når enheden er aktiveret.</string>
+    <string name="panel_qr_description">QR-kode til enhedens aktiveringskode</string>
+    <string name="panel_status_starting">Starter…</string>
+    <string name="panel_status_waiting">Venter på aktivering</string>
+    <string name="panel_status_active">Aktiveret. Playlister synkroniseres automatisk.</string>
+    <string name="panel_status_stopped">Aktiveringen er stoppet for denne enhed</string>
+    <string name="panel_status_offline">Ingen forbindelse. De seneste playlister er stadig tilgængelige.</string>
+    <string name="panel_status_error">Panelet kunne ikke nås. Prøver igen.</string>
+    <string name="panel_continue">Fortsæt</string>
+    <string name="setup_tab_alaa_panel">Alaa-panel</string>
+    <string name="setup_alaa_panel_card_body">Aktivér med kode eller QR</string>
 </resources>

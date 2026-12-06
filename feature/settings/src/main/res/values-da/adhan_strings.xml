@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Bønnekald</string>
+    <string name="adhan_voice">Muezzinens stemme</string>
+    <string name="adhan_voice_number">Stemme %1$d</string>
+    <string name="adhan_credits">Lydkilder og licenser</string>
+    <string name="adhan_permission">Tillad meddelelser og præcise alarmer. Ved afvisning forbliver automatisk lyd slået fra.</string>
+    <string name="adhan_source">Bønnetider fra Ar-Rahma-moskeen Mülheim (Mawaqit), Europe/Berlin. Fra indtil aktivering.</string>
+    <string name="adhan_playing">Afspiller bønnekald</string>
+    <string name="adhan_stop">Stop</string>
+    <string name="adhan_modified">Konverteret lyd</string>
+    <string name="adhan_recited_uploaded">Reciteret af %1$s; uploadet af %2$s</string>
+</resources>

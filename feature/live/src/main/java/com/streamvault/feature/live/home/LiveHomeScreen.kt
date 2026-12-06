@@ -1,5 +1,6 @@
 package com.streamvault.feature.live.home
 
+import com.streamvault.core.ui.design.universe.*
 import com.streamvault.core.ui.layout.isPortraitLayout
 
 import com.streamvault.core.ui.design.browsePanel
@@ -119,6 +120,8 @@ fun LiveHomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val universeAppearance = LocalUniverseAppearance.current
+    val universePreview by viewModel.previewUiState.collectAsStateWithLifecycle()
     val remoteShortcutPreferences by viewModel.remoteShortcutPreferences.collectAsStateWithLifecycle()
     val nowMs by LiveChannelProgressTicker.nowMs.collectAsStateWithLifecycle()
     val providerNameById = remember(uiState.allProviders) {
@@ -203,8 +206,8 @@ fun LiveHomeScreen(
         }
     }
 
-    LaunchedEffect(isProMode) {
-        if (!isProMode) {
+    LaunchedEffect(isProMode, universeAppearance) {
+        if (!isProMode && universeAppearance==null) {
             viewModel.clearPreview()
         }
     }
@@ -345,6 +348,59 @@ fun LiveHomeScreen(
             onDiscard = { showDiscardOrder = false; viewModel.exitChannelReorderMode() },
             onKeepEditing = { showDiscardOrder = false })
     }
+    universeAppearance?.let { universe ->
+        val previewChannel=uiState.filteredChannels.firstOrNull{it.id==universePreview.previewChannelId}
+        fun openUniverseChannel(channel:Channel) {
+            if(!viewModel.beginPreviewHandoff(channel))viewModel.clearPreview()
+            onChannelClick(channel,uiState.selectedCategory,resolveProviderForChannel(channel),
+                (uiState.activeLiveSource as? ActiveLiveSource.CombinedM3uSource)?.profileId,uiState.selectedCombinedSourceProviderId)
+        }
+        UniverseScene(universe,UniverseModel(title="البث المباشر",providerName=uiState.provider?.name,
+            orderScope=uiState.provider?.id?.toString().orEmpty(),search=UniverseSearch(uiState.channelSearchQuery,viewModel::updateChannelSearchQuery),
+            preview=previewChannel?.let{UniverseEntry(it.id.toString(),it.name,"live",it.logoUrl)},
+            previewStatus=universePreview.previewErrorMessage ?: if(universePreview.isPreviewLoading)stringResource(R.string.live_preview_loading)else null,
+            actions=listOf(UniverseCategory("fullscreen","ملء الشاشة"){previewChannel?.let(::openUniverseChannel)},
+                UniverseCategory("favorite",stringResource(R.string.a11y_favorite)){previewChannel?.let{if(it.isFavorite)viewModel.removeFavorite(it)else viewModel.addFavorite(it)}}),
+            categories=uiState.categories.filterNot { category -> uiState.parentalControlLevel>=3 && (category.isAdult || category.isUserProtected) && kotlin.math.abs(category.id) !in uiState.unlockedCategoryIds }.map { category -> UniverseCategory(category.id.toString(),category.name,category.id==uiState.selectedCategory?.id,onHide=if(!category.isVirtual && !isLiveHomeCategoryLocked(category,uiState.parentalControlLevel,uiState.unlockedCategoryIds))({viewModel.hideCategory(category)})else null) {
+                if(isLiveHomeCategoryLocked(category,uiState.parentalControlLevel,uiState.unlockedCategoryIds)) {
+                    pendingUnlockCategory=category;pendingUnlockChannel=null;pinError=null;showPinDialog=true
+                } else viewModel.selectCategory(category)
+            } },
+            entries=uiState.filteredChannels.filterNot { channel ->
+                val category=uiState.categories.firstOrNull{it.id==channel.categoryId}
+                val isProtected=channel.isAdult || channel.isUserProtected || category?.isAdult==true || category?.isUserProtected==true
+                isProtected && uiState.parentalControlLevel>=3 && (channel.categoryId==null || kotlin.math.abs(channel.categoryId!!) !in uiState.unlockedCategoryIds)
+            }.map { channel -> UniverseEntry(channel.id.toString(),channel.name,"live",channel.logoUrl,favorite=channel.isFavorite,
+                onFavorite=if(isLiveHomeChannelLocked(channel,uiState.categories,uiState.selectedCategory,uiState.parentalControlLevel,uiState.unlockedCategoryIds))null else ({if(channel.isFavorite)viewModel.removeFavorite(channel)else viewModel.addFavorite(channel)})) {
+                if(isLiveHomeChannelLocked(channel,uiState.categories,uiState.selectedCategory,uiState.parentalControlLevel,uiState.unlockedCategoryIds)) {
+                    pendingUnlockChannel=channel;pendingUnlockCategory=null;pinError=null;showPinDialog=true
+                } else if(viewModel.isPreviewing(channel.id))openUniverseChannel(channel)else viewModel.previewChannel(channel)
+            } },loading=uiState.isLoading,hasMore=uiState.hasMoreChannels,onLoadMore={viewModel.loadMoreChannels()}),
+            onNavigate={ action ->
+                when(action) {
+                    UniverseAction.HOME,UniverseAction.BACK -> onNavigate("home")
+                    UniverseAction.MOVIES -> onNavigate("movies")
+                    UniverseAction.SERIES -> onNavigate("series")
+                    UniverseAction.SETTINGS -> onNavigate("settings")
+                    UniverseAction.PROVIDERS -> onNavigate("provider_setup")
+                    UniverseAction.SEARCH -> onNavigate("search")
+                    UniverseAction.FAVORITES -> uiState.categories.firstOrNull{it.id==com.streamvault.domain.model.VirtualCategoryIds.FAVORITES}?.let(viewModel::selectCategory)
+                    UniverseAction.RECENT -> uiState.categories.firstOrNull{it.id==com.streamvault.domain.model.VirtualCategoryIds.RECENT}?.let(viewModel::selectCategory)
+                    UniverseAction.REFRESH -> viewModel.refreshData()
+                    UniverseAction.LIVE -> Unit
+                }
+            },livePreview={
+                val engine=universePreview.previewPlayerEngine
+                if(engine!=null && universePreview.previewErrorMessage==null){
+                    val surfaceType by engine.renderSurfaceType.collectAsStateWithLifecycle()
+                    com.streamvault.player.ui.PlayerRenderView(playerEngine=engine,
+                        resizeMode=com.streamvault.player.PlayerSurfaceResizeMode.FIT,surfaceType=surfaceType,
+                        modifier=Modifier.fillMaxSize())
+                }
+            })
+        return
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         phoneOrderLaunch?.let { (providerId, categoryId) ->
             PhoneOrderingDialog(providerId, categoryId, onDismiss = { phoneOrderLaunch = null })

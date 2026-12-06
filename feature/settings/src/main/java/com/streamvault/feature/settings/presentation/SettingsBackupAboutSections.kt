@@ -560,6 +560,7 @@ public fun LazyListScope.settingsAboutSection(
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             SettingsRow(label = stringResource(R.string.settings_build), value = stringResource(R.string.settings_build_desc))
             SettingsRow(label = stringResource(R.string.settings_build_verification), value = buildVerificationLabel)
+            SettingsRow(label = stringResource(R.string.settings_based_on), value = stringResource(R.string.settings_based_on_value))
             SettingsRow(label = stringResource(R.string.settings_developed_by), value = stringResource(R.string.settings_developer_name))
             ClickableSettingsRow(
                 label = stringResource(R.string.settings_privacy_policy),

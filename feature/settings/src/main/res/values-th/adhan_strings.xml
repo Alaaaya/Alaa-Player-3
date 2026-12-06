@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">อะซาน</string>
+    <string name="adhan_voice">เสียงมุอัซซิน</string>
+    <string name="adhan_voice_number">เสียง %1$d</string>
+    <string name="adhan_credits">แหล่งเสียงและใบอนุญาต</string>
+    <string name="adhan_permission">อนุญาตการแจ้งเตือนและการปลุกที่แม่นยำ หากปฏิเสธ เสียงอัตโนมัติจะยังปิดอยู่</string>
+    <string name="adhan_source">เวลาละหมาดจากมัสยิด Ar-Rahma Mülheim (Mawaqit), Europe/Berlin ปิดจนกว่าจะเปิดใช้งาน</string>
+    <string name="adhan_playing">กำลังเล่นเสียงอะซาน</string>
+    <string name="adhan_stop">หยุด</string>
+    <string name="adhan_modified">แปลงเสียงแล้ว</string>
+    <string name="adhan_recited_uploaded">ขับร้องโดย %1$s; อัปโหลดโดย %2$s</string>
+</resources>

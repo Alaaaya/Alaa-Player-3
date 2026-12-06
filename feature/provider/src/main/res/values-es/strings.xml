@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Perfil personalizado</string>
     <string name="setup_drive_date_unavailable">Fecha no disponible</string>
     <string name="setup_drive_size_unavailable">Tamaño no disponible</string>
+    <string name="panel_title">Panel Alaa</string>
+    <string name="panel_body">Envía este código a tu proveedor. Las listas se añaden automáticamente cuando se active el dispositivo.</string>
+    <string name="panel_qr_description">Código QR del código de activación del dispositivo</string>
+    <string name="panel_status_starting">Iniciando…</string>
+    <string name="panel_status_waiting">Esperando activación</string>
+    <string name="panel_status_active">Activado. Las listas se sincronizan automáticamente.</string>
+    <string name="panel_status_stopped">La activación se detuvo para este dispositivo</string>
+    <string name="panel_status_offline">Sin conexión. Las últimas listas siguen disponibles.</string>
+    <string name="panel_status_error">No se pudo acceder al panel. Reintentando.</string>
+    <string name="panel_continue">Continuar</string>
+    <string name="setup_tab_alaa_panel">Panel Alaa</string>
+    <string name="setup_alaa_panel_card_body">Activa con código o QR</string>
 </resources>

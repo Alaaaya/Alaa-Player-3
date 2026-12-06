@@ -38,7 +38,7 @@ internal object ExportedSchemas {
 
     /**
      * Opens [name] with the production builder shape (exact registry, no destructive fallback), so
-     * Room runs every pending migration and validates the result against the compiled v95 schema.
+     * Room runs every pending migration and validates the result against the compiled current schema.
      */
     fun openWithProductionRegistry(context: Context, name: String): StreamVaultDatabase =
         Room.databaseBuilder(context, StreamVaultDatabase::class.java, name)

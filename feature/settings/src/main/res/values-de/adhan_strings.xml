@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Gebetsruf</string>
+    <string name="adhan_voice">Stimme des Muezzins</string>
+    <string name="adhan_voice_number">Stimme %1$d</string>
+    <string name="adhan_credits">Audioquellen und Lizenzen</string>
+    <string name="adhan_permission">Benachrichtigungen und genaue Alarme erlauben, um den Gebetsruf zu aktivieren. Bei Ablehnung bleibt die automatische Wiedergabe aus.</string>
+    <string name="adhan_source">Gebetszeiten der Ar-Rahma-Moschee Mülheim (Mawaqit), Europe/Berlin. Bis zur Aktivierung ausgeschaltet.</string>
+    <string name="adhan_playing">Gebetsruf wird abgespielt</string>
+    <string name="adhan_stop">Stoppen</string>
+    <string name="adhan_modified">Audio umgewandelt</string>
+    <string name="adhan_recited_uploaded">Vorgetragen von %1$s; hochgeladen von %2$s</string>
+</resources>

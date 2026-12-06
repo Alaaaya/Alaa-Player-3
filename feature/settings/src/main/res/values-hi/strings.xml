@@ -1161,4 +1161,15 @@
     <string name="settings_pause_downloads_during_playback">चलाते समय डाउनलोड रोकें</string>
     <string name="settings_pause_downloads_during_playback_subtitle">वीडियो चलने के दौरान जारी डाउनलोड रुक जाते हैं और प्लेयर छोड़ने पर फिर से शुरू हो जाते हैं।</string>
     <string name="settings_epg_playlist_source_name">प्लेलिस्ट गाइड %1$d</string>
+    <string name="settings_based_on">आधारित</string>
+    <string name="settings_theme_universe_royal">रॉयल ब्लू</string>
+    <string name="settings_theme_universe_prayer">सूर्यास्त की नमाज़</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">प्रदाता जोड़ें</string>
+    <string name="universe_settings_advanced">सभी सेटिंग</string>
+    <string name="universe_settings_prayer">नमाज़ और अज़ान</string>
+    <string name="universe_settings_original_themes">StreamVault की मूल थीम</string>
 </resources>

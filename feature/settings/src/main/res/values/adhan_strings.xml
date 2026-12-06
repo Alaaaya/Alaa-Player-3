@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Adhan</string>
+    <string name="adhan_voice">Muezzin voice</string>
+    <string name="adhan_voice_number">Voice %1$d</string>
+    <string name="adhan_credits">Audio credits and licences</string>
+    <string name="adhan_permission">Allow notifications and precise alarms to enable Adhan. If access is denied, automatic audio stays off.</string>
+    <string name="adhan_source">Prayer times from Masjid Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Off until enabled.</string>
+    <string name="adhan_playing">Playing the call to prayer</string>
+    <string name="adhan_stop">Stop</string>
+    <string name="adhan_modified">Audio converted</string>
+    <string name="adhan_recited_uploaded">Recited by %1$s; uploaded by %2$s</string>
+    <string name="adhan_mawaqit" translatable="false">MAWAQIT · Masjid Ar-Rahma Mülheim</string>
+</resources>

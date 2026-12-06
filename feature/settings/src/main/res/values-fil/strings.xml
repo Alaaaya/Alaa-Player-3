@@ -1161,4 +1161,15 @@
     <string name="settings_pause_downloads_during_playback">I-pause ang mga download habang nagpe-play</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Napo-pause ang mga kasalukuyang download habang nagpe-play ang video at magpapatuloy kapag umalis ka sa player.</string>
     <string name="settings_epg_playlist_source_name">Gabay ng playlist %1$d</string>
+    <string name="settings_based_on">Batay sa</string>
+    <string name="settings_theme_universe_royal">Royal Blue</string>
+    <string name="settings_theme_universe_prayer">Dasal sa Paglubog ng Araw</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Magdagdag ng provider</string>
+    <string name="universe_settings_advanced">Lahat ng setting</string>
+    <string name="universe_settings_prayer">Panalangin at adhan</string>
+    <string name="universe_settings_original_themes">Mga orihinal na tema ng StreamVault</string>
 </resources>

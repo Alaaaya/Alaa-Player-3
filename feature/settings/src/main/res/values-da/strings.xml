@@ -1163,4 +1163,15 @@
     <string name="settings_pause_downloads_during_playback">Sæt downloads på pause under afspilning</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Igangværende downloads sættes på pause, mens en video afspilles, og genoptages, når du forlader afspilleren.</string>
     <string name="settings_epg_playlist_source_name">Playlistguide %1$d</string>
+    <string name="settings_based_on">Baseret på</string>
+    <string name="settings_theme_universe_royal">Kongeblå</string>
+    <string name="settings_theme_universe_prayer">Solnedgangsbøn</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Tilføj udbyder</string>
+    <string name="universe_settings_advanced">Alle indstillinger</string>
+    <string name="universe_settings_prayer">Bøn og adhan</string>
+    <string name="universe_settings_original_themes">Oprindelige StreamVault-temaer</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">अज़ान</string>
+    <string name="adhan_voice">मुअज़्ज़िन की आवाज़</string>
+    <string name="adhan_voice_number">आवाज़ %1$d</string>
+    <string name="adhan_credits">ऑडियो स्रोत और लाइसेंस</string>
+    <string name="adhan_permission">सूचनाओं और सटीक अलार्म की अनुमति दें। मना करने पर स्वचालित ऑडियो बंद रहेगा।</string>
+    <string name="adhan_source">मस्जिद Ar-Rahma Mülheim (Mawaqit) के समय, Europe/Berlin। चालू करने तक बंद।</string>
+    <string name="adhan_playing">अज़ान चल रही है</string>
+    <string name="adhan_stop">रोकें</string>
+    <string name="adhan_modified">परिवर्तित ऑडियो</string>
+    <string name="adhan_recited_uploaded">पाठकर्ता %1$s; अपलोडकर्ता %2$s</string>
+</resources>

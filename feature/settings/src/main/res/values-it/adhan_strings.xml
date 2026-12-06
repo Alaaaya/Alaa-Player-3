@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Richiamo alla preghiera</string>
+    <string name="adhan_voice">Voce del muezzin</string>
+    <string name="adhan_voice_number">Voce %1$d</string>
+    <string name="adhan_credits">Fonti audio e licenze</string>
+    <string name="adhan_permission">Consenti notifiche e sveglie esatte. Se neghi il permesso, l’audio automatico resta disattivato.</string>
+    <string name="adhan_source">Orari della moschea Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Disattivato fino all’attivazione.</string>
+    <string name="adhan_playing">Riproduzione del richiamo alla preghiera</string>
+    <string name="adhan_stop">Interrompi</string>
+    <string name="adhan_modified">Audio convertito</string>
+    <string name="adhan_recited_uploaded">Recitato da %1$s; caricato da %2$s</string>
+</resources>

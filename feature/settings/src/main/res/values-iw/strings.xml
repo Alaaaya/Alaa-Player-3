@@ -1166,4 +1166,15 @@
     <string name="settings_pause_downloads_during_playback">השהיית הורדות בזמן ניגון</string>
     <string name="settings_pause_downloads_during_playback_subtitle">הורדות פעילות מושהות בזמן ניגון וידאו וממשיכות כשיוצאים מהנגן.</string>
     <string name="settings_epg_playlist_source_name">מדריך רשימת ההשמעה %1$d</string>
+    <string name="settings_based_on">מבוסס על</string>
+    <string name="settings_theme_universe_royal">כחול מלכותי</string>
+    <string name="settings_theme_universe_prayer">תפילת השקיעה</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">הוספת ספק</string>
+    <string name="universe_settings_advanced">כל ההגדרות</string>
+    <string name="universe_settings_prayer">תפילה ואד׳אן</string>
+    <string name="universe_settings_original_themes">ערכות הנושא המקוריות של StreamVault</string>
 </resources>

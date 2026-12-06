@@ -268,7 +268,10 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
                 LocalLayoutDirection provides layoutDirection,
                 LocalAppTimeFormat provides appTimeFormat,
                 LocalLiveTimeFormat provides appTimeFormat,
-                LocalUiTimeFormat provides appTimeFormat.toUiTimeFormat()
+                LocalUiTimeFormat provides appTimeFormat.toUiTimeFormat(),
+                com.streamvault.core.ui.design.universe.LocalUniversePrayerState provides rememberUniversePrayerState(
+                    com.streamvault.core.ui.design.universe.UniverseAppearance.fromTheme(appTheme.storageValue)==com.streamvault.core.ui.design.universe.UniverseAppearance.PRAYER
+                )
             ) {
                 StreamVaultTheme(themeId = appTheme.storageValue) {
                     when (val state = databaseStartupState) {

@@ -1161,4 +1161,15 @@
     <string name="settings_pause_downloads_during_playback">توقف موقت دانلودها هنگام پخش</string>
     <string name="settings_pause_downloads_during_playback_subtitle">دانلودهای در حال انجام هنگام پخش ویدیو موقتاً متوقف می‌شوند و پس از خروج از پخش‌کننده ادامه می‌یابند.</string>
     <string name="settings_epg_playlist_source_name">راهنمای فهرست پخش %1$d</string>
+    <string name="settings_based_on">بر پایه</string>
+    <string name="settings_theme_universe_royal">آبی سلطنتی</string>
+    <string name="settings_theme_universe_prayer">نماز غروب</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">افزودن ارائه‌دهنده</string>
+    <string name="universe_settings_advanced">همه تنظیمات</string>
+    <string name="universe_settings_prayer">نماز و اذان</string>
+    <string name="universe_settings_original_themes">پوسته‌های اصلی StreamVault</string>
 </resources>

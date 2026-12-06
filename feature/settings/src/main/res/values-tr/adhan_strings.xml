@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Ezan</string>
+    <string name="adhan_voice">Müezzin sesi</string>
+    <string name="adhan_voice_number">Ses %1$d</string>
+    <string name="adhan_credits">Ses kaynakları ve lisanslar</string>
+    <string name="adhan_permission">Bildirimlere ve kesin alarmlara izin verin. Reddederseniz otomatik ses kapalı kalır.</string>
+    <string name="adhan_source">Ar-Rahma Mülheim Camii vakitleri (Mawaqit), Europe/Berlin. Etkinleştirilene kadar kapalı.</string>
+    <string name="adhan_playing">Ezan çalınıyor</string>
+    <string name="adhan_stop">Durdur</string>
+    <string name="adhan_modified">Dönüştürülmüş ses</string>
+    <string name="adhan_recited_uploaded">Okuyan %1$s; yükleyen %2$s</string>
+</resources>

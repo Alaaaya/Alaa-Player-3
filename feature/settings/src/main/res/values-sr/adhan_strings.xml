@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Позив на молитву</string>
+    <string name="adhan_voice">Глас мујезина</string>
+    <string name="adhan_voice_number">Глас %1$d</string>
+    <string name="adhan_credits">Извори звука и лиценце</string>
+    <string name="adhan_permission">Дозволите обавештења и тачне аларме. Ако одбијете, аутоматски звук остаје искључен.</string>
+    <string name="adhan_source">Времена џамије Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Искључено до укључивања.</string>
+    <string name="adhan_playing">Пушта се позив на молитву</string>
+    <string name="adhan_stop">Заустави</string>
+    <string name="adhan_modified">Претворен звук</string>
+    <string name="adhan_recited_uploaded">Изговара %1$s; отпремио %2$s</string>
+</resources>

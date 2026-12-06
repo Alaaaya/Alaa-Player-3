@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Tawag sa panalangin</string>
+    <string name="adhan_voice">Boses ng muezzin</string>
+    <string name="adhan_voice_number">Boses %1$d</string>
+    <string name="adhan_credits">Mga pinagmulan at lisensya ng audio</string>
+    <string name="adhan_permission">Payagan ang mga notification at eksaktong alarm. Kapag tinanggihan, mananatiling naka-off ang awtomatikong audio.</string>
+    <string name="adhan_source">Oras mula sa Masjid Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Naka-off hanggang paganahin.</string>
+    <string name="adhan_playing">Pinapatugtog ang tawag sa panalangin</string>
+    <string name="adhan_stop">Ihinto</string>
+    <string name="adhan_modified">Na-convert na audio</string>
+    <string name="adhan_recited_uploaded">Binibigkas ni %1$s; in-upload ni %2$s</string>
+</resources>

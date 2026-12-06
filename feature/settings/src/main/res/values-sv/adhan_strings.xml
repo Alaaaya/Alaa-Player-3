@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Böneutrop</string>
+    <string name="adhan_voice">Muezzinens röst</string>
+    <string name="adhan_voice_number">Röst %1$d</string>
+    <string name="adhan_credits">Ljudkällor och licenser</string>
+    <string name="adhan_permission">Tillåt aviseringar och exakta alarm. Vid avslag förblir automatiskt ljud avstängt.</string>
+    <string name="adhan_source">Bönetider från Ar-Rahma-moskén Mülheim (Mawaqit), Europe/Berlin. Av tills du aktiverar.</string>
+    <string name="adhan_playing">Spelar böneutrop</string>
+    <string name="adhan_stop">Stoppa</string>
+    <string name="adhan_modified">Konverterat ljud</string>
+    <string name="adhan_recited_uploaded">Reciterat av %1$s; uppladdat av %2$s</string>
+</resources>

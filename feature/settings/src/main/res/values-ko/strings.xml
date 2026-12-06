@@ -1159,4 +1159,15 @@
     <string name="settings_pause_downloads_during_playback">재생 중 다운로드 일시중지</string>
     <string name="settings_pause_downloads_during_playback_subtitle">동영상을 재생하는 동안 진행 중인 다운로드를 일시중지하고 플레이어를 나가면 다시 시작합니다.</string>
     <string name="settings_epg_playlist_source_name">재생목록 가이드 %1$d</string>
+    <string name="settings_based_on">기반</string>
+    <string name="settings_theme_universe_royal">로열 블루</string>
+    <string name="settings_theme_universe_prayer">일몰 기도</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">공급자 추가</string>
+    <string name="universe_settings_advanced">모든 설정</string>
+    <string name="universe_settings_prayer">기도 및 아잔</string>
+    <string name="universe_settings_original_themes">StreamVault 기본 테마</string>
 </resources>

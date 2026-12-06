@@ -138,6 +138,12 @@ class SyncManagerTest {
     private class FakeProviderDao(
         provider: Provider? = sampleProvider()
     ) : ProviderDao() {
+        override suspend fun insertPanelProvider(provider: ProviderEntity): Long =
+            error("Panel creation is not part of this fixture")
+        override suspend fun insertPanelOwnership(ownership: com.streamvault.data.local.entity.PanelProviderOwnershipEntity): Unit =
+            error("Panel creation is not part of this fixture")
+        override suspend fun panelOwnership(deviceCode: String): List<com.streamvault.data.local.entity.PanelProviderOwnershipEntity> =
+            emptyList()
         private val provider = provider?.toEntity()
         override suspend fun getById(id: Long): ProviderEntity? = provider
         override fun getByIdSync(id: Long): ProviderEntity? = provider?.takeIf { it.id == id }

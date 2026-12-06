@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Poziv na molitvu</string>
+    <string name="adhan_voice">Glas mujezina</string>
+    <string name="adhan_voice_number">Glas %1$d</string>
+    <string name="adhan_credits">Izvori zvuka i licence</string>
+    <string name="adhan_permission">Dopustite obavijesti i točne alarme. Ako odbijete, automatski zvuk ostaje isključen.</string>
+    <string name="adhan_source">Vremena džamije Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Isključeno do uključivanja.</string>
+    <string name="adhan_playing">Reproducira se poziv na molitvu</string>
+    <string name="adhan_stop">Zaustavi</string>
+    <string name="adhan_modified">Pretvoreni zvuk</string>
+    <string name="adhan_recited_uploaded">Izgovara %1$s; prenio %2$s</string>
+</resources>

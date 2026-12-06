@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">アザーン</string>
+    <string name="adhan_voice">ムアッジンの声</string>
+    <string name="adhan_voice_number">音声 %1$d</string>
+    <string name="adhan_credits">音源とライセンス</string>
+    <string name="adhan_permission">通知と正確なアラームを許可してください。拒否した場合、自動音声は無効のままです。</string>
+    <string name="adhan_source">Ar-Rahma Mülheim モスクの礼拝時刻（Mawaqit）、Europe/Berlin。有効にするまでオフです。</string>
+    <string name="adhan_playing">アザーンを再生中</string>
+    <string name="adhan_stop">停止</string>
+    <string name="adhan_modified">変換済み音声</string>
+    <string name="adhan_recited_uploaded">朗唱：%1$s、アップロード：%2$s</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.streamvault.feature.provider.setup
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -34,42 +35,54 @@ internal fun SourceTypeTabRow(
     sourceType: SourceType,
     isEditing: Boolean,
     onSelect: (SourceType) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    panelSelected: Boolean = false,
+    onPanelSelect: (() -> Unit)? = null
 ) {
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
         if (!isEditing || sourceType == SourceType.XTREAM) {
             TabButton(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_xtream),
-                isSelected = sourceType == SourceType.XTREAM,
+                isSelected = !panelSelected && sourceType == SourceType.XTREAM,
                 onClick = { if (!isEditing) onSelect(SourceType.XTREAM) }
             )
         }
         if (!isEditing || sourceType == SourceType.STALKER) {
             TabButton(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_stalker),
-                isSelected = sourceType == SourceType.STALKER,
+                isSelected = !panelSelected && sourceType == SourceType.STALKER,
                 onClick = { if (!isEditing) onSelect(SourceType.STALKER) }
             )
         }
         if (!isEditing || sourceType == SourceType.M3U_URL) {
             TabButton(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_tab_url),
-                isSelected = sourceType == SourceType.M3U_URL,
+                isSelected = !panelSelected && sourceType == SourceType.M3U_URL,
                 onClick = { if (!isEditing) onSelect(SourceType.M3U_URL) }
             )
         }
         if (!isEditing || sourceType == SourceType.M3U_FILE) {
             TabButton(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_tab_file),
-                isSelected = sourceType == SourceType.M3U_FILE,
+                isSelected = !panelSelected && sourceType == SourceType.M3U_FILE,
                 onClick = { if (!isEditing) onSelect(SourceType.M3U_FILE) }
             )
         }
         if (!isEditing || sourceType == SourceType.JELLYFIN) {
             TabButton(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_tab_jellyfin),
-                isSelected = sourceType == SourceType.JELLYFIN,
+                isSelected = !panelSelected && sourceType == SourceType.JELLYFIN,
                 onClick = { if (!isEditing) onSelect(SourceType.JELLYFIN) }
+            )
+        }
+        if (!isEditing && onPanelSelect != null) {
+            TabButton(
+                text = androidx.compose.ui.res.stringResource(R.string.setup_tab_alaa_panel),
+                isSelected = panelSelected,
+                onClick = onPanelSelect
             )
         }
     }

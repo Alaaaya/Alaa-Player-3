@@ -67,6 +67,7 @@ public fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    if (UniverseSettingsOverride(uiState, viewModel, onAddProvider, onBack)) return
     DisposableEffect(Unit) { onDispose { viewModel.stopEpgPhoneAdd() } }
     val settingsNavFocusRequester = remember { FocusRequester() }
     val settingsSearchFocusRequester = remember { FocusRequester() }

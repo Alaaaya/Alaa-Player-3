@@ -1238,4 +1238,16 @@
     <string name="settings_pause_downloads_during_playback">Pause downloads while playing</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Running downloads pause while a video plays and resume when you leave the player.</string>
     <string name="settings_epg_playlist_source_name">Playlist guide %1$d</string>
+    <string name="settings_based_on">Based on</string>
+    <string name="settings_based_on_value" translatable="false">StreamVault \u00b7 David Nashash</string>
+    <string name="settings_theme_universe_royal">Royal Blue</string>
+    <string name="settings_theme_universe_prayer">Sunset Prayer</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Add provider</string>
+    <string name="universe_settings_advanced">All settings</string>
+    <string name="universe_settings_prayer">Prayer and adhan settings</string>
+    <string name="universe_settings_original_themes">Original StreamVault themes</string>
 </resources>

@@ -1169,4 +1169,15 @@
     <string name="settings_pause_downloads_during_playback">Призупиняти завантаження під час відтворення</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Поточні завантаження призупиняються під час відтворення відео й відновлюються, коли ви виходите з плеєра.</string>
     <string name="settings_epg_playlist_source_name">Телегід плейлиста %1$d</string>
+    <string name="settings_based_on">Засновано на</string>
+    <string name="settings_theme_universe_royal">Королівський синій</string>
+    <string name="settings_theme_universe_prayer">Молитва на заході сонця</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Додати провайдера</string>
+    <string name="universe_settings_advanced">Усі налаштування</string>
+    <string name="universe_settings_prayer">Намаз та азан</string>
+    <string name="universe_settings_original_themes">Оригінальні теми StreamVault</string>
 </resources>

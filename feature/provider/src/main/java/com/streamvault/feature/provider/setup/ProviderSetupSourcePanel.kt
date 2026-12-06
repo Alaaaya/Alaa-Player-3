@@ -3,6 +3,7 @@ package com.streamvault.feature.provider.setup
 import com.streamvault.core.ui.design.BrowseShapes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +26,9 @@ internal fun SourceTypeSelectorPanel(
     isEditLabel: String,
     onSelect: (SourceType) -> Unit,
     onImportClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    panelSelected: Boolean = false,
+    onPanelSelect: (() -> Unit)? = null
 ) {
     TvSurface(
         modifier = modifier,
@@ -33,7 +36,9 @@ internal fun SourceTypeSelectorPanel(
         colors = SurfaceDefaults.colors(containerColor = Surface.copy(alpha = 0.92f))
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(14.dp),
+            modifier = Modifier.fillMaxSize()
+                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
@@ -55,7 +60,7 @@ internal fun SourceTypeSelectorPanel(
                 SourceTypeCard(
                     title = androidx.compose.ui.res.stringResource(R.string.setup_xtream),
                     subtitle = androidx.compose.ui.res.stringResource(R.string.setup_info_xtream_body),
-                    selected = sourceType == SourceType.XTREAM,
+                    selected = !panelSelected && sourceType == SourceType.XTREAM,
                     enabled = !isEditing,
                     onClick = { onSelect(SourceType.XTREAM) }
                 )
@@ -64,7 +69,7 @@ internal fun SourceTypeSelectorPanel(
                 SourceTypeCard(
                     title = androidx.compose.ui.res.stringResource(R.string.setup_stalker),
                     subtitle = androidx.compose.ui.res.stringResource(R.string.setup_info_stalker_body),
-                    selected = sourceType == SourceType.STALKER,
+                    selected = !panelSelected && sourceType == SourceType.STALKER,
                     enabled = !isEditing,
                     onClick = { onSelect(SourceType.STALKER) }
                 )
@@ -73,7 +78,7 @@ internal fun SourceTypeSelectorPanel(
                 SourceTypeCard(
                     title = androidx.compose.ui.res.stringResource(R.string.setup_tab_url),
                     subtitle = androidx.compose.ui.res.stringResource(R.string.setup_info_m3u_body),
-                    selected = sourceType == SourceType.M3U_URL,
+                    selected = !panelSelected && sourceType == SourceType.M3U_URL,
                     enabled = !isEditing,
                     onClick = { onSelect(SourceType.M3U_URL) }
                 )
@@ -82,7 +87,7 @@ internal fun SourceTypeSelectorPanel(
                 SourceTypeCard(
                     title = androidx.compose.ui.res.stringResource(R.string.setup_tab_file),
                     subtitle = androidx.compose.ui.res.stringResource(R.string.setup_file_browse_hint),
-                    selected = sourceType == SourceType.M3U_FILE,
+                    selected = !panelSelected && sourceType == SourceType.M3U_FILE,
                     enabled = !isEditing,
                     onClick = { onSelect(SourceType.M3U_FILE) }
                 )
@@ -91,9 +96,18 @@ internal fun SourceTypeSelectorPanel(
                 SourceTypeCard(
                     title = androidx.compose.ui.res.stringResource(R.string.setup_tab_jellyfin),
                     subtitle = androidx.compose.ui.res.stringResource(R.string.setup_source_jellyfin_subtitle),
-                    selected = sourceType == SourceType.JELLYFIN,
+                    selected = !panelSelected && sourceType == SourceType.JELLYFIN,
                     enabled = !isEditing,
                     onClick = { onSelect(SourceType.JELLYFIN) }
+                )
+            }
+            if (!isEditing && onPanelSelect != null) {
+                SourceTypeCard(
+                    title = androidx.compose.ui.res.stringResource(R.string.setup_tab_alaa_panel),
+                    subtitle = androidx.compose.ui.res.stringResource(R.string.setup_alaa_panel_card_body),
+                    selected = panelSelected,
+                    enabled = true,
+                    onClick = onPanelSelect
                 )
             }
             if (!isEditing) {
@@ -104,7 +118,7 @@ internal fun SourceTypeSelectorPanel(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = androidx.compose.ui.res.stringResource(R.string.setup_info_manage_title),
                 style = MaterialTheme.typography.bodySmall,

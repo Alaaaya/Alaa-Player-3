@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Profil kustom</string>
     <string name="setup_drive_date_unavailable">Tanggal tidak tersedia</string>
     <string name="setup_drive_size_unavailable">Ukuran tidak tersedia</string>
+    <string name="panel_title">Panel Alaa</string>
+    <string name="panel_body">Kirim kode ini ke penyedia Anda. Daftar putar ditambahkan otomatis setelah perangkat diaktifkan.</string>
+    <string name="panel_qr_description">Kode QR untuk kode aktivasi perangkat</string>
+    <string name="panel_status_starting">Memulai…</string>
+    <string name="panel_status_waiting">Menunggu aktivasi</string>
+    <string name="panel_status_active">Diaktifkan. Daftar putar disinkronkan otomatis.</string>
+    <string name="panel_status_stopped">Aktivasi dihentikan untuk perangkat ini</string>
+    <string name="panel_status_offline">Tidak ada koneksi. Daftar putar terakhir tetap tersedia.</string>
+    <string name="panel_status_error">Panel tidak dapat dijangkau. Mencoba lagi.</string>
+    <string name="panel_continue">Lanjutkan</string>
+    <string name="setup_tab_alaa_panel">Panel Alaa</string>
+    <string name="setup_alaa_panel_card_body">Aktifkan dengan kode atau QR</string>
 </resources>

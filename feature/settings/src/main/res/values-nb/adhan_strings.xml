@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Bønnerop</string>
+    <string name="adhan_voice">Muezzinens stemme</string>
+    <string name="adhan_voice_number">Stemme %1$d</string>
+    <string name="adhan_credits">Lydkilder og lisenser</string>
+    <string name="adhan_permission">Tillat varsler og nøyaktige alarmer. Ved avslag forblir automatisk lyd avslått.</string>
+    <string name="adhan_source">Bønnetider fra Ar-Rahma-moskeen Mülheim (Mawaqit), Europe/Berlin. Av til aktivering.</string>
+    <string name="adhan_playing">Spiller av bønnerop</string>
+    <string name="adhan_stop">Stopp</string>
+    <string name="adhan_modified">Konvertert lyd</string>
+    <string name="adhan_recited_uploaded">Resitert av %1$s; lastet opp av %2$s</string>
+</resources>

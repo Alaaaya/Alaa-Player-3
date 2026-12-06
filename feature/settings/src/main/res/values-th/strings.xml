@@ -1158,4 +1158,15 @@
     <string name="settings_pause_downloads_during_playback">หยุดการดาวน์โหลดชั่วคราวขณะเล่น</string>
     <string name="settings_pause_downloads_during_playback_subtitle">การดาวน์โหลดที่กำลังดำเนินอยู่จะหยุดชั่วคราวขณะเล่นวิดีโอ และดำเนินต่อเมื่อคุณออกจากเครื่องเล่น</string>
     <string name="settings_epg_playlist_source_name">คู่มือรายการเล่น %1$d</string>
+    <string name="settings_based_on">อิงจาก</string>
+    <string name="settings_theme_universe_royal">รอยัลบลู</string>
+    <string name="settings_theme_universe_prayer">การละหมาดยามอาทิตย์ตก</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">เพิ่มผู้ให้บริการ</string>
+    <string name="universe_settings_advanced">การตั้งค่าทั้งหมด</string>
+    <string name="universe_settings_prayer">การละหมาดและอะซาน</string>
+    <string name="universe_settings_original_themes">ธีมดั้งเดิมของ StreamVault</string>
 </resources>

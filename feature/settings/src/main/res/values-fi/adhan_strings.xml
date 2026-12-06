@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Rukouskutsu</string>
+    <string name="adhan_voice">Muezzinin ääni</string>
+    <string name="adhan_voice_number">Ääni %1$d</string>
+    <string name="adhan_credits">Äänilähteet ja lisenssit</string>
+    <string name="adhan_permission">Salli ilmoitukset ja tarkat hälytykset. Jos kiellät ne, automaattinen ääni pysyy pois päältä.</string>
+    <string name="adhan_source">Ar-Rahma Mülheim -moskeijan ajat (Mawaqit), Europe/Berlin. Pois päältä, kunnes otat käyttöön.</string>
+    <string name="adhan_playing">Toistetaan rukouskutsua</string>
+    <string name="adhan_stop">Pysäytä</string>
+    <string name="adhan_modified">Muunnettu ääni</string>
+    <string name="adhan_recited_uploaded">Lausunut %1$s; lähettänyt %2$s</string>
+</resources>

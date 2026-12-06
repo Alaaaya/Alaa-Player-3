@@ -639,4 +639,10 @@ private fun AppTheme.labelResId(): Int = when (this) {
     AppTheme.ROSE -> R.string.settings_theme_rose
     AppTheme.AMOLED_BLACK -> R.string.settings_theme_amoled_black
     AppTheme.VINTAGE -> R.string.settings_theme_vintage
+    AppTheme.UNIVERSE_ROYAL -> R.string.settings_theme_universe_royal
+    AppTheme.UNIVERSE_PRAYER -> R.string.settings_theme_universe_prayer
+    AppTheme.UNIVERSE_HARAK -> R.string.settings_theme_universe_harak
+    AppTheme.UNIVERSE_ATLAS -> R.string.settings_theme_universe_atlas
+    AppTheme.UNIVERSE_GRAPHITE -> R.string.settings_theme_universe_graphite
+    AppTheme.UNIVERSE_AURORA -> R.string.settings_theme_universe_aurora
 }

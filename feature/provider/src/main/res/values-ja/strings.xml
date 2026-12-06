@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">カスタムプロファイル</string>
     <string name="setup_drive_date_unavailable">日付不明</string>
     <string name="setup_drive_size_unavailable">サイズ不明</string>
+    <string name="panel_title">Alaaパネル</string>
+    <string name="panel_body">このコードをプロバイダーに送ってください。デバイスが有効化されるとプレイリストが自動で追加されます。</string>
+    <string name="panel_qr_description">デバイス有効化コードのQRコード</string>
+    <string name="panel_status_starting">開始中…</string>
+    <string name="panel_status_waiting">有効化を待っています</string>
+    <string name="panel_status_active">有効化されました。プレイリストは自動で同期されます。</string>
+    <string name="panel_status_stopped">このデバイスの有効化は停止されました</string>
+    <string name="panel_status_offline">接続がありません。最後のプレイリストは引き続き利用できます。</string>
+    <string name="panel_status_error">パネルに接続できません。再試行しています。</string>
+    <string name="panel_continue">続ける</string>
+    <string name="setup_tab_alaa_panel">Alaaパネル</string>
+    <string name="setup_alaa_panel_card_body">コードまたはQRで有効化</string>
 </resources>

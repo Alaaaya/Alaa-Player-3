@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">โปรไฟล์แบบกำหนดเอง</string>
     <string name="setup_drive_date_unavailable">ไม่มีวันที่</string>
     <string name="setup_drive_size_unavailable">ไม่มีขนาด</string>
+    <string name="panel_title">แผง Alaa</string>
+    <string name="panel_body">ส่งรหัสนี้ให้ผู้ให้บริการของคุณ เพลย์ลิสต์จะถูกเพิ่มโดยอัตโนมัติเมื่อเปิดใช้งานอุปกรณ์แล้ว</string>
+    <string name="panel_qr_description">คิวอาร์โค้ดของรหัสเปิดใช้งานอุปกรณ์</string>
+    <string name="panel_status_starting">กำลังเริ่ม…</string>
+    <string name="panel_status_waiting">รอการเปิดใช้งาน</string>
+    <string name="panel_status_active">เปิดใช้งานแล้ว เพลย์ลิสต์ซิงค์โดยอัตโนมัติ</string>
+    <string name="panel_status_stopped">การเปิดใช้งานอุปกรณ์นี้หยุดลงแล้ว</string>
+    <string name="panel_status_offline">ไม่มีการเชื่อมต่อ เพลย์ลิสต์ล่าสุดยังใช้งานได้</string>
+    <string name="panel_status_error">เข้าถึงแผงไม่ได้ กำลังลองอีกครั้ง</string>
+    <string name="panel_continue">ดำเนินการต่อ</string>
+    <string name="setup_tab_alaa_panel">แผง Alaa</string>
+    <string name="setup_alaa_panel_card_body">เปิดใช้งานด้วยรหัสหรือ QR</string>
 </resources>

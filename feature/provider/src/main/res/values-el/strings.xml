@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Προσαρμοσμένο προφίλ</string>
     <string name="setup_drive_date_unavailable">Η ημερομηνία δεν είναι διαθέσιμη</string>
     <string name="setup_drive_size_unavailable">Το μέγεθος δεν είναι διαθέσιμο</string>
+    <string name="panel_title">Πίνακας Alaa</string>
+    <string name="panel_body">Στείλτε αυτόν τον κωδικό στον πάροχό σας. Οι λίστες προστίθενται αυτόματα μόλις ενεργοποιηθεί η συσκευή.</string>
+    <string name="panel_qr_description">Κωδικός QR για τον κωδικό ενεργοποίησης της συσκευής</string>
+    <string name="panel_status_starting">Εκκίνηση…</string>
+    <string name="panel_status_waiting">Αναμονή ενεργοποίησης</string>
+    <string name="panel_status_active">Ενεργοποιήθηκε. Οι λίστες συγχρονίζονται αυτόματα.</string>
+    <string name="panel_status_stopped">Η ενεργοποίηση σταμάτησε για αυτή τη συσκευή</string>
+    <string name="panel_status_offline">Χωρίς σύνδεση. Οι τελευταίες λίστες παραμένουν διαθέσιμες.</string>
+    <string name="panel_status_error">Δεν ήταν δυνατή η πρόσβαση στον πίνακα. Νέα προσπάθεια.</string>
+    <string name="panel_continue">Συνέχεια</string>
+    <string name="setup_tab_alaa_panel">Πίνακας Alaa</string>
+    <string name="setup_alaa_panel_card_body">Ενεργοποίηση με κωδικό ή QR</string>
 </resources>

@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Aangepast profiel</string>
     <string name="setup_drive_date_unavailable">Datum niet beschikbaar</string>
     <string name="setup_drive_size_unavailable">Grootte niet beschikbaar</string>
+    <string name="panel_title">Alaa-paneel</string>
+    <string name="panel_body">Stuur deze code naar je aanbieder. Afspeellijsten worden automatisch toegevoegd zodra het apparaat is geactiveerd.</string>
+    <string name="panel_qr_description">QR-code voor de activeringscode van het apparaat</string>
+    <string name="panel_status_starting">Starten…</string>
+    <string name="panel_status_waiting">Wachten op activering</string>
+    <string name="panel_status_active">Geactiveerd. Afspeellijsten worden automatisch gesynchroniseerd.</string>
+    <string name="panel_status_stopped">Activering gestopt voor dit apparaat</string>
+    <string name="panel_status_offline">Geen verbinding. De laatste afspeellijsten blijven beschikbaar.</string>
+    <string name="panel_status_error">Paneel niet bereikbaar. Opnieuw proberen.</string>
+    <string name="panel_continue">Doorgaan</string>
+    <string name="setup_tab_alaa_panel">Alaa-paneel</string>
+    <string name="setup_alaa_panel_card_body">Activeer met code of QR</string>
 </resources>

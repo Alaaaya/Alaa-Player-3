@@ -1164,4 +1164,15 @@
     <string name="settings_pause_downloads_during_playback">Pauziraj preuzimanja tijekom reprodukcije</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Preuzimanja u tijeku pauziraju se dok se reproducira videozapis i nastavljaju kada napustite reproduktor.</string>
     <string name="settings_epg_playlist_source_name">Vodič popisa %1$d</string>
+    <string name="settings_based_on">Temelji se na</string>
+    <string name="settings_theme_universe_royal">Kraljevsko plava</string>
+    <string name="settings_theme_universe_prayer">Molitva za zalazak sunca</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Dodaj pružatelja</string>
+    <string name="universe_settings_advanced">Sve postavke</string>
+    <string name="universe_settings_prayer">Molitva i ezan</string>
+    <string name="universe_settings_original_themes">Izvorne teme StreamVaulta</string>
 </resources>

@@ -860,6 +860,8 @@ class MoviesViewModel @Inject constructor(
         }
     }
 
+    val universeOrderScope:String get()=activeProviderId?.toString().orEmpty()
+
     fun setSearchQuery(query: String) {
         _previewBatchSize.value = INITIAL_PREVIEW_BATCH_SIZE
         setVodSearchQuery(query, _searchQuery, _uiState) { updatedQuery ->

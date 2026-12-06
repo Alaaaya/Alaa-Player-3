@@ -1,5 +1,7 @@
 # StreamVault
 
+> **Alaa Player 3** is a fork based on StreamVault by David Nashash. See [docs/ALAA-PLAYER-3.md](docs/ALAA-PLAYER-3.md) for license, public-source rules and changes.
+
 <p align="center">
 	<a href="https://github.com/Davidona/StreamVault-IPTV/releases/latest/download/StreamVault.apk"><img src="https://img.shields.io/badge/Download-StreamVault.apk-2ea44f?style=for-the-badge&logo=android" alt="Download StreamVault APK" /></a>
 	<a href="https://github.com/Davidona/StreamVault-IPTV/releases/latest/download/StreamVault.apk"><img src="https://img.shields.io/badge/Downloader-6443624-2563eb?style=for-the-badge&logo=android&logoColor=white" alt="Downloader code 6443624" /></a>

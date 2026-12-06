@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Lời kêu gọi cầu nguyện</string>
+    <string name="adhan_voice">Giọng của người xướng lễ</string>
+    <string name="adhan_voice_number">Giọng %1$d</string>
+    <string name="adhan_credits">Nguồn âm thanh và giấy phép</string>
+    <string name="adhan_permission">Cho phép thông báo và báo thức chính xác. Nếu từ chối, âm thanh tự động vẫn tắt.</string>
+    <string name="adhan_source">Giờ của thánh đường Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Tắt cho đến khi bật.</string>
+    <string name="adhan_playing">Đang phát lời kêu gọi cầu nguyện</string>
+    <string name="adhan_stop">Dừng</string>
+    <string name="adhan_modified">Âm thanh đã chuyển đổi</string>
+    <string name="adhan_recited_uploaded">Người xướng: %1$s; người tải lên: %2$s</string>
+</resources>

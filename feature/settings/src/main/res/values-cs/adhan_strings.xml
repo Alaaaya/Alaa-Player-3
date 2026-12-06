@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">Svolávání k modlitbě</string>
+    <string name="adhan_voice">Hlas muezzina</string>
+    <string name="adhan_voice_number">Hlas %1$d</string>
+    <string name="adhan_credits">Zvukové zdroje a licence</string>
+    <string name="adhan_permission">Povolte oznámení a přesné budíky. Při odmítnutí zůstane automatický zvuk vypnutý.</string>
+    <string name="adhan_source">Časy mešity Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. Do zapnutí vypnuto.</string>
+    <string name="adhan_playing">Přehrává se svolávání k modlitbě</string>
+    <string name="adhan_stop">Zastavit</string>
+    <string name="adhan_modified">Převedený zvuk</string>
+    <string name="adhan_recited_uploaded">Recituje %1$s; nahrál %2$s</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">קריאה לתפילה</string>
+    <string name="adhan_voice">קול המואזין</string>
+    <string name="adhan_voice_number">קול %1$d</string>
+    <string name="adhan_credits">מקורות שמע ורישיונות</string>
+    <string name="adhan_permission">יש לאפשר התראות ושעונים מדויקים. אם הגישה נדחית, השמע האוטומטי נשאר כבוי.</string>
+    <string name="adhan_source">זמני מסגד Ar-Rahma Mülheim (Mawaqit), Europe/Berlin. כבוי עד להפעלה.</string>
+    <string name="adhan_playing">משמיע קריאה לתפילה</string>
+    <string name="adhan_stop">עצירה</string>
+    <string name="adhan_modified">שמע שהומר</string>
+    <string name="adhan_recited_uploaded">בוצע בידי %1$s; הועלה בידי %2$s</string>
+</resources>

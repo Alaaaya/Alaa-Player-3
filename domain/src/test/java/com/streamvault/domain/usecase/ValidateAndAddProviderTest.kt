@@ -333,6 +333,31 @@ class ValidateAndAddProviderTest {
     }
 
     @Test
+    fun `alternate M3U routes retain missing explicit id errors and never retry as creation`() = runTest {
+        val urls = listOf(
+            "https://example.com/list.m3u",
+            "https://example.com/get.php?username=user&password=secret&type=m3u_plus",
+            "https://example.com/play/live.php?mac=00:1A:79:12:34:56&stream=1&extension=ts"
+        )
+        for (url in urls) {
+            val repository = FakeProviderRepository().apply {
+                m3uResult = Result.error("Provider not found")
+                xtreamResult = Result.error("Provider not found")
+                stalkerResult = Result.error("Provider not found")
+            }
+            val useCase = ValidateAndAddProvider(
+                FakeProviderSetupInputValidator(m3uResult = Result.success(
+                    ValidatedM3uProviderInput(url, "Panel", "", ""))), repository)
+            val result = useCase.addM3u(M3uProviderSetupCommand(url, "Panel", existingProviderId = 42L))
+            assertThat(result).isInstanceOf(ValidateAndAddProviderResult.Error::class.java)
+            assertThat((result as ValidateAndAddProviderResult.Error).message).isEqualTo("Provider not found")
+            val ids = listOfNotNull(repository.lastM3uCall?.id, repository.lastXtreamCall?.id,
+                repository.lastStalkerCall?.id)
+            assertThat(ids).containsExactly(42L)
+        }
+    }
+
+    @Test
     fun auto_converts_xtream_playlist_url_to_xtream_login() = runTest {
         val repository = FakeProviderRepository()
         val useCase = ValidateAndAddProvider(

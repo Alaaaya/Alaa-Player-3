@@ -1161,4 +1161,15 @@
     <string name="settings_pause_downloads_during_playback">Ndalo përkohësisht shkarkimet gjatë luajtjes</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Shkarkimet në vazhdim ndalen përkohësisht ndërsa luhet një video dhe vazhdojnë kur del nga luajtësi.</string>
     <string name="settings_epg_playlist_source_name">Udhëzuesi i listës %1$d</string>
+    <string name="settings_based_on">Bazuar në</string>
+    <string name="settings_theme_universe_royal">Blu mbretëror</string>
+    <string name="settings_theme_universe_prayer">Namazi i perëndimit</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Shto ofrues</string>
+    <string name="universe_settings_advanced">Të gjitha cilësimet</string>
+    <string name="universe_settings_prayer">Namazi dhe ezani</string>
+    <string name="universe_settings_original_themes">Temat origjinale të StreamVault</string>
 </resources>

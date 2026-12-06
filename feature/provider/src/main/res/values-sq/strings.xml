@@ -252,4 +252,16 @@
     <string name="setup_stalker_profile_custom">Profil i personalizuar</string>
     <string name="setup_drive_date_unavailable">Data nuk është e disponueshme</string>
     <string name="setup_drive_size_unavailable">Madhësia nuk është e disponueshme</string>
+    <string name="panel_title">Paneli Alaa</string>
+    <string name="panel_body">Dërgoje këtë kod ofruesit tënd. Listat shtohen automatikisht pasi pajisja të aktivizohet.</string>
+    <string name="panel_qr_description">Kodi QR i kodit të aktivizimit të pajisjes</string>
+    <string name="panel_status_starting">Po nisë…</string>
+    <string name="panel_status_waiting">Në pritje të aktivizimit</string>
+    <string name="panel_status_active">U aktivizua. Listat sinkronizohen automatikisht.</string>
+    <string name="panel_status_stopped">Aktivizimi u ndal për këtë pajisje</string>
+    <string name="panel_status_offline">Pa lidhje. Listat e fundit mbeten të disponueshme.</string>
+    <string name="panel_status_error">Paneli nuk u arrit. Po provoj përsëri.</string>
+    <string name="panel_continue">Vazhdo</string>
+    <string name="setup_tab_alaa_panel">Paneli Alaa</string>
+    <string name="setup_alaa_panel_card_body">Aktivizo me kod ose QR</string>
 </resources>

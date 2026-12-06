@@ -51,6 +51,9 @@ class StreamVaultApp : Application(), SingletonImageLoader.Factory {
     @Inject
     lateinit var preferencesRepository: PreferencesRepository
 
+    @Inject
+    lateinit var panelSyncManager: com.streamvault.feature.provider.panel.PanelSyncManager
+
     private val imageOkHttpClient: OkHttpClient by lazy {
         okHttpClient.get().newBuilder()
             .addInterceptor(jellyfinImageAuthInterceptor.get())
@@ -70,7 +73,14 @@ class StreamVaultApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Keep panel-managed playlists in sync in the background once the user enrolled this device.
+        // Deferred so a Keystore failure can never block app startup.
+        applicationScope.launch {
+            runCatching { panelSyncManager.startIfEnrolled() }
+        }
         CrashReportStore.install(this)
+        // Prayer scheduling is opt-in. This never requests permissions or enables audio.
+        runCatching { com.streamvault.feature.settings.adhan.AdhanFeature.initialize(this) }
         // Keep Application resources (view models, services, notifications, TV rows) on the
         // language chosen in Settings, not just the Compose tree.
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {

@@ -1159,4 +1159,15 @@
     <string name="settings_pause_downloads_during_playback">Pausar descargas durante la reproducción</string>
     <string name="settings_pause_downloads_during_playback_subtitle">Las descargas en curso se pausan mientras se reproduce un vídeo y se reanudan al salir del reproductor.</string>
     <string name="settings_epg_playlist_source_name">Guía de la lista %1$d</string>
+    <string name="settings_based_on">Basado en</string>
+    <string name="settings_theme_universe_royal">Azul real</string>
+    <string name="settings_theme_universe_prayer">Oración al atardecer</string>
+    <string name="settings_theme_universe_harak">Harak · Noir et Or</string>
+    <string name="settings_theme_universe_atlas">Atlas</string>
+    <string name="settings_theme_universe_graphite">Graphite · غرافيت</string>
+    <string name="settings_theme_universe_aurora">Aurora · شفق</string>
+    <string name="universe_settings_provider">Añadir proveedor</string>
+    <string name="universe_settings_advanced">Todos los ajustes</string>
+    <string name="universe_settings_prayer">Oración y adhan</string>
+    <string name="universe_settings_original_themes">Temas originales de StreamVault</string>
 </resources>
