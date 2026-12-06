@@ -155,7 +155,7 @@ class XtreamProvider(
             requestProfile
         )
         cacheAdultCategoryIds(ContentType.LIVE, categories)
-        Result.success(categories.map { it.toDomain(ContentType.LIVE) })
+        Result.success(categories.mapIndexed { index, category -> category.toDomain(ContentType.LIVE).copy(providerOrder = index) })
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -201,7 +201,7 @@ class XtreamProvider(
             requestProfile
         )
         cacheAdultCategoryIds(ContentType.MOVIE, categories)
-        Result.success(categories.map { it.toDomain(ContentType.MOVIE) })
+        Result.success(categories.mapIndexed { index, category -> category.toDomain(ContentType.MOVIE).copy(providerOrder = index) })
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -353,7 +353,7 @@ class XtreamProvider(
             requestProfile
         )
         cacheAdultCategoryIds(ContentType.SERIES, categories)
-        Result.success(categories.map { it.toDomain(ContentType.SERIES) })
+        Result.success(categories.mapIndexed { index, category -> category.toDomain(ContentType.SERIES).copy(providerOrder = index) })
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -637,7 +637,7 @@ class XtreamProvider(
         if (type != ContentType.SERIES_EPISODE) {
             cacheAdultCategoryIds(type, categories)
         }
-        return categories.map { it.toDomain(type) }
+        return categories.mapIndexed { index, category -> category.toDomain(type).copy(providerOrder = index) }
     }
 
     suspend fun mapVodStreamsResponse(streams: List<XtreamStream>): List<Movie> =

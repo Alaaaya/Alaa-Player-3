@@ -227,6 +227,27 @@ class PreferencesRepository @Inject constructor(
         )
     }
 
+    override fun observePanelCategoryPolicy(providerId: Long): Flow<com.streamvault.domain.model.PanelCategoryPolicy?> =
+        preferencesDataStore.data.map { values ->
+            runCatching {
+                values[stringPreferencesKey("panel_category_policy_$providerId")]?.let {
+                    com.streamvault.domain.policy.sanitizePanelCategoryPolicy(
+                        com.google.gson.Gson().fromJson(it, com.streamvault.domain.model.PanelCategoryPolicy::class.java)
+                    )
+                }
+            }.getOrNull()
+        }.distinctUntilChanged()
+
+    override suspend fun setPanelCategoryPolicy(providerId: Long, policy: com.streamvault.domain.model.PanelCategoryPolicy?) {
+        val sanitized = com.streamvault.domain.policy.sanitizePanelCategoryPolicy(policy)
+        preferencesDataStore.edit { values ->
+            val key = stringPreferencesKey("panel_category_policy_$providerId")
+            // Replace the entire scope, never merge old generation/order/visibility leaves.
+            if (sanitized == null) values.remove(key)
+            else values[key] = com.google.gson.Gson().toJson(sanitized)
+        }
+    }
+
     override val automaticSyncConfiguration: Flow<com.streamvault.domain.sync.AutomaticSyncConfiguration> = preferencesDataStore.data.map { values ->
         val defaults = readAutomaticSyncSettings(values[stringPreferencesKey("automatic_sync_defaults")])
         val providers = values.asMap().mapNotNull { (key, value) ->

@@ -365,6 +365,10 @@ class SeriesRepositoryImpl @Inject constructor(
             } else {
                 mapped
             }
+        }.let { categoriesFlow ->
+            combine(categoriesFlow, preferencesRepository.observePanelCategoryPolicy(providerId)) { categories, policy ->
+                com.streamvault.domain.policy.applyPanelCategoryPolicy(categories, policy, "series")
+            }
         }
 
     override fun getCategoryItemCounts(providerId: Long): Flow<Map<Long, Int>> =

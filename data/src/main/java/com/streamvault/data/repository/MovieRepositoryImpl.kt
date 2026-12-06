@@ -423,6 +423,10 @@ class MovieRepositoryImpl @Inject constructor(
             } else {
                 mapped
             }
+        }.let { categoriesFlow ->
+            combine(categoriesFlow, preferencesRepository.observePanelCategoryPolicy(providerId)) { categories, policy ->
+                com.streamvault.domain.policy.applyPanelCategoryPolicy(categories, policy, "vod")
+            }
         }
 
     override fun getCategoryItemCounts(providerId: Long): Flow<Map<Long, Int>> =

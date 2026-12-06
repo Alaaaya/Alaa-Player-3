@@ -36,6 +36,21 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class XtreamProviderTest {
 
+    @Test fun `category ordering retains source sequence for every media type`() = runTest {
+        val categories = listOf(XtreamCategory(categoryId = "9", categoryName = "Zulu"),
+            XtreamCategory(categoryId = "7", categoryName = "Alpha"))
+        val provider = XtreamProvider(providerId = 42,
+            api = FakeXtreamApiService(liveCategories = categories, vodCategories = categories,
+                seriesCategories = categories),
+            serverUrl = "https://example.invalid", username = "user", password = "pass")
+        for (result in listOf(provider.getLiveCategories(), provider.getVodCategories(), provider.getSeriesCategories())) {
+            val rows = result.getOrNull().orEmpty()
+            assertThat(rows.map { it.id }).containsExactly(9L, 7L).inOrder()
+            assertThat(rows.map { it.providerOrder }).containsExactly(0, 1).inOrder()
+        }
+    }
+
+
     @Test fun `malformed summaries cannot certify complete snapshot coverage`() = runTest {
         val provider = XtreamProvider(providerId = 42,
             api = FakeXtreamApiService(

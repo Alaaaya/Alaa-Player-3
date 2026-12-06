@@ -231,7 +231,11 @@ class ChannelRepositoryImpl @Inject constructor(
             } finally {
                 Trace.endSection()
             }
-        }.flowOn(Dispatchers.Default)
+        }.flowOn(Dispatchers.Default).let { categoriesFlow ->
+            combine(categoriesFlow, preferencesRepository.observePanelCategoryPolicy(providerId)) { categories, policy ->
+                com.streamvault.domain.policy.applyPanelCategoryPolicy(categories, policy, "live")
+            }
+        }
 
     override fun searchChannels(providerId: Long, query: String): Flow<List<Channel>> {
         val favoritesFlow = favoriteDao.getAllByType(providerId, ContentType.LIVE.name)
