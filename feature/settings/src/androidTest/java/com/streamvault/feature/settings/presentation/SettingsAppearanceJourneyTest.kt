@@ -14,6 +14,9 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.streamvault.core.ui.theme.StreamVaultTheme
+import com.streamvault.core.ui.design.universe.LocalUniverseAppearance
+import com.streamvault.core.ui.design.universe.UniverseAppearance
+import java.util.concurrent.atomic.AtomicReference
 import com.streamvault.domain.model.AppTheme
 import com.streamvault.feature.settings.R
 import java.io.File
@@ -34,8 +37,17 @@ class SettingsAppearanceJourneyTest {
         var theme by mutableStateOf(AppTheme.CLASSIC_BLUE)
         var picker by mutableStateOf(false)
         val context = compose.activity
+        val appliedAppearance = AtomicReference<UniverseAppearance?>()
+        fun capture(node: SemanticsNodeInteraction, name: String) {
+            val bitmap = node.captureToImage().asAndroidBitmap()
+            File(context.getExternalFilesDir(null), "$name.png").outputStream().use {
+                check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+        }
         compose.setContent {
             StreamVaultTheme(themeId = theme.storageValue) {
+                val appearance = LocalUniverseAppearance.current
+                SideEffect { appliedAppearance.set(appearance) }
                 Row(Modifier.fillMaxSize()) {
                     SettingsNavigationRail(selected, remember { FocusRequester() }, { selected = it }, compact = false)
                     if (SettingsCategory.fromId(selected).directPage == SettingsPage.APPEARANCE) {
@@ -63,14 +75,16 @@ class SettingsAppearanceJourneyTest {
         presets.forEach { preset ->
             compose.onNodeWithText(context.getString(preset.labelResId())).assertExists()
         }
+        capture(compose.onNode(isDialog()), "appearance_theme_picker")
         compose.onNodeWithText(context.getString(R.string.settings_theme_universe_aurora))
             .performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(AppTheme.UNIVERSE_AURORA, theme) }
+        compose.runOnIdle {
+            assertEquals(AppTheme.UNIVERSE_AURORA, theme)
+            assertEquals(UniverseAppearance.AURORA, appliedAppearance.get())
+        }
+        capture(compose.onRoot(), "appearance_controls_aurora")
         compose.onNodeWithText(context.getString(R.string.adhan_voice)).performClick()
         compose.onNodeWithText(context.getString(R.string.adhan_voice_number, 5)).assertExists()
-        val bitmap = compose.onNode(isDialog()).captureToImage().asAndroidBitmap()
-        File(context.getExternalFilesDir(null), "appearance_adhan_voice_journey.png").outputStream().use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
+        capture(compose.onNode(isDialog()), "appearance_adhan_voice_journey")
     }
 }
