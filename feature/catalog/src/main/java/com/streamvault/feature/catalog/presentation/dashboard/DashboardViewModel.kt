@@ -947,8 +947,11 @@ class DashboardViewModel @Inject constructor(
             try {
                 val result=providerRepository.refreshProviderData(providerId,force=true)
                 if(result is Result.Error)_uiState.value=_uiState.value.copy(userMessage=result.message)
-            } catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
-              catch(_:Exception){_uiState.value=_uiState.value.copy(userMessage=appContext.getString(R.string.home_error_load_failed))}
+            } catch(cancelled:kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch(error:Exception) {
+                _uiState.value=_uiState.value.copy(userMessage=appContext.getString(R.string.home_error_load_failed))
+            }
         }
     }
 

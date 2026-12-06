@@ -73,7 +73,7 @@ class FeatureMigrationsV97To98Test {
     }
 
     @Test
-    fun `duplicate ownership abort rolls back inserted provider rather than replacing any row`() = runBlocking {
+    fun `duplicate ownership abort rolls back inserted provider rather than replacing any row`() = runBlocking<Unit> {
         val context = RuntimeEnvironment.getApplication()
         val name = "panel-ownership-rollback.db"
         context.deleteDatabase(name)

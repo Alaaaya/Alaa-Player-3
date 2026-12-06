@@ -16,4 +16,4 @@ An "Alaa panel" tile in Add provider. It shows a device code and QR for activati
 
 ## Identity
 
-Application id `com.alaa.player3` (debug builds add `.debug`), name "Alaa Player 3". The in-app updater is disabled for this fork so the upstream StreamVault build is never offered as an update.
+Application id `com.alaa.player3` (normal debug test builds keep the same application id), name "Alaa Player 3". The in-app updater is disabled for this fork so the upstream StreamVault build is never offered as an update.
