@@ -67,7 +67,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.LayoutDirection
 import android.content.res.Configuration
-import android.text.TextUtils
 import android.view.View
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -194,6 +193,7 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
             )
         }
         super.onCreate(savedInstanceState)
+        window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
         // Disable legacy window-fitting so Compose receives IME insets directly.
         // This fixes keyboard-covers-input-field on API 30+ where adjustResize is
         // ignored when the theme sets windowFullscreen=true.
@@ -234,7 +234,7 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
                 val conf = Configuration(deviceConfiguration)
                 conf.fontScale = appTextSize.resolvedScale(systemDensity.fontScale)
                 conf.setLocale(locale)
-                conf.setLayoutDirection(locale)
+                conf.setLayoutDirection(java.util.Locale.ENGLISH)
                 conf
             }
             val localizedContext = remember(configuration, currentContext) {
@@ -252,13 +252,7 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
                 }
             }
 
-            val layoutDirection = remember(configuration) {
-                if (TextUtils.getLayoutDirectionFromLocale(configuration.locales[0]) == View.LAYOUT_DIRECTION_RTL) {
-                    LayoutDirection.Rtl
-                } else {
-                    LayoutDirection.Ltr
-                }
-            }
+            val layoutDirection = LayoutDirection.Ltr
 
             CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides textDensity,
