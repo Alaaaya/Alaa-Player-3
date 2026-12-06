@@ -271,21 +271,21 @@ internal class XtreamCatalogSyncExecutor(
                 is CatalogStrategyResult.EmptyValid -> {
                     preservedActiveCatalog = true
                     val existingChannelCount = channelDao.getCount(provider.id).first()
-                    warnings += liveSyncResult.warnings + liveResult.warnings + if (existingChannelCount == 0) {
-                        "Live TV provider exposed no live channels; continuing with VOD and series only."
-                    } else {
-                        "Live TV refresh returned an empty valid catalog; keeping previous channel library."
+                    if (existingChannelCount == 0) {
+                        throw IllegalStateException("Live catalog was empty. Check the subscription and retry sync.")
                     }
+                    warnings += liveSyncResult.warnings + liveResult.warnings +
+                        "Live TV refresh returned an empty valid catalog; keeping previous channel library."
                     existingChannelCount
                 }
                 is CatalogStrategyResult.Failure -> {
                     preservedActiveCatalog = true
                     val existingChannelCount = channelDao.getCount(provider.id).first()
-                    warnings += liveSyncResult.warnings + liveResult.warnings + if (existingChannelCount == 0) {
-                        "Live TV could not be fetched; continuing with VOD and series only."
-                    } else {
-                        "Live TV sync degraded; keeping previous channel library."
+                    if (existingChannelCount == 0) {
+                        throw IllegalStateException(userMessage(liveResult.error, "Failed to fetch live channels. Retry the subscription sync."), liveResult.error)
                     }
+                    warnings += liveSyncResult.warnings + liveResult.warnings +
+                        "Live TV sync degraded; keeping previous channel library."
                     existingChannelCount
                 }
             }
@@ -324,6 +324,31 @@ internal class XtreamCatalogSyncExecutor(
             )
             throw error
         }
+        if (trackInitialLiveOnboarding) {
+            val completedAt = System.currentTimeMillis()
+            if (liveCount > 0) {
+                recordOnboardingState(
+                    provider = provider,
+                    phase = XTREAM_ONBOARDING_PHASE_COMPLETED,
+                    now = completedAt,
+                    acceptedRowCount = liveCount,
+                    clearError = true,
+                    completedAt = completedAt,
+                    clearStagedSession = true,
+                    runtimeProfile = runtimeProfile
+                )
+            } else {
+                recordOnboardingState(
+                    provider = provider,
+                    phase = XTREAM_ONBOARDING_PHASE_FAILED,
+                    acceptedRowCount = liveCount,
+                    lastError = "Live TV did not finish with any committed channels.",
+                    clearStagedSession = true,
+                    runtimeProfile = runtimeProfile
+                )
+            }
+        }
+
         updateIndexJob(
             XtreamIndexJobUpdate(
                 providerId = provider.id,
@@ -443,31 +468,6 @@ internal class XtreamCatalogSyncExecutor(
             )
         }
 
-        if (trackInitialLiveOnboarding) {
-            val completedAt = System.currentTimeMillis()
-            if (liveCount > 0 || movieCategoryCount > 0 || seriesCategoryCount > 0) {
-                recordOnboardingState(
-                    provider = provider,
-                    phase = XTREAM_ONBOARDING_PHASE_COMPLETED,
-                    now = completedAt,
-                    acceptedRowCount = liveCount,
-                    stagedFlushCount = stagedFlushCountFor(liveCount),
-                    clearError = true,
-                    completedAt = completedAt,
-                    clearStagedSession = true,
-                    runtimeProfile = runtimeProfile
-                )
-            } else {
-                recordOnboardingState(
-                    provider = provider,
-                    phase = XTREAM_ONBOARDING_PHASE_FAILED,
-                    acceptedRowCount = liveCount,
-                    lastError = "Live TV did not finish with any committed channels.",
-                    clearStagedSession = true,
-                    runtimeProfile = runtimeProfile
-                )
-            }
-        }
 
         metadata = metadata.copy(
             lastMovieAttempt = if (movieCategoryCount > 0) now else metadata.lastMovieAttempt,
@@ -509,11 +509,21 @@ internal class XtreamCatalogSyncExecutor(
         )
     }
 
+    suspend fun markInitialOnboardingCancelled(provider: Provider) {
+        syncCatalogStore.withLiveCatalogFence(provider.id) {
+            val existing = xtreamLiveOnboardingDao.getByProvider(provider.id) ?: return@withLiveCatalogFence
+            val committed = channelDao.getCount(provider.id).first()
+            val updated = onboardingAfterCancellation(existing, committed, System.currentTimeMillis())
+            if (updated != existing) xtreamLiveOnboardingDao.upsert(updated)
+        }
+    }
+
     suspend fun markInitialOnboardingFailure(provider: Provider, error: Throwable) {
         recordOnboardingState(
             provider = provider,
             phase = XTREAM_ONBOARDING_PHASE_FAILED,
-            lastError = sanitizeThrowableMessage(error)
+            lastError = sanitizeThrowableMessage(error),
+            preserveCompleted = true
         )
     }
 
@@ -703,17 +713,12 @@ internal class XtreamCatalogSyncExecutor(
             "Xtream live sync method for provider ${provider.id}: user=${provider.xtreamLiveSyncMode} " +
                 "effective=$effectiveMethod reason=$syncReason profile=${runtimeProfile.diagnosticsLabel}."
         )
-        return liveStrategy.syncXtreamLiveCatalog(
-            provider,
-            api,
-            existingMetadata,
-            hiddenLiveCategoryIds,
-            onProgress,
-            runtimeProfile,
-            trackInitialLiveOnboarding,
-            effectiveMethod,
-            requiredHiddenLiveCategoryIds
-        )
+        return kotlinx.coroutines.withTimeoutOrNull(900_000L) {
+            liveStrategy.syncXtreamLiveCatalog(
+                provider, api, existingMetadata, hiddenLiveCategoryIds, onProgress,
+                runtimeProfile, trackInitialLiveOnboarding, effectiveMethod, requiredHiddenLiveCategoryIds
+            )
+        } ?: throw java.net.SocketTimeoutException("Live catalog sync timed out. Retry the subscription sync.")
     }
 
     private suspend fun recordCommitPhaseIfNeeded(
@@ -842,10 +847,12 @@ internal class XtreamCatalogSyncExecutor(
         sealedSessionId: Long? = null,
         sealedRowCount: Int = 0,
         sealedConfigurationGeneration: Long? = null,
-        sealedMappingProfile: String? = null
+        sealedMappingProfile: String? = null,
+        preserveCompleted: Boolean = false
     ) {
         syncCatalogStore.withLiveCatalogFence(provider.id) {
             val existing = xtreamLiveOnboardingDao.getByProvider(provider.id)
+            if (preserveCompleted && existing?.phase == XTREAM_ONBOARDING_PHASE_COMPLETED) return@withLiveCatalogFence
             xtreamLiveOnboardingDao.upsert(
                 XtreamLiveOnboardingStateEntity(
                     providerId = provider.id,
@@ -856,7 +863,10 @@ internal class XtreamCatalogSyncExecutor(
                     importStrategy = importStrategy ?: existing?.importStrategy,
                     nextCategoryIndex = nextCategoryIndex ?: existing?.nextCategoryIndex ?: 0,
                     acceptedRowCount = acceptedRowCount ?: existing?.acceptedRowCount ?: 0,
-                    stagedFlushCount = stagedFlushCount ?: existing?.stagedFlushCount ?: 0,
+                    stagedFlushCount = if (acceptedRowCount != null && acceptedRowCount == existing?.acceptedRowCount &&
+                        existing.stagedFlushCount > 0 && !clearStagedSession) {
+                        existing.stagedFlushCount
+                    } else stagedFlushCount ?: existing?.stagedFlushCount ?: 0,
                     sealedSessionId = if (clearStagedSession) null else sealedSessionId ?: existing?.sealedSessionId,
                     sealedRowCount = if (clearStagedSession) 0 else if (sealedSessionId != null) sealedRowCount else existing?.sealedRowCount ?: 0,
                     sealedConfigurationGeneration = if (clearStagedSession) null else if (sealedSessionId != null) sealedConfigurationGeneration else existing?.sealedConfigurationGeneration,
@@ -1058,4 +1068,26 @@ internal class XtreamCatalogSyncExecutor(
         const val XTREAM_ONBOARDING_PHASE_COMPLETED = "COMPLETED"
         const val XTREAM_ONBOARDING_PHASE_FAILED = "FAILED"
     }
+}
+
+internal fun onboardingAfterCancellation(
+    state: XtreamLiveOnboardingStateEntity,
+    committedLiveCount: Int,
+    now: Long
+): XtreamLiveOnboardingStateEntity {
+    if (state.phase == "COMPLETED") return state
+    val liveIsReady = committedLiveCount > 0 && state.phase == "COMMITTING"
+    return state.copy(
+        phase = if (liveIsReady) "COMPLETED" else "CANCELLED",
+        acceptedRowCount = if (liveIsReady) committedLiveCount else 0,
+        stagedFlushCount = if (liveIsReady) state.stagedFlushCount else 0,
+        stagedSessionId = null,
+        sealedSessionId = null,
+        sealedRowCount = 0,
+        sealedConfigurationGeneration = null,
+        sealedMappingProfile = null,
+        lastError = if (liveIsReady) null else "Sync stopped. Retry to continue.",
+        updatedAt = now,
+        completedAt = now
+    )
 }

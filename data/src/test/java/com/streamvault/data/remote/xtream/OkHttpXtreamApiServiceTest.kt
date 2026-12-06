@@ -38,6 +38,83 @@ import org.junit.Test
 class OkHttpXtreamApiServiceTest {
 
     @Test
+    fun `generic stream rejects malformed nested row syntax`() = runBlocking {
+        for (row in listOf(
+            "{\"stream_id\":7,\"name\":\"News\",\"unused\":{unquoted:true}}",
+            "{\"stream_id\":7,\"name\":\"News\",\"unused\":{\"x\":'single'}}",
+            "{\"stream_id\":7,\"name\":\"News\",\"unused\":[1,/*comment*/2]}"
+        )) {
+            val service = OkHttpXtreamApiService(OkHttpClient.Builder().addInterceptor { chain ->
+                Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                    .code(200).message("OK").body("[$row]".toResponseBody("application/json".toMediaType())).build()
+            }.build(), json)
+            var delivered = 0
+            val failure = runCatching {
+                service.streamLiveStreams("https://example.test/player_api.php?action=get_live_streams") { delivered++ }
+            }.exceptionOrNull()
+            assertThat(failure).isInstanceOf(XtreamParsingException::class.java)
+            assertThat(delivered).isEqualTo(0)
+        }
+    }
+
+    @Test
+    fun `first live row is delivered without waiting for a preview buffer`() = runBlocking {
+        val prefix = "[{\"stream_id\":7,\"name\":\"News\",\"category_id\":\"2\"},".toByteArray()
+        val input = object : InputStream() {
+            var offset = 0
+            override fun read(): Int {
+                if (offset >= prefix.size) throw IOException("Read beyond first available chunk")
+                return prefix[offset++].toInt() and 255
+            }
+            override fun read(bytes: ByteArray, start: Int, length: Int): Int {
+                if (offset >= prefix.size) throw IOException("Read beyond first available chunk")
+                val count = minOf(length, prefix.size - offset)
+                prefix.copyInto(bytes, start, offset, offset + count)
+                offset += count
+                return count
+            }
+            override fun available() = prefix.size - offset
+        }
+        val body = object : ResponseBody() {
+            override fun contentType() = "application/json".toMediaType()
+            override fun contentLength() = -1L
+            override fun source() = input.source().buffer()
+        }
+        val service = OkHttpXtreamApiService(OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(200).message("OK").body(body).build()
+        }.build(), json)
+        var firstRow = false
+        val stop = IllegalStateException("first row observed")
+        val failure = runCatching {
+            service.streamLiveStreamRows("https://example.test/player_api.php?action=get_live_streams") {
+                firstRow = true
+                throw stop
+            }
+        }.exceptionOrNull()
+        assertThat(firstRow).isTrue()
+        assertThat(failure).isInstanceOf(IllegalStateException::class.java)
+        assertThat(failure).hasMessageThat().isEqualTo(stop.message)
+    }
+
+    @Test
+    fun `large catalog ignores nested unused metadata row by row`() = runBlocking {
+        val row = "{\"stream_id\":7,\"name\":\"News\",\"category_id\":\"2\",\"unused\":{\"nested\":[1,2,{\"x\":true}]}}"
+        val response = "[" + List(10_000) { row }.joinToString(",") + "]"
+        var requestAgent: String? = null
+        val service = OkHttpXtreamApiService(OkHttpClient.Builder().addInterceptor { chain ->
+            requestAgent = chain.request().header("User-Agent")
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(200).message("OK").body(response.toResponseBody("application/json".toMediaType())).build()
+        }.build(), json)
+        var observed = 0
+        val count = service.streamLiveStreamRows("https://example.test/player_api.php?action=get_live_streams") { observed++ }
+        assertThat(count).isEqualTo(10_000)
+        assertThat(observed).isEqualTo(count)
+        assertThat(requestAgent).isEqualTo("VLC/3.0.21 LibVLC/3.0.21")
+    }
+
+    @Test
     fun `bulk and metadata responses retain throttling status and retry after`() = runTest {
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)

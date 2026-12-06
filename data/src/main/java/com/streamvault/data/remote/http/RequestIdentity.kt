@@ -5,6 +5,12 @@ import com.streamvault.domain.model.LegacyProvider as Provider
 import okhttp3.Interceptor
 import okhttp3.Request
 
+const val CATALOG_USER_AGENT = "VLC/3.0.21 LibVLC/3.0.21"
+
+fun buildCatalogRequestProfile(ownerTag: String) = HttpRequestProfile(
+    userAgent = CATALOG_USER_AGENT, ownerTag = ownerTag
+)
+
 const val USER_AGENT_HEADER = "User-Agent"
 private val DIAGNOSTIC_HEADER_ALLOWLIST = setOf(
     USER_AGENT_HEADER.lowercase(),

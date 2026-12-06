@@ -39,6 +39,7 @@ import com.streamvault.data.manager.PendingBackupRestoreCoordinator
 import com.streamvault.data.mapper.toEntity
 import com.streamvault.data.parser.M3uParser
 import com.streamvault.data.remote.http.buildAppRequestProfile
+import com.streamvault.data.remote.http.buildCatalogRequestProfile
 import com.streamvault.data.remote.http.toGenericRequestProfile
 import com.streamvault.data.remote.stalker.StalkerApiService
 import com.streamvault.data.remote.stalker.StalkerApiError
@@ -820,10 +821,7 @@ class SyncManager @Inject constructor(
         OkHttpXtreamApiService(
             client = okHttpClient,
             json = xtreamJson,
-            defaultRequestProfile = buildAppRequestProfile(
-                versionName = null,
-                ownerTag = "sync/xtream"
-            )
+            defaultRequestProfile = buildCatalogRequestProfile(ownerTag = "sync/xtream")
         )
     }
     private val xtreamCatalogApiService: XtreamApiService by lazy { xtreamCatalogHttpService }
@@ -862,6 +860,20 @@ class SyncManager @Inject constructor(
                 catalogStager.stageChannelItems(id, items, seen, categories, session, useLiveAdmissionCount = true)
             },
             emitProgress = ::emitProviderProgress,
+            stagedLiveProgress = { providerId, sessionId, accepted, flushes ->
+                syncCatalogStore.withLiveCatalogFence(providerId) {
+                    xtreamLiveOnboardingDao.getIncompleteByProvider(providerId)?.let { state ->
+                        if (state.phase == "FETCHING") {
+                            xtreamLiveOnboardingDao.upsert(state.copy(
+                                stagedSessionId = sessionId,
+                                acceptedRowCount = accepted,
+                                stagedFlushCount = flushes,
+                                updatedAt = System.currentTimeMillis()
+                            ))
+                        }
+                    }
+                }
+            },
             beforeBulkLiveBatch = { providerId ->
                 if (kotlin.coroutines.coroutineContext[ProviderWorkflowExecutionContext]?.lease?.phase ==
                     com.streamvault.data.local.entity.ProviderWorkflowPhase.PRIMARY_CATALOG &&
@@ -1477,6 +1489,15 @@ class SyncManager @Inject constructor(
                 })
                 com.streamvault.domain.model.Result.success(Unit)
             } catch (e: CancellationException) {
+                if (provider.type == ProviderType.XTREAM_CODES && trackInitialLiveOnboarding) {
+                    withContext(kotlinx.coroutines.NonCancellable) {
+                        runSuspendCatching {
+                            kotlinx.coroutines.withTimeout(2_000L) {
+                                xtreamCatalogExecutor.markInitialOnboardingCancelled(provider)
+                            }
+                        }
+                    }
+                }
                 resetState(providerId)
                 throw e
             } catch (e: Exception) {

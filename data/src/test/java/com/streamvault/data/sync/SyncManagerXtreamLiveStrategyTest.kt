@@ -83,7 +83,8 @@ class SyncManagerXtreamLiveStrategyTest {
     }
 
     @Test
-    fun `loadXtreamLiveFull retries legacy full decode when thin decode fails`() = runTest {
+    // Real OkHttp callbacks must use wall-clock deadlines, not a virtual timeout scheduler.
+    fun `loadXtreamLiveFull retries legacy full decode when thin decode fails`() = runBlocking {
         val requestCount = AtomicInteger(0)
         val httpService = OkHttpXtreamApiService(
             client = OkHttpClient.Builder()
@@ -136,9 +137,11 @@ class SyncManagerXtreamLiveStrategyTest {
             allowedOutputFormats = provider.allowedOutputFormats
         )
         val stagedChannels = mutableListOf<Channel>()
+        val durableProgress = mutableListOf<Triple<Long?, Int, Int>>()
         val strategy = createStrategy(
             apiService = apiService,
             httpService = httpService,
+            stagedLiveProgress = { _, session, accepted, flushes -> durableProgress += Triple(session, accepted, flushes) },
             stageChannelItems = { _, channels, _, fallbackCollector, _ ->
                 stagedChannels += channels
                 channels.forEach { channel ->
@@ -168,10 +171,14 @@ class SyncManagerXtreamLiveStrategyTest {
         assertThat(stagedChannels.single().streamUrl).isEqualTo("xtream://42/live/777?ext=m3u8")
         assertThat(stagedChannels.single().streamUrl).doesNotContain("src=")
         assertThat(requestCount.get()).isEqualTo(3)
+        assertThat(durableProgress.last().second).isEqualTo(1)
+        assertThat(durableProgress.last().third).isEqualTo(1)
+        assertThat(durableProgress.last().first).isNotNull()
+        assertThat(durableProgress.any { it.first == null && it.second == 0 && it.third == 0 }).isTrue()
     }
 
     @Test
-    fun `initial low tier live sync attempts streamed full catalog first`() = runTest {
+    fun `initial low tier live sync attempts streamed full catalog first`() = runBlocking {
         val requestCount = AtomicInteger(0)
         val httpService = OkHttpXtreamApiService(
             client = OkHttpClient.Builder()
@@ -1048,6 +1055,7 @@ class SyncManagerXtreamLiveStrategyTest {
         apiService: XtreamApiService,
         httpService: OkHttpXtreamApiService,
         isCurrentlyLowOnMemory: () -> Boolean = { false },
+        stagedLiveProgress: suspend (Long, Long?, Int, Int) -> Unit = { _, _, _, _ -> },
         stageChannelItems: suspend (Long, List<Channel>, MutableSet<Long>, FallbackCategoryCollector, Long?) -> StagedCatalogSnapshot
     ): SyncManagerXtreamLiveStrategy {
         val adaptivePolicy = XtreamAdaptiveSyncPolicy()
@@ -1113,7 +1121,8 @@ class SyncManagerXtreamLiveStrategyTest {
                     .addAll(unique.map { it.streamId })
                 result.copy(sessionId = actualSession, acceptedCount = unique.size)
             },
-            emitProgress = { _, _ -> }
+            emitProgress = { _, _ -> },
+            stagedLiveProgress = stagedLiveProgress
         )
     }
 

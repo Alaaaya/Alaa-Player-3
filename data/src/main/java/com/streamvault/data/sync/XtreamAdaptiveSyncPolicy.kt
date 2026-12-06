@@ -23,7 +23,7 @@ internal class XtreamAdaptiveSyncPolicy(
         LIGHTWEIGHT(15_000L),
         CATEGORY(35_000L),
         LIVE_CATEGORY(35_000L),
-        HEAVY(null)
+        HEAVY(600_000L)
     }
 
     private data class ProviderHealth(

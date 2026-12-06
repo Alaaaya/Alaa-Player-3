@@ -53,7 +53,7 @@ import kotlin.coroutines.resumeWithException
 class OkHttpXtreamApiService(
     private val client: OkHttpClient,
     private val json: Json,
-    private val defaultRequestProfile: HttpRequestProfile = HttpRequestProfile()
+    private val defaultRequestProfile: HttpRequestProfile = com.streamvault.data.remote.http.buildCatalogRequestProfile("catalog")
 ) : XtreamApiService {
     private companion object {
         const val TAG = "OkHttpXtreamApi"
@@ -84,6 +84,7 @@ class OkHttpXtreamApiService(
 
     private val heavyCatalogClient: OkHttpClient by lazy {
         client.newBuilder()
+            .connectTimeout(15L, SECONDS)
             .readTimeout(NetworkTimeoutConfig.XTREAM_HEAVY_READ_TIMEOUT_SECONDS, SECONDS)
             .writeTimeout(NetworkTimeoutConfig.XTREAM_HEAVY_WRITE_TIMEOUT_SECONDS, SECONDS)
             .callTimeout(NetworkTimeoutConfig.XTREAM_HEAVY_CALL_TIMEOUT_SECONDS, SECONDS)
@@ -92,10 +93,16 @@ class OkHttpXtreamApiService(
 
     private val segmentedCatalogClient: OkHttpClient by lazy {
         client.newBuilder()
+            .connectTimeout(15L, SECONDS)
             .readTimeout(NetworkTimeoutConfig.XTREAM_SEGMENTED_READ_TIMEOUT_SECONDS, SECONDS)
             .writeTimeout(NetworkTimeoutConfig.XTREAM_SEGMENTED_WRITE_TIMEOUT_SECONDS, SECONDS)
             .callTimeout(NetworkTimeoutConfig.XTREAM_SEGMENTED_CALL_TIMEOUT_SECONDS, SECONDS)
             .build()
+    }
+
+    private val standardClient: OkHttpClient by lazy {
+        client.newBuilder().connectTimeout(15L, SECONDS).readTimeout(25L, SECONDS)
+            .callTimeout(90L, SECONDS).build()
     }
 
     override suspend fun authenticate(
@@ -111,7 +118,11 @@ class OkHttpXtreamApiService(
     override suspend fun getLiveStreams(
         endpoint: String,
         requestProfile: HttpRequestProfile
-    ): List<XtreamStream> = get(endpoint, RequestProfile.HEAVY_CATALOG, requestProfile)
+    ): List<XtreamStream> {
+        val items = ArrayList<XtreamStream>()
+        streamArray(endpoint, RequestProfile.HEAVY_CATALOG, requestProfile, XtreamStream.serializer(), onItem = { items.add(it) })
+        return items
+    }
 
     override suspend fun getVodCategories(
         endpoint: String,
@@ -121,7 +132,11 @@ class OkHttpXtreamApiService(
     override suspend fun getVodStreams(
         endpoint: String,
         requestProfile: HttpRequestProfile
-    ): List<XtreamStream> = get(endpoint, RequestProfile.HEAVY_CATALOG, requestProfile)
+    ): List<XtreamStream> {
+        val items = ArrayList<XtreamStream>()
+        streamArray(endpoint, RequestProfile.HEAVY_CATALOG, requestProfile, XtreamStream.serializer(), onItem = { items.add(it) })
+        return items
+    }
 
     override suspend fun streamVodStreams(
         endpoint: String,
@@ -176,7 +191,11 @@ class OkHttpXtreamApiService(
     override suspend fun getSeriesList(
         endpoint: String,
         requestProfile: HttpRequestProfile
-    ): List<XtreamSeriesItem> = get(endpoint, RequestProfile.HEAVY_CATALOG, requestProfile)
+    ): List<XtreamSeriesItem> {
+        val items = ArrayList<XtreamSeriesItem>()
+        streamSeriesList(endpoint, requestProfile) { items.add(it) }
+        return items
+    }
 
     override suspend fun streamSeriesList(
         endpoint: String,
@@ -263,7 +282,7 @@ class OkHttpXtreamApiService(
     }
 
     private fun clientFor(profile: RequestProfile): OkHttpClient = when (profile) {
-        RequestProfile.STANDARD -> client
+        RequestProfile.STANDARD -> standardClient
         RequestProfile.SEGMENTED_CATALOG -> segmentedCatalogClient
         RequestProfile.HEAVY_CATALOG -> heavyCatalogClient
     }
@@ -550,18 +569,16 @@ class OkHttpXtreamApiService(
             )?.let { throw it }
             stream.unread(previewBytes)
 
-            val rowBudget = if (descriptor.action == "get_live_streams") {
-                XtreamLiveRowBudgetReader(InputStreamReader(stream, charset))
-            } else null
-            val reader = JsonReader(rowBudget ?: InputStreamReader(stream, charset))
-            reader.isLenient = true
+            val rowBudget = XtreamLiveRowBudgetReader(InputStreamReader(stream, charset))
+            val reader = JsonReader(rowBudget)
+            reader.strictness = com.google.gson.Strictness.STRICT
             return when (reader.peek()) {
                 JsonToken.BEGIN_ARRAY -> {
                     var emittedCount = 0
                     reader.beginArray()
                     while (reader.hasNext()) {
                         currentCoroutineContext().ensureActive()
-                        rowBudget?.beginRow()
+                        rowBudget.beginRow()
                         val item = try {
                             if (readItem != null) readItem(reader) else {
                                 val element = JsonParser.parseReader(reader)
@@ -575,8 +592,9 @@ class OkHttpXtreamApiService(
                                 e
                             )
                         } finally {
-                            rowBudget?.endRow()
+                            rowBudget.endRow()
                         }
+                        if (emittedCount >= 1_000_000) throw XtreamParsingException("Catalog row limit exceeded")
                         onItem(item)
                         emittedCount++
                     }
@@ -611,11 +629,13 @@ class OkHttpXtreamApiService(
         val buffer = ByteArray(PREVIEW_INPUT_LIMIT)
         var totalRead = 0
         while (totalRead < PREVIEW_INPUT_LIMIT) {
-            val read = input.read(buffer, totalRead, PREVIEW_INPUT_LIMIT - totalRead)
-            if (read == -1) break
-            totalRead += read
+            val next = input.read()
+            if (next == -1) break
+            buffer[totalRead++] = next.toByte()
+            // BOM bytes and leading whitespace are not a JSON token.
+            if (next !in intArrayOf(0xEF, 0xBB, 0xBF, 9, 10, 13, 32)) break
         }
-        return if (totalRead == buffer.size) buffer else buffer.copyOf(totalRead)
+        return buffer.copyOf(totalRead)
     }
 
     private class BoundedInputStream(

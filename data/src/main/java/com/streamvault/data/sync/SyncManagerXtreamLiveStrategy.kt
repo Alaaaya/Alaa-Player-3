@@ -50,7 +50,8 @@ internal class SyncManagerXtreamLiveStrategy(
     private val isCurrentlyLowOnMemory: () -> Boolean = { false },
     private val stageChannelItems: suspend (Long, List<Channel>, MutableSet<Long>, FallbackCategoryCollector, Long?) -> StagedCatalogSnapshot,
     private val emitProgress: (Long, SyncProgress) -> Unit,
-    private val beforeBulkLiveBatch: suspend (Long) -> Unit = {}
+    private val beforeBulkLiveBatch: suspend (Long) -> Unit = {},
+    private val stagedLiveProgress: suspend (Long, Long?, Int, Int) -> Unit = { _, _, _, _ -> }
 ) {
     suspend fun syncXtreamLiveCatalog(
         provider: Provider,
@@ -305,6 +306,7 @@ internal class SyncManagerXtreamLiveStrategy(
         var filteredHiddenCount = 0
         var fullChannelsFailure: Throwable? = null
         var flushCount = 0
+        var lastProgressAtNanos = 0L
         var mappingElapsedMs = 0L
         var stagingElapsedMs = 0L
         val loadingProgress = XtreamLiveLoadingProgress { message -> progress(provider.id, onProgress, message) }
@@ -315,6 +317,9 @@ internal class SyncManagerXtreamLiveStrategy(
             seenStreamIds.clear()
             fallbackCollector = FallbackCategoryCollector(provider.id, ContentType.LIVE)
             acceptedCount = 0
+            flushCount = 0
+            lastProgressAtNanos = 0L
+            stagedLiveProgress(provider.id, null, 0, 0)
         }
 
         fun abortIfLowMemory() {
@@ -367,6 +372,11 @@ internal class SyncManagerXtreamLiveStrategy(
             stagedSessionId = staged.sessionId
             acceptedCount += staged.acceptedCount
             flushCount++
+            val nowNanos = System.nanoTime()
+            if (lastProgressAtNanos == 0L || nowNanos - lastProgressAtNanos >= 1_000_000_000L) {
+                stagedLiveProgress(provider.id, stagedSessionId, acceptedCount, flushCount)
+                lastProgressAtNanos = nowNanos
+            }
             // Counts represent successful staging writes, not a committed/ready catalog.
             loadingProgress.batchStaged(acceptedCount)
             emitProgress(provider.id,
@@ -441,6 +451,7 @@ internal class SyncManagerXtreamLiveStrategy(
             )
         }
 
+        stagedLiveProgress(provider.id, stagedSessionId, acceptedCount, flushCount)
         loadingProgress.readerDrained(acceptedCount)
         if (streamedRawCount > 0 && (acceptedCount > 0 || filteredHiddenCount > 0)) {
             Log.i(

@@ -259,14 +259,15 @@ internal class CategoryAccumulator(
     }
 
     fun entities(): List<CategoryEntity> {
-        return categoryIds.map { (name, id) ->
+        return categoryIds.entries.mapIndexed { index, (name, id) ->
             CategoryEntity(
                 categoryId = id,
                 name = name,
                 parentId = 0,
                 type = type,
                 providerId = providerId,
-                isAdult = AdultContentClassifier.isAdultCategoryName(name)
+                isAdult = AdultContentClassifier.isAdultCategoryName(name),
+                providerOrder = index
             )
         }
     }
